@@ -115,15 +115,15 @@
   <div class="w">
     <p class="eyebrow rv">Diagnostic tasks</p>
     <h2 class="hx rv">Four tasks for visual text reasoning</h2>
-    <p class="lede rv">We start with a sum in a fixed style, then vary the font and position of the answer. The other two tasks probe different skills. Text continuation allows many possible endings. Multiplication requires combining partial products to get a single answer.</p>
+    <p class="lede rv">For each question, how many answers make sense (<strong>reasoning</strong>)? For a given answer, how many ways can it be drawn (<strong>rendering</strong>)? We call one possibility <em>unimodal</em> and many <em>multimodal</em>. Multiplication separately tests whether the model can combine partial products.</p>
     <div id="s3-tasks-fb" class="task-examples" hidden>
-      <div><h3>Simple addition</h3><p>One sum in a fixed style</p><samp>41 + 12 = <b>53</b></samp></div>
-      <div><h3>Stylized addition</h3><p>One sum in many styles</p><samp>41 + 12 = <b class="tilt">53</b></samp></div>
-      <div><h3>Text continuation</h3><p>Many possible endings</p><samp>Tom opened the box. <b>A kitten peeked out.</b></samp></div>
-      <div><h3>Multiplication</h3><p>Several partial products</p><samp>83 × 16 = <b>1328</b></samp></div>
+      <div><h3>Simple addition</h3><p>One sum in a fixed style</p><samp>41 + 12 = <b>53</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b>Unimodal</b></span></div></div>
+      <div><h3>Stylized addition</h3><p>One sum in many styles</p><samp>41 + 12 = <b class="tilt">53</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b class="multi">Multimodal</b></span></div></div>
+      <div><h3>Text continuation</h3><p>Many possible endings</p><samp>Tom opened the box. <b>A kitten peeked out.</b></samp><div class="task-modes"><span>Reasoning <b class="multi">Multimodal</b></span><span>Rendering <b>Unimodal</b></span></div></div>
+      <div><h3>Multiplication</h3><p>Several partial products</p><samp>83 × 16 = <b>1328</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b>Unimodal</b></span></div></div>
     </div>
     <div class="gs3" id="s3-tasks" style="--n:5.7">
-      <div class="gs3-stage" role="group" aria-label="The first two steps compare simple and stylized addition. Two platforms at the same height show text continuation and multiplication, which test different skills. Select an example to change it.">
+      <div class="gs3-stage" role="group" aria-label="Simple addition and multiplication each have one answer in one style. Stylized addition varies the rendering. Text continuation allows multiple answers in one style. The dashed line separates multiplication as a test of multi-step reasoning. Select an example to change it.">
         <div class="gs3-in" aria-hidden="true"></div>
         <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h"></p><p class="gs3-s">The question and the answer are both images.</p></div><div class="gs3-l"><p class="gs3-h">Simple addition</p><p class="gs3-s">One sum, one way to draw it.</p></div><div class="gs3-l"><p class="gs3-h">Stylized addition</p><p class="gs3-s">The same sum can appear in many fonts and positions.</p></div><div class="gs3-l"><p class="gs3-h">Text continuation</p><p class="gs3-s">A story opening can lead to many different endings.</p></div><div class="gs3-l"><p class="gs3-h">Multiplication</p><p class="gs3-s">The model must combine partial products to get one answer.</p></div><div class="gs3-l"><p class="gs3-h">Four diagnostic tasks</p><p class="gs3-s"><span class="gs3-tap">Click</span> a card for another example.</p></div></div></div>
         <div class="gs3-k" role="group" aria-label="Things in the scene"></div>

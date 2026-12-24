@@ -1420,3 +1420,39 @@ body::before{background:#efede8}
 .multi-results samp{font:600 clamp(11px,10.8cqw,20px)/1.42 var(--mono);white-space:nowrap;letter-spacing:-.06em;text-align:left;margin-block:auto}
 .multi-results samp i{font-style:normal;color:var(--mint)}
 .multi-results .output-pair>div:first-child i{color:var(--rust)}
+
+/* The task overview separates variation in the answer from variation in its appearance. */
+#s3-tasks .q-nm{text-align:center;font-size:clamp(11px,1.6vw,17px)}
+.task-modes{display:grid;row-gap:5px;color:var(--ink2);font-size:clamp(12px,1.2vw,14px);font-weight:500;line-height:1.25}
+.task-modes>span{display:flex;justify-content:space-between;gap:.7em}
+.task-modes b,.task-comparison b{font-weight:600;color:var(--ink)}
+.task-modes b.multi,.task-comparison b.multi{color:var(--teal)}
+.gs3-g.task-divider{border-left:2px dashed #857c99}
+.gs3-g.task-comparison{width:min(94%,450px);font-size:clamp(10px,3.1vw,14px);color:var(--ink2)}
+.task-comparison table{width:100%;border-collapse:collapse;text-align:right;line-height:1.25}
+.task-comparison th,.task-comparison td{padding:5px 0;font-weight:500}
+.task-comparison thead th{font-weight:600;border-bottom:1px solid #b9b7b3}
+.task-comparison th:first-child{text-align:left}
+.task-comparison tbody tr:last-child{border-top:1px dashed #857c99}
+.task-examples>div{display:flex;flex-direction:column;position:relative}
+.task-examples .task-modes{margin-top:auto;padding-top:18px;max-width:210px}
+.task-examples>div:nth-child(n+3){border-bottom-width:33px}
+.task-examples>div:last-child::before{content:'';position:absolute;top:0;bottom:0;left:-9px;border-left:2px dashed #9286ad}
+@media (min-width:990px){
+  .task-examples{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+  .task-examples>div{padding:16px}
+  .task-examples h3{font-size:18px}
+  .task-examples samp{font-size:15px}
+}
+@media (max-width:620px){
+  .task-examples>div:last-child::before{left:-5px;border-width:1px}
+  .task-examples .task-modes{font-size:12px}
+  .task-examples .task-modes>span{flex-direction:column;gap:1px}
+  .gs3-g.task-divider{border-width:1.5px}
+}
+@media (max-height:500px) and (min-width:681px){
+  #s3-tasks .gs3-stage{min-height:0}
+  #s3-tasks .gs3-cap{bottom:9px}
+  #s3-tasks .gs3-h{font-size:22px}
+  #s3-tasks .gs3-s{font-size:15px}
+}
