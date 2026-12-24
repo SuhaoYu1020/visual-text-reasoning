@@ -1797,7 +1797,9 @@ body::before{background:#efede8}
  .ppl-reference,.epoch-comparison{font-size:14px}
  .epoch-comparison{gap:15px}
 }
-.gradient-study .graph-foot{border-top:1px solid var(--studyline);padding-top:22px;margin-top:22px}
+#objective .study-reading{font-size:clamp(16px,1.45vw,18px);line-height:1.5;color:var(--ink2);margin-bottom:24px}
+#objective .study-reading strong{color:var(--ink);font-weight:600}
+#objective .practice-budget{margin:22px 0 0;padding-top:20px;border-top:1px solid var(--studyline)}
 .gradient-study .objective-grid{align-items:start}
 .gradient-study .objective-grid p{font-size:16px;line-height:1.5;color:var(--ink2);margin-top:18px}
 .gradient-study strong{color:var(--ink);font-weight:600}

@@ -122,7 +122,7 @@
     </div>
       <div class="reasoning-gap">
         <p class="lede">Ask an LLM for 16 + 33 and it can generate “49” as text. Ask an image generator to draw “49” and it can do that, too. <strong>Both are generative models. So why does the same sum look so hard to solve in pixels?</strong></p>
-        <p class="lede">To find out, we designed four tasks that let us study two skills separately. Can the model work out <strong>what to write</strong> (reasoning)? Can it <strong>draw the answer</strong> legibly (rendering)?</p>
+        <p class="lede">A legible 64 shows why we need to separate two skills. <strong>Rendering</strong> determines how clearly the model draws the digits. <strong>Reasoning</strong> determines which digits it should draw.</p>
       </div>
     </div>
   </div>
@@ -131,19 +131,19 @@
 <section class="sec cut pb" id="tasks">
   <div class="w">
     <p class="eyebrow rv">Diagnostic tasks</p>
-    <h2 class="hx rv">Four tasks for visual text reasoning</h2>
-    <p class="lede rv">Simple addition gives us one answer in one font. Stylized addition keeps the answer fixed but allows many ways to draw it. Text continuation keeps the font fixed but allows many valid endings. Multiplication asks a separate question. Can the model combine intermediate results?</p>
-    <p class="lede rv">For both reasoning and rendering, we call one possibility <em>unimodal</em> and multiple possibilities <em>multimodal</em>.</p>
+    <h2 class="hx rv">Four tasks, starting with a simple sum</h2>
+    <p class="lede rv">We designed four tasks that build on a simple question. Can an image generator add 16 and 33? First we fix the font. Then we vary <strong>how 49 is drawn</strong>. In text continuation, we fix the font again but allow <strong>many valid answers</strong>. Finally, multiplication returns to a single answer and tests whether the model can <strong>combine intermediate results</strong>.</p>
+    <p class="lede rv">For both reasoning and rendering, we call one valid choice <em>unimodal</em> and several valid choices <em>multimodal</em>.</p>
     <div id="s3-tasks-fb" class="task-examples" hidden>
-      <div><h3>Simple addition</h3><p>One sum in a fixed style</p><samp>41 + 12 = <b>53</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b>Unimodal</b></span></div></div>
-      <div><h3>Stylized addition</h3><p>One sum in many styles</p><samp>41 + 12 = <b class="tilt">53</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b class="multi">Multimodal</b></span></div></div>
-      <div><h3>Text continuation</h3><p>Many possible endings</p><samp>Tom opened the box. <b>A kitten peeked out.</b></samp><div class="task-modes"><span>Reasoning <b class="multi">Multimodal</b></span><span>Rendering <b>Unimodal</b></span></div></div>
-      <div><h3>Multiplication</h3><p>Combine partial products</p><samp>83 × 16 = <b>1328</b></samp><div class="task-modes"><strong>Need Intermediate Reasoning</strong></div></div>
+      <div><h3>Simple addition</h3><p>Can it compute the sum in a fixed font?</p><samp>16 + 33 = <b>49</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b>Unimodal</b></span></div></div>
+      <div><h3>Stylized addition</h3><p>Can it keep the sum correct as the style varies?</p><samp>16 + 33 = <b class="tilt">49</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b class="multi">Multimodal</b></span></div></div>
+      <div><h3>Text continuation</h3><p>Can it choose one coherent continuation among many?</p><samp>Tom opened the box. <b>A kitten peeked out.</b></samp><div class="task-modes"><span>Reasoning <b class="multi">Multimodal</b></span><span>Rendering <b>Unimodal</b></span></div></div>
+      <div><h3>Multiplication</h3><p>Can it combine two partial products to get the answer?</p><samp>83 × 16 = <b>1328</b></samp><div class="task-modes"><strong>Need Intermediate Reasoning</strong></div></div>
     </div>
     <div class="gs3" id="s3-tasks" style="--n:5.7">
-      <div class="gs3-stage" role="group" aria-label="Simple addition has one answer in one style. Stylized addition varies the rendering. Text continuation allows multiple answers in one style. Multiplication is across the dashed line. Need Intermediate Reasoning. The model combines two partial products. Select an example to change it.">
+      <div class="gs3-stage" role="group" aria-label="Four tasks probe computing a sum, varying the rendering, choosing a coherent story and combining intermediate results. The dashed line separates multiplication as a test of intermediate reasoning. Select a card to change the example.">
         <div class="gs3-in" aria-hidden="true"></div>
-        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h"></p><p class="gs3-s">The question and the answer are both images.</p></div><div class="gs3-l"><p class="gs3-h">Simple addition</p><p class="gs3-s">One sum, one way to draw it.</p></div><div class="gs3-l"><p class="gs3-h">Stylized addition</p><p class="gs3-s">The same sum can appear in many fonts and positions.</p></div><div class="gs3-l"><p class="gs3-h">Text continuation</p><p class="gs3-s">A story opening can lead to many different endings.</p></div><div class="gs3-l"><p class="gs3-h">Multiplication</p><p class="gs3-s">The model must combine partial products to get one answer.</p></div><div class="gs3-l"><p class="gs3-h">Four diagnostic tasks</p><p class="gs3-s"><span class="gs3-tap">Click</span> a card for another example.</p></div></div></div>
+        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h"></p><p class="gs3-s">The question and the answer are both images.</p></div><div class="gs3-l"><p class="gs3-h">Simple addition</p><p class="gs3-s">Can it compute the sum in a fixed font?</p></div><div class="gs3-l"><p class="gs3-h">Stylized addition</p><p class="gs3-s">Can it keep the sum correct as the style varies?</p></div><div class="gs3-l"><p class="gs3-h">Text continuation</p><p class="gs3-s">Can it choose one coherent continuation among many?</p></div><div class="gs3-l"><p class="gs3-h">Multiplication</p><p class="gs3-s">Can it combine two partial products to get the answer?</p></div><div class="gs3-l"><p class="gs3-h">Four diagnostic tasks</p><p class="gs3-s"><span class="gs3-tap">Click</span> a card for another example.</p></div></div></div>
         <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
       </div>
     </div>
@@ -155,10 +155,10 @@
     <p class="eyebrow rv">Three insights and two bonus experiments</p>
     <h2 class="hx rv">What helps a generator <span class="dim">learn to reason?</span></h2>
     <div class="insight-intro rv">
-      <p class="lede">In all four tasks, the model learns from images alone. For <strong>16 + 33</strong>, the target is a picture of <strong>49</strong>. How does the model learn to add from the same pixels that teach it to draw?</p>
-      <p class="lede">We look at what training rewards, how the model represents each number, and how it builds the answer.</p>
+      <p class="lede">The four tasks reveal different ways a generator can go wrong. It can draw the wrong sum, blend two styles or write a sentence that makes no sense. Where do these errors come from?</p>
+      <p class="lede">We examine what the loss rewards, how the encoder represents each answer, and how the generator builds the image from patches.</p>
       <dl class="insight-questions">
-        <div><dt>Objective</dt><dd>If 49 is still visible through the noise, can the model lower its loss by simply copying it?</dd></div>
+        <div><dt>Objective</dt><dd>Does the loss reward drawing 49 even before the model learns to add 16 and 33?</dd></div>
         <div><dt>Representation</dt><dd>Does changing the font affect the image encoding more than changing 49 to 48?</dd></div>
         <div><dt>Factorization</dt><dd>Does writing one patch at a time in reading order help the model tell a coherent story?</dd></div>
       </dl>
@@ -173,9 +173,9 @@
       </div>
       <div id="lab-h1" role="tabpanel" aria-labelledby="tab-h1" class="lab-panel">
         <div class="lab-intro">
-          <h3>When does denoising teach reasoning?</h3>
-          <p>During training, the model sees a clean question and a noisy answer. If it can still read 49, it can copy the digits without doing the sum. The shift controls how often the noise hides the answer.</p>
-          <p>Shift 15 reaches <strong>99.9%</strong> accuracy with one font. With eight ways to write each answer, it gets only <strong>57.1%</strong> right. What changes when the answer itself can vary?</p>
+          <h3>When does hiding the answer help?</h3>
+          <p>When 49 is visible through the noise, DiT can reduce its loss by restoring the digits. It gets practice drawing 49 without having to add 16 and 33.</p>
+          <p>Shift 15 hides the digits more often and speeds up learning with one font. With eight styles, the same noise also hides the strokes DiT needs to keep a style consistent.</p>
           <a href="#objective">Explore insight 1 <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="experiment mini-schedule" data-schedule>
@@ -274,11 +274,12 @@
   <div class="w">
     <p class="eyebrow tag">Insight 1 · Training objective</p>
     <a class="paper-ref" href="paper.pdf#page=7" target="_blank" rel="noopener">Paper §5.1 ↗</a>
-    <h2 class="statement">A model can copy a digit <span class="dim">before it can add</span></h2>
-    <p class="lede">DiT gets a clean question and a noisy image of the solution. If the digits are still visible, it can trace them. What happens when training hides the answer more often? We keep the DiT and its VAE encoder fixed and vary the noise schedule on two addition tasks.</p>
+    <h2 class="statement">Denoising can favor <span class="dim">rendering over reasoning</span></h2>
+    <p class="lede">DiT uses <strong>the same weights</strong> for reasoning and rendering. During training, it sees a clean question and a noisy answer. If 49 is still visible, DiT can lower its loss by restoring the strokes without adding 16 and 33.</p>
+    <p class="lede">On single-font addition, that can leave <strong>reasoning undertrained</strong> within a fixed budget. What happens if we hide the answer more often?</p>
     <figure class="result-panel shift-demo" data-schedule>
       <figcaption>What changes between shift 1 and shift 15? <button type="button" class="demo-control" data-play>Play</button></figcaption>
-      <p class="explain"><strong>Shift</strong> sets how often the model sees each noise level <i>σ</i>, from 0 (clean) to 1 (pure noise). Above 0.7 the answer is hard to recover by copying. The slider sweeps through the same training quantiles for both schedules. Each model spends a different fraction of the loop above 0.7.</p>
+      <p class="explain"><strong>Shift</strong> sets how often the model sees each noise level <i>σ</i>, from 0 (clean) to 1 (pure noise). Above 0.7, the digits become hard to read. The two panels follow the same training quantile so you can see how often each schedule hides the answer.</p>
       <div class="schedule-cols"><div class="scol s1">
           <div class="schedule-title">Shift 1<small>Standard schedule</small></div>
           <div class="sample-train"><canvas data-noise="1" width="256" height="100" role="img" aria-label="Noisy target for 16 plus 33 with shift 1"></canvas><span class="sigma">σ = <output></output></span></div>
@@ -305,14 +306,17 @@
     </figure>
     <figure class="result-panel">
       <figcaption>How fast does DiT learn to add?<small>Single-font addition</small></figcaption>
+      <p class="study-reading">With shift 1, DiT reaches <strong>95% legibility</strong> after 1,800 steps on average. Even at 4,200 steps, it gets just <strong>2.8% of sums right</strong>. With shift 15, it reaches 95% on both measures in 2,300 steps.</p>
       <div class="pair-grid objective-grid">
         <div><h4>Accuracy during training (%)</h4><div class="line-key"><span>Shift 1</span><span>Shift 15</span></div><svg class="learning" viewBox="0 0 410 220" role="img" aria-label="Mean test accuracy during 4,200 training steps, evaluated every 100 steps."><title>Mean test accuracy during 4,200 training steps, evaluated every 100 steps.</title><path d="M42.0,177.0 L390.0,177.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="181.6" class="tick" text-anchor="end">0</text><path d="M42.0,136.5 L390.0,136.5" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="141.1" class="tick" text-anchor="end">25</text><path d="M42.0,96.0 L390.0,96.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="100.6" class="tick" text-anchor="end">50</text><path d="M42.0,55.5 L390.0,55.5" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="60.1" class="tick" text-anchor="end">75</text><path d="M42.0,15.0 L390.0,15.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="19.6" class="tick" text-anchor="end">100</text><path d="M42.0,177.0 L42.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196.0" class="tick" text-anchor="middle">0</text><path d="M158.0,177.0 L158.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="158.0" y="196.0" class="tick" text-anchor="middle">1.4</text><path d="M274.0,177.0 L274.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="274.0" y="196.0" class="tick" text-anchor="middle">2.8</text><path d="M390.0,177.0 L390.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196.0" class="tick" text-anchor="middle">4.2</text><text x="216.0" y="217.0" class="tick" text-anchor="middle">Training steps (thousands)</text><g data-series="1" fill="#ae4b1e"><path stroke="#ae4b1e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 4" d="M50.3,177.0 L58.6,176.5 L66.9,176.5 L75.1,176.5 L83.4,176.2 L91.7,176.7 L100.0,176.7 L108.3,176.7 L116.6,176.7 L124.9,176.5 L133.1,176.2 L141.4,176.2 L149.7,175.9 L158.0,176.5 L166.3,175.9 L174.6,176.7 L182.9,176.7 L191.1,175.7 L199.4,175.7 L207.7,174.9 L216.0,176.2 L224.3,174.6 L232.6,174.6 L240.9,175.4 L249.1,174.1 L257.4,175.1 L265.7,175.9 L274.0,175.4 L282.3,172.9 L290.6,174.6 L298.9,175.1 L307.1,172.1 L315.4,173.8 L323.7,174.1 L332.0,173.3 L340.3,171.8 L348.6,170.5 L356.9,173.3 L365.1,171.3 L373.4,172.9 L381.7,173.3 L390.0,172.5"/><circle cx="390.0" cy="172.5" r="2.75"/></g><g data-series="15" fill="#007565"><path stroke="#007565" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none" d="M50.3,177.0 L58.6,176.2 L66.9,176.5 L75.1,177.0 L83.4,174.9 L91.7,176.2 L100.0,175.7 L108.3,174.6 L116.6,173.8 L124.9,173.4 L133.1,169.7 L141.4,168.4 L149.7,171.0 L158.0,167.6 L166.3,168.6 L174.6,163.7 L182.9,154.8 L191.1,145.4 L199.4,136.2 L207.7,102.8 L216.0,57.1 L224.3,35.6 L232.6,28.3 L240.9,19.1 L249.1,16.9 L257.4,19.4 L265.7,15.8 L274.0,15.0 L282.3,16.9 L290.6,15.0 L298.9,15.0 L307.1,15.0 L315.4,15.0 L323.7,15.0 L332.0,15.0 L340.3,15.0 L348.6,15.0 L356.9,15.0 L365.1,15.0 L373.4,15.0 L381.7,15.0 L390.0,15.0"/><circle cx="390.0" cy="15.0" r="2.75"/></g></svg></div>
         <div><h4>Final accuracy at 4,200 steps</h4>        <div class="metrics"><div class="metric-row"><span>Shift 1</span><i aria-hidden="true"><em style="width:2.8%;background:#ac4e20"></em></i><b>2.8%</b></div><div class="metric-row"><span>Shift 2</span><i aria-hidden="true"><em style="width:14.3%;background:#7da89f"></em></i><b>14.3%</b></div><div class="metric-row"><span>Shift 3</span><i aria-hidden="true"><em style="width:49.8%;background:#7da89f"></em></i><b>49.8%</b></div><div class="metric-row"><span>Shift 4</span><i aria-hidden="true"><em style="width:74.9%;background:#7da89f"></em></i><b>74.9%</b></div><div class="metric-row"><span>Shift 8</span><i aria-hidden="true"><em style="width:99.8%;background:#7da89f"></em></i><b>99.8%</b></div><div class="metric-row"><span>Shift 15</span><i aria-hidden="true"><em style="width:99.9%;background:#007969"></em></i><b>99.9%</b></div></div></div>
       </div>
-      <p class="graph-foot">The lines track a fixed test subset every 100 steps. The bars average full-test accuracy across runs. Shift 1 eventually reaches 97.0% in a longer 22,400-step run.</p>
+      <p class="study-reading practice-budget"><strong>With one font, the gap is largely about learning speed.</strong> Runs that learned to add crossed 50% accuracy after roughly 2,000 high-noise steps. With shift 1, only about 800 of 4,200 steps fall in that range. A longer shift 1 run reaches <strong>97.0%</strong> accuracy.</p>
+      <p class="graph-foot">The curves track a fixed subset every 100 steps. The bars average full-test accuracy across runs. The longer run uses 22,400 steps and a nearly constant learning rate. <a href="paper.pdf#page=23" target="_blank" rel="noopener">Table A2 ↗</a> · <a href="paper.pdf#page=24" target="_blank" rel="noopener">Fig. A3 ↗</a></p>
     </figure>
     <h3 class="result-head" id="stylized">Why does shift 15 struggle with stylized addition?</h3>
-    <p class="lede">There’s only one correct sum for 41 + 32, but now there are eight ways to write 73. With shift 15, accuracy falls from <strong>99.9% with one font</strong> to <strong>57.1% with eight styles</strong>.</p>
+    <p class="lede">For 41 + 32, the answer is always 73. Now there are eight ways to draw it. With shift 15, accuracy falls from <strong>99.9% with one font</strong> to <strong>57.1% with eight styles</strong>.</p>
+    <p class="lede">With <strong>multimodal rendering</strong>, the two skills make conflicting demands. Hiding 73 makes DiT work out the sum. Leaving some strokes visible helps it finish the digits in a consistent style.</p>
     <figure class="result-panel shift-demo" data-schedule="stylized">
       <figcaption>41 + 32 = 73 <button type="button" class="demo-control" data-play>Play</button></figcaption>
       <p class="explain">Pick a style. Both schedules add noise to the same image. Can you still tell which version of 73 you picked?</p>
@@ -350,8 +354,8 @@
       </div>
       <p class="graph-foot">The curves track 200 sums. The bars show a separate run per shift on all 1,000 test sums. Shift 15 improves on shift 1, yet still misses more than four sums in ten.</p>
     </figure>
-    <h3 class="result-head" id="tool">When does the model learn the answer?</h3>
-    <p class="lede">High noise hides the digits that the model could copy. It also erases the strokes that tell it which style to use. We can test when the model pays attention to the sum by putting a <strong>wrong answer</strong> on the canvas.</p>
+    <h3 class="result-head" id="tool">When does the gradient tell DiT which answer is right?</h3>
+    <p class="lede">Do the same noise levels teach DiT to add when the style varies? We change the answer in the training image, hold the question and noise fixed, and measure how much the update to the shared weights changes.</p>
     <div class="result-panel result-explain gradient-probe">
       <figure class="experiment copy-test">
           <figcaption>What if we write 56 instead of 49?</figcaption>
@@ -369,9 +373,9 @@
           </div>
           <p>One model trained with uniform noise, tested at two noise levels.</p>
         </figure>
-      <div><h4>Does the wrong answer change the gradient?</h4>
-        <p>Take 16 + 33. We replace 49 with 56 and keep the question and noise identical. At low noise, DiT copies the wrong digits. At high noise, it recovers 49.</p>
-        <p>We also compare the <strong>gradients</strong> from the two targets. A cosine similarity near 1 means both answers push the model in almost the same direction. Lower similarity means the update depends more on which answer we supplied.</p>
+      <div><h4>Does the model notice the mistake?</h4>
+        <p>At low noise, DiT copies 56. It renders the digits correctly even though the sum is wrong. At high noise, it recovers 49 from the question.</p>
+        <p>We compare the <strong>gradients</strong> for the right and wrong targets. A cosine similarity near 1 means they push the weights in almost the same direction. The lower the similarity, the more the update depends on the answer.</p>
       </div>
     </div>
     <figure class="result-panel gradient-study">
@@ -389,16 +393,16 @@
       <p class="graph-foot">The noise curves use the single-font model trained with uniform noise at 9.8k steps and the stylized model with shift 3 at 22.4k. The training curves average over noise levels for shifts 3 and 15. See <a href="paper.pdf#page=9" target="_blank" rel="noopener">Fig. 5</a>, <a href="paper.pdf#page=11" target="_blank" rel="noopener">Fig. 8</a> and <a href="paper.pdf#page=12" target="_blank" rel="noopener">Fig. 9</a>.</p>
     </figure>
     <figure class="result-panel writing-test">
-      <figcaption>Can two epochs of writing practice help?</figcaption>
-      <p><strong>Computing the sum and drawing it make competing demands.</strong> High noise forces the model to add, but without any visible strokes it often blends different versions of the right number. We give it the last two epochs to practice finishing partially visible digits.</p>
+      <figcaption>Can we train the two skills at different times?</figcaption>
+      <p>At high noise, DiT often blends different styles of the right number. We keep the budget at <strong>20 epochs</strong> and switch the last two to intermediate noise, so DiT can practice finishing partially visible digits.</p>
       <div class="epoch-comparison">
         <div><span>20 epochs at shift 15</span><b>58.5%</b><i aria-hidden="true"></i></div>
         <div><span>18 at shift 15 + 2 at intermediate noise</span><b>80.6%</b><i aria-hidden="true"></i></div>
       </div>
-      <p class="graph-foot">Stylized addition accuracy in a separate 20-epoch experiment, averaged over three seeds. The writing stage samples σ uniformly from 0.3 to 0.9. <a href="paper.pdf#page=26" target="_blank" rel="noopener">Appendix, Fig. A5 ↗</a></p>
+      <p class="graph-foot">Mean stylized addition accuracy across three seeds in a separate experiment. The writing stage samples σ uniformly from 0.3 to 0.9. <a href="paper.pdf#page=26" target="_blank" rel="noopener">Appendix, Fig. A5 ↗</a></p>
     </figure>
     <h3 class="result-head" id="text-shift">What if the answer itself can vary?</h3>
-    <p class="lede">In <strong>text continuation</strong>, we fix the font. Now the model chooses what happens next. Tom might find a puppy or fly a kite. Both fit the opening, but they lead to different stories.</p>
+    <p class="lede">Text continuation fixes the font and introduces <strong>multimodal reasoning</strong>. Tom might find a puppy or fly a kite. Both fit the opening, but each choice changes which words make sense next.</p>
     <figure class="result-panel shift-stories">
       <figcaption>Text continuation <small>TinyStories · 100k steps · PPL ↓</small></figcaption>
       <p class="story-opening">“Once upon a time, there was a little boy named Tom.”</p>
@@ -416,10 +420,10 @@
       <p class="graph-foot">Lower perplexity (PPL) means the words are more predictable given the opening. Scores cover 200 story openings. The images show one example. <a href="paper.pdf#page=14" target="_blank" rel="noopener">Table 3 ↗</a></p>
     </figure>
     <p class="lede">Even at shift 15, Tom “loved to eat bike word frown.” Perplexity improves, yet remains about <strong>27 times</strong> that of the original continuations.</p>
-    <p class="lede">One possible explanation is that <strong>the same word can be both an answer and a clue</strong>. If “puppy” is visible in the noisy target, the model can copy it. Hide it, and the model also loses the clue that makes “it wagged its tail” a natural next sentence. A single shift changes the noise level for both at once.</p>
+    <p class="lede">Here the conflict may arise within reasoning itself. <strong>The same word is both a prediction and a clue.</strong> If “puppy” is visible, DiT can restore its letters without deciding what Tom found. Hiding “puppy” also removes the context that makes “it wagged its tail” a natural next sentence.</p>
     <aside class="objective-takeaway" aria-labelledby="objective-lesson">
       <h3 id="objective-lesson">Insight 1 · Takeaway</h3>
-      <p><strong>High noise discourages copying, but it also hides useful context.</strong> Hiding the digits works for single-font addition. With <strong>multimodal rendering</strong>, intermediate noise helps preserve one style. With <strong>multimodal reasoning</strong>, changing the shift alone still leaves the model struggling to tell a coherent story.</p>
+      <p>With one font, the schedule mainly changes <strong>how fast DiT learns to add</strong>. With multiple valid outputs, <strong>the model faces conflicting demands</strong>. It needs enough noise to reason out the answer and enough context to keep a style or a story consistent.</p>
     </aside>
   </div>
 </section>
@@ -656,7 +660,7 @@
     </div>
 <div class="scene s-end rv" role="img" aria-label="The image generator now wears the crown and says: I can reason, too! The vision-language model says: OK, fair enough."><div class="say b1 t"><p>I can reason, too!</p></div><div class="say b2 v"><p>OK, fair enough.</p></div><div class="ch gen"><span class="bd"><svg class="msc g crown" data-mood="smile" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc2"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc2)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></span><span class="ntag">Image generator</span></div><div class="ch lm"><span class="bd"><svg class="msc l" data-mood="wow" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="100" fill="#6941c6"/><path d="M0 0L94 34.2A100 100 0 0 1 -94 34.2Z" fill="#623cb8"/><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g><rect class="lid" x="-59" y="-43" width="46" height="21" fill="#6941c6"/></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g><rect class="lid" x="13" y="-43" width="46" height="21" fill="#6941c6"/></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#4c2f8f"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></span><span class="ntag">VLM</span></div></div></div>
     <div class="tks mt">
-      <div class="tk rv"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><line x1="4" y1="50" x2="116" y2="50"/><line class="g-mk" x1="82" y1="6" x2="82" y2="50"/><path class="g-hump" d="M12 50C26 50 30 10 40 10S54 50 68 50"/></svg><p><strong>Objective</strong> High noise discourages copying. With many valid answers, the model also needs clues to stay consistent.</p></div>
+      <div class="tk rv"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><line x1="4" y1="50" x2="116" y2="50"/><line class="g-mk" x1="82" y1="6" x2="82" y2="50"/><path class="g-hump" d="M12 50C26 50 30 10 40 10S54 50 68 50"/></svg><p><strong>Objective</strong> Hiding the answer speeds up learning on simple sums. It can also erase the clues needed to maintain a style or a storyline.</p></div>
       <div class="tk rv" style="--d:1"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><g class="g-c1" fill="#6941c6"><circle cx="50" cy="20" r="3"/><circle cx="58" cy="32" r="3"/><circle cx="46" cy="36" r="3"/><circle cx="62" cy="18" r="3"/></g><g fill="#d2570f"><circle cx="60" cy="26" r="3"/><circle cx="54" cy="40" r="3"/><circle cx="66" cy="38" r="3"/><circle cx="56" cy="14" r="3"/></g><g class="g-c3" fill="#067a69"><circle cx="70" cy="22" r="3"/><circle cx="64" cy="30" r="3"/><circle cx="72" cy="34" r="3"/><circle cx="60" cy="44" r="3"/></g></svg><p><strong>Representation</strong> Keep different answers distinct as their appearance varies.</p></div>
       <div class="tk rv" style="--d:2"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><g class="g-cells"><rect x="9" y="12" width="12" height="12" rx="2"/><rect x="9" y="32" width="12" height="12" rx="2"/><rect x="27" y="12" width="12" height="12" rx="2"/><rect x="27" y="32" width="12" height="12" rx="2"/><rect x="45" y="12" width="12" height="12" rx="2"/><rect x="45" y="32" width="12" height="12" rx="2"/><rect x="63" y="12" width="12" height="12" rx="2"/><rect x="63" y="32" width="12" height="12" rx="2"/><rect x="81" y="12" width="12" height="12" rx="2"/><rect x="81" y="32" width="12" height="12" rx="2"/><rect x="99" y="12" width="12" height="12" rx="2"/><rect x="99" y="32" width="12" height="12" rx="2"/></g></svg><p><strong>Factorization</strong> Let each patch use what the model has already written.</p></div>
     </div>
