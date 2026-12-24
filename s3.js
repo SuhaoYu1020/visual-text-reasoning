@@ -1,5 +1,5 @@
 /* s3.js -- shared parts of the 3D scenes of the page (2026-12-22): one WebGL renderer for all of them, camera, captions, input, characters, paper.
-   The opening example and task tour loop in place. The scratchpad stage follows scroll position.
+   The opening stage follows a looping timeline. The other stages follow scroll position.
    Only the stage that fills most of the window is live: it holds the canvas, the others show their last picture.
    The scenes are in s3_scenes.js and gs3d.js.  Without WebGL every stage is replaced by the clip in #<id>-fb. */
 (function(){

@@ -1051,6 +1051,14 @@ body::before{background:#efede8}
 }
 
 /* Three insights and two bonus experiments. */
+.insight-intro .lede{max-width:78ch}
+.insight-questions{margin:18px 0 0;font-size:clamp(16px,1.45vw,18px);line-height:1.44;color:var(--ink2)}
+.insight-questions>div{display:grid;grid-template-columns:9em minmax(0,1fr);column-gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.insight-questions dt{font-weight:600;color:var(--teal)}
+.insight-questions dd{margin:0;text-wrap:pretty}
+@media(max-width:650px){
+  .insight-questions>div{grid-template-columns:1fr;row-gap:3px}
+}
 .lab{margin-top:clamp(22px,3vw,34px);border-radius:18px;background:#faf9f6;box-shadow:0 12px 35px -15px #29243240,0 1px 4px #28262112;overflow:hidden}
 .lab-tabs{display:grid;grid-template-columns:.95fr 1.14fr 1.04fr .91fr .96fr;background:#dfddd7}
 .lab-tabs button{display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;color:var(--ink2);font-size:clamp(16px,1.6vw,21px);letter-spacing:-.027em;font-weight:600;padding:14px 0;line-height:1.25}
@@ -1767,10 +1775,9 @@ body::before{background:#efede8}
 #demo .demo-heading{margin-bottom:12px}
 #demo .hook-d+.hook-d{margin-top:8px}
 #demo .hook-d strong{font-weight:550;color:var(--ink)}
-#s3-base,#s3-tasks{height:auto}
-#s3-base .gs3-stage,#s3-tasks .gs3-stage{position:relative;top:auto;min-height:0}
-#s3-base .gs3-stage{height:clamp(340px,min(56vw,65svh),560px)}
-:is(#s3-base,#s3-tasks) .gs3-in{cursor:default}
+#s3-base{height:auto}
+#s3-base .gs3-stage{position:relative;top:auto;height:clamp(340px,min(56vw,65svh),560px);min-height:0}
+#s3-base .gs3-in,#s3-base .gs3-in.grab{cursor:default}
 #s3-base .gs3-stage canvas,#s3-base .gs3-cap{opacity:var(--picture,1)}
 #s3-base .gs3-cap{bottom:clamp(16px,2.8vh,27px)}
 #s3-base .gs3-s{font-size:clamp(16px,1.8vw,21px)}
@@ -1787,24 +1794,3 @@ body::before{background:#efede8}
   #s3-base-fb .qa-sheet{font-size:clamp(12px,4.4cqw,20px);padding-inline:2.2cqw}
 }
 @media(prefers-reduced-motion:reduce){#s3-base-fb .qa-sheet,#s3-base .gs3-l{transition:none}}
-
-/* The task tour shares the opening demo’s play/pause behavior. */
-.task-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:18px}
-.task-heading .eyebrow{grid-column:1/-1}
-#s3-tasks .gs3-stage{height:clamp(500px,min(64vw,72svh),610px)}
-#s3-tasks-fb>div{transition:transform .35s,box-shadow .35s}
-#s3-tasks-fb .current{transform:translateY(-5px);box-shadow:0 4px 15px #15233c20,0 0 0 2px var(--teal)}
-#s3-tasks-fb .current:nth-child(n+3){box-shadow:0 4px 15px #15233c20,0 0 0 2px var(--vio)}
-@media (max-width:700px){
-  .task-heading{row-gap:12px}
-  .task-heading .eyebrow{grid-column:1;margin:0}
-  .task-heading .hx{grid-column:1/-1;grid-row:2}
-  .task-heading button{grid-column:2;grid-row:1}
-  #s3-tasks .gs3-stage{height:clamp(434px,122vw,535px)}
-  #s3-tasks .gs3-cap{bottom:16px}
-  #s3-tasks .gs3-h{font-size:clamp(22px,6vw,27px)}
-  #s3-tasks .gs3-s{font-size:16px}
-}
-@media(prefers-reduced-motion:reduce){
-  #s3-tasks .gs3-l,#s3-tasks .gs3-g,#s3-tasks-fb>div{transition:none}
-}
