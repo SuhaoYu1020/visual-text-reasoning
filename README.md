@@ -6,7 +6,7 @@ The three insights follow §§5.1–5.3. Static charts, test examples and tables
 
 ## Reading the comparisons
 
-The opening addition example loops in place, independently of scrolling. Select a card to flip it and check the correct answer. The five overview tabs also loop while visible. People who prefer reduced motion can start each animation manually. Scrubbing pauses a demonstration. The charts and final scores stay in view.
+The opening addition example and the four-task staircase loop in place, independently of scrolling. Flip an answer in the opening demo or select a task card to see another example. The staircase holds on the overview for five seconds before starting again. The five overview tabs also loop while visible. People who prefer reduced motion can start each animation manually. Scrubbing pauses a demonstration. The charts and final scores stay in view.
 
 - **Objective** keeps the DiT and VAE fixed. The stylized example follows the same 41 + 42 test image in 16 saved checkpoints for shifts 1 and 15. The lines use these 200-sum evaluations. The bars show the separate 1,000-sum sweep in Fig. 8 and Table 1. The gradient plots use Figs. 5, 8 and 9. The stylized training trajectories compare shifts 3 and 15.
 - **Representation** fixes shift 15 and compares encoders. The main table uses one rendering per question. The separate example with 68 + 6 uses eight.

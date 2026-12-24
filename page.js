@@ -511,6 +511,34 @@ function stepper(root,opt){
     },RM?0.75:0,openingStage);
   }
 
+  // Each interval moves to the next step, then holds the camera still to
+  // leave time to read the example. The final shot compares all four tasks.
+  var tour=window.S3 && window.S3.tasks;
+  var tourStage={element:tour?tour.root:$('#s3-tasks-fb')};
+  var taskCards=$$('#s3-tasks-fb > div'), lastTask=-1;
+  var moves=[[2.3,3.6],[5.8,6.9],[9.3,10.4],[13.9,15.1],[17.6,19.0]];
+  var period=24;
+  comparison($('#tasks'),period*1000,function(p){
+    var t=p*period, pos=0;
+    for(var j=0;j<moves.length;j++){
+      var start=moves[j][0], end=moves[j][1];
+      if(t<start) break;
+      pos=j+Math.min(1,(t-start)/(end-start));
+    }
+    if(tour){
+      tourStage.holdUntil=tour.holdUntil;
+      tour.clock=t;
+      tour.playhead=pos;
+      var fade=Math.min(1,t/0.35,(period-t)/0.35);
+      tour.stage.style.opacity=fade.toFixed(2);
+    }else{
+      var active=Math.round(pos)-1;
+      if(active===lastTask) return;
+      lastTask=active;
+      taskCards.forEach(function(card,i){card.classList.toggle('current',i===active);});
+    }
+  },RM?0.85:0.017,tourStage);
+
   // Invert the standard normal CDF for equally spaced training quantiles.
   // Integrate its density on [0, 5] once, using symmetry for the left half.
   var normalQuantiles=[-Infinity], mass=0.5, bin=501;
