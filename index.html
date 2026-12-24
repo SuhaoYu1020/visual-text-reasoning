@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Can image generators learn visual text reasoning? Interactive 3D scenes explain the tasks, gradient similarity and four findings.">
+<meta name="description" content="Who computes the answer in a generated image? Explore three insights about visual text reasoning and two bonus experiments with STARFlow and visual scratchpads.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="More Than a Renderer: Can Image Generators Learn Visual Text Reasoning?">
-<meta property="og:description" content="Can image generators learn visual text reasoning? Interactive 3D scenes explain the tasks, gradient similarity and four findings.">
+<meta property="og:title" content="Can Image Generators Learn Visual Text Reasoning?">
+<meta property="og:description" content="Who computes the answer in a generated image? Explore three insights about visual text reasoning and two bonus experiments with STARFlow and visual scratchpads.">
 <meta property="og:url" content="https://suhaoyu1020.github.io/visual-text-reasoning/">
-<title>More Than a Renderer</title>
+<title>Can Image Generators Learn Visual Text Reasoning?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=DM+Mono:wght@400;500&family=Caveat:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,16 +21,16 @@
 </svg>
 <header class="nav">
   <div class="nav-in">
-    <a class="brand" href="#top"><svg class="msc g" data-mood="smile" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc3"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc3)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg>More Than a Renderer</a>
+    <a class="brand" href="#top"><svg class="msc g" data-mood="smile" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc3"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc3)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg>Visual Text Reasoning</a>
     <nav aria-label="Sections">
-      <a href="#definition">Task</a>
-      <a href="#parts">Design Choices</a>
-      <a href="#tool">Tool</a>
-      <a href="#objective">Objective</a>
-      <a href="#representation">Representation</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#order">Order</a>
-      <a href="#bonus">Bonus</a>
+      <a href="#definition">Introduction</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#parts">Insights</a>
+      <a href="#objective" aria-label="Insight 1 · Objective">Objective</a>
+      <a href="#representation" aria-label="Insight 2 · Representation">Representation</a>
+      <a href="#architecture" aria-label="Insight 3 · Factorization">Factorization</a>
+      <a href="#order" aria-label="Bonus 1 · Beyond Diffusion">Beyond Diffusion</a>
+      <a href="#bonus" aria-label="Bonus 2 · Visual Scratchpads">Scratchpads</a>
       <a href="#takeaways">Takeaways</a>
     </nav>
   </div>
@@ -43,26 +42,68 @@
 <section class="hero">
   <div class="w">
     <div class="top2"><div class="tl2">
-    <h1><span style="--i:0">More</span> <span style="--i:1">Than</span> <span class="tw2"><span style="--i:2">a</span> <span style="--i:3">Renderer</span></span></h1>
-    <p class="sub">Can Image Generators Learn Visual Text Reasoning?</p>
-    <p class="who">Suhao Yu<sup>*</sup> · Yong-Hyun Park<sup>*</sup> · Joon Hyeok Kim · Jiatao Gu</p>
+    <h1><span style="--i:0">Can Image Generators Learn</span> <span class="tw2" style="--i:1">Visual Text Reasoning?</span></h1>
+    <p class="who">Suhao Yu<sup>*</sup> · Yong-Hyun Park<sup>*</sup><span class="author-sep"> · </span><span class="author-pair">Joon Hyeok Kim · Jiatao Gu</span></p>
     <p class="aff">University of Pennsylvania</p>
     <p class="aff eqc"><sup>*</sup>Equal contribution</p>
     <div class="hact">
-      <a class="hbtn" id="lk-paper" hidden>Paper</a>
+      <a class="hbtn" id="lk-paper" href="paper.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Paper (PDF, opens in a new tab)">Paper</a>
+      <span class="arxiv-status" id="lk-arxiv">arXiv <span>(Coming Soon)</span></span>
       <a class="hbtn" id="lk-code" href="https://github.com/SuhaoYu1020/visual-text-reasoning" target="_blank" rel="noopener">Code</a>
     </div>
     </div>
-<div class="scene s-open" role="img" aria-label="People say: Image generators are just renderers. Who needs diffusion? The language model wears a crown and says: I rule them all! The image generator, a green picture frame with a face, looks sad."><div class="say a1" style="--t:.5s"><p>Image generators are just renderers.</p><span class="fc"><svg class="msc f" data-mood="smile" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="100" fill="#e2783c"/><path d="M0 0L94 34.2A100 100 0 0 1 -94 34.2Z" fill="#cc6c36"/><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#cc6c36"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g></svg></span></div><div class="say a2" style="--t:1.2s"><p>Who needs diffusion?</p><span class="fc"><svg class="msc f" data-mood="smile" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="100" fill="#c44a80"/><path d="M0 0L94 34.2A100 100 0 0 1 -94 34.2Z" fill="#b04373"/><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#b04373"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g></svg></span></div><div class="say a3 v" style="--t:2s"><p>I rule them all!</p></div><div class="ch gen"><span class="bd"><svg class="msc g" data-mood="sad" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc1"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc1)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></span><span class="ntag">Image generator</span></div><div class="ch lm"><span class="bd"><svg class="msc l crown" data-mood="smug" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="100" fill="#6941c6"/><path d="M0 0L94 34.2A100 100 0 0 1 -94 34.2Z" fill="#623cb8"/><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g><rect class="lid" x="-59" y="-43" width="46" height="21" fill="#6941c6"/></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g><rect class="lid" x="13" y="-43" width="46" height="21" fill="#6941c6"/></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#4c2f8f"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></span><span class="ntag">Language model</span></div></div>
+    <div class="scene s-open" aria-hidden="true">
+      <div class="problem-slip"><span data-sum-q>16 + 33</span> = ?</div>
+      <div class="say v" style="--t:.3s"><p>I get <span data-sum-a>49</span>. Draw it!</p></div>
+      <div class="say t" style="--t:.65s"><p>Can I solve it myself?</p></div>
+      <div class="ch lm"><span class="bd"><svg class="msc l" data-mood="smile" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="100" fill="#6941c6"/><path d="M0 0L94 34.2A100 100 0 0 1 -94 34.2Z" fill="#623cb8"/><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g><rect class="lid" x="-59" y="-43" width="46" height="21" fill="#6941c6"/></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g><rect class="lid" x="13" y="-43" width="46" height="21" fill="#6941c6"/></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#4c2f8f"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></span><span class="ntag">Language model</span></div>
+      <div class="ch gen"><span class="bd"><svg id="hero-generator" class="msc g" data-mood="wow" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc1"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc1)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></span><span class="ntag">Image generator</span></div>
+    </div>
+    </div>
+    <div class="hook" id="definition">
+      <div class="demo-heading">
+        <h2 class="hook-h">Who computes the sum?</h2>
+        <button type="button" class="change-sum" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M16.5 8a7 7 0 1 0-.7 5M16.5 3.5V8H12"/></svg>Another sum
+        </button>
+      </div>
+      <div class="routes" aria-live="polite" aria-atomic="true">
+        <div class="route renderer">
+          <div class="role-copy"><h3>Renderer</h3><p>An LLM computes <span data-sum-q>16 + 33</span> and tells the generator what to draw.</p></div>
+          <div class="flow">
+            <div class="station"><div><span class="prompt-quote">“Draw <span data-sum-a>49</span>.”</span></div><span>LLM instruction</span></div>
+            <span class="path-arrow" aria-hidden="true"></span>
+            <div class="station"><div><svg class="route-model" aria-label="Image generator" role="img" viewBox="0 0 200 172"><use href="#hero-generator" width="200" height="172"/></svg></div><span>Render</span></div>
+            <span class="path-arrow" aria-hidden="true"></span>
+            <div class="station"><div><span class="qa-sheet">Q: <span data-sum-q>16 + 33</span> = ?<br>A: <b data-sum-a>49</b></span></div><span>Answer image</span></div>
+          </div>
+        </div>
+        <div class="route reasoner">
+          <div class="role-copy"><h3>Reasoner</h3><p>The generator sees only the question image. It must work out the sum itself.</p></div>
+          <div class="flow">
+            <div class="station"><div><span class="qa-sheet">Q: <span data-sum-q>16 + 33</span> = ?<br>A: <span class="blank-sum"></span></span></div><span>Question image</span></div>
+            <span class="path-arrow" aria-hidden="true"></span>
+            <div class="station"><div><svg class="route-model" aria-label="Image generator" role="img" viewBox="0 0 200 172"><use href="#hero-generator" width="200" height="172"/></svg></div><span>Solve and render</span></div>
+            <span class="path-arrow" aria-hidden="true"></span>
+            <div class="station"><div><span class="qa-sheet">Q: <span data-sum-q>16 + 33</span> = ?<br>A: <b data-sum-a>49</b></span></div><span>Answer image</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lede definition-copy">We call the second task <strong>visual text reasoning</strong>. The model takes a question image and generates an image containing a valid answer. No text tokens enter or leave the model.</p>
+      <p class="lede definition-copy">We use it as a <strong class="proxy">proxy</strong> for a broader range of visual reasoning tasks. Arithmetic lets us measure <strong>legibility</strong> and <strong>accuracy</strong> separately. Can we read the digits? Do they give the right answer?</p>
     </div>
     <div class="hook" id="demo">
-      <p class="hook-h">Can a Diffusion Model Do Addition?</p>
-      <p class="hook-d">We trained a diffusion model on two-digit addition, images in and out. <b>Clean digits, wrong sums.</b></p>
-      <figure class="vid" id="s3-base-fb" hidden><div class="vbox"><video data-src="img/st_base.mp4" data-poster="img/st_base_end.jpg" muted loop playsinline preload="none" aria-label="Does usual training teach it to add? The model is asked 16 + 33 and writes 63. Then sixteen additions, all answered with clean digits and wrong sums. 2.1 percent accuracy on simple addition. The image generator scratches its head: do LLMs really rule them all? The LLM: told you"></video><button class="vpp" type="button" aria-label="Pause or play" aria-pressed="true"><svg class="ic-pause" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg><svg class="ic-play" viewBox="0 0 14 14"><path d="M3 1.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L3.9.7a.6.6 0 0 0-.9.5z"/></svg></button><span class="vbar" aria-hidden="true"><i></i></span></div></figure>
+      <h2 class="hook-h">Can a diffusion model add?</h2>
+      <p class="hook-d">With standard training, the model writes a legible <b>64</b> for 16 + 33. It gets only <b>2.8%</b> of the held-out sums right on average.</p>
+      <div id="s3-base-fb" class="example-fallback" hidden>
+        <p>Question image</p><span class="qa-sheet">Q: 16 + 33 = ?<br>A: <span class="blank-sum"></span></span>
+        <p>Standard training</p><span class="qa-sheet">Q: 16 + 33 = ?<br>A: <b class="wrong">64</b></span>
+        <p>Correct answer</p><span class="qa-sheet">Q: 16 + 33 = ?<br>A: <b>49</b></span>
+      </div>
     <div class="gs3" id="s3-base" style="--n:2.7">
-      <div class="gs3-stage" role="group" aria-label="Interactive 3D scene. Does usual training teach it to add? The model is asked 16 + 33 and writes 63. Then sixteen additions, all answered with clean digits and wrong sums. 2.1 percent accuracy on simple addition. The image generator scratches its head: do LLMs really rule them all? The LLM: told you.">
+      <div class="gs3-stage" role="group" aria-label="Examples of readable but incorrect sums under the standard training schedule. Select a card to reveal the correct sum.">
         <div class="gs3-in" aria-hidden="true"></div>
-        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h"></p><p class="gs3-s">It starts from noise.</p></div><div class="gs3-l"><p class="gs3-h" style="color:#c04c08">16 + 33 is 49, not 63</p><p class="gs3-s"></p></div><div class="gs3-l"><p class="gs3-h" style="color:#c04c08">2.1% right</p><p class="gs3-s"><span class="gs3-tap">Click</span> a card to see the right sum.</p></div></div></div>
+        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h"></p><p class="gs3-s">The generator sees only the question image.</p></div><div class="gs3-l"><p class="gs3-h" style="color:#c04c08">The model writes 64. The sum is 49.</p><p class="gs3-s"></p></div><div class="gs3-l"><p class="gs3-h" style="color:#c04c08">2.8% mean accuracy</p><p class="gs3-s"><span class="gs3-tap">Click</span> a card to see the right sum.</p></div></div></div>
         <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
       </div>
     </div>
@@ -70,16 +111,21 @@
   </div>
 </section>
 
-<section class="sec cut pb" id="definition">
+<section class="sec cut pb" id="tasks">
   <div class="w">
-    <p class="eyebrow rv">Task Definition</p>
-    <h2 class="hx rv">Visual Text Reasoning</h2>
-    <p class="lede rv"><span class="ld">We give the model only an image of a question, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>, and ask it to generate an image with the answer written in: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9468em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">⋅</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</span> No text goes in or out. Unlike text rendering, the model is never told what to write, so it has to work out the answer itself.</p>
-    <figure class="vid" id="s3-tasks-fb" hidden><div class="vbox"><video data-src="img/st_tasks.mp4" data-poster="img/st_tasks_end.jpg" muted loop playsinline preload="none" aria-label="A language model reads the text What is 16 + 33? and writes that the answer is 49. The question becomes an image, and an image generator writes 49 in an image: visual text reasoning. Then a camera climbs a staircase of four tasks, each one step harder: addition, one answer, one look; stylized addition, many fonts and poses; multiplication, multi-hop; text continuation, real language"></video><button class="vpp" type="button" aria-label="Pause or play" aria-pressed="true"><svg class="ic-pause" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg><svg class="ic-play" viewBox="0 0 14 14"><path d="M3 1.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L3.9.7a.6.6 0 0 0-.9.5z"/></svg></button><span class="vbar" aria-hidden="true"><i></i></span></div></figure>
+    <p class="eyebrow rv">Diagnostic tasks</p>
+    <h2 class="hx rv">Four tasks for visual text reasoning</h2>
+    <p class="lede rv">We start with a sum in a fixed style, then vary the font and position of the answer. The other two tasks probe different skills. Text continuation allows many possible endings. Multiplication requires combining partial products to get a single answer.</p>
+    <div id="s3-tasks-fb" class="task-examples" hidden>
+      <div><h3>Simple addition</h3><p>One sum in a fixed style</p><samp>41 + 12 = <b>53</b></samp></div>
+      <div><h3>Stylized addition</h3><p>One sum in many styles</p><samp>41 + 12 = <b class="tilt">53</b></samp></div>
+      <div><h3>Text continuation</h3><p>Many possible endings</p><samp>Tom opened the box. <b>A kitten peeked out.</b></samp></div>
+      <div><h3>Multiplication</h3><p>Several partial products</p><samp>83 × 16 = <b>1328</b></samp></div>
+    </div>
     <div class="gs3" id="s3-tasks" style="--n:5.7">
-      <div class="gs3-stage" role="group" aria-label="Interactive 3D scene. A language model reads the text What is 16 + 33? and writes that the answer is 49. The question becomes an image, and an image generator writes 49 in an image: visual text reasoning. Then a camera climbs a staircase of four tasks, each one step harder: addition, one answer, one look; stylized addition, many fonts and poses; multiplication, multi-hop; text continuation, real language.">
+      <div class="gs3-stage" role="group" aria-label="The first two steps compare simple and stylized addition. Two platforms at the same height show text continuation and multiplication, which test different skills. Select an example to change it.">
         <div class="gs3-in" aria-hidden="true"></div>
-        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h"></p><p class="gs3-s">The question is an image. The answer is an image, too.</p></div><div class="gs3-l"><p class="gs3-h">Addition</p><p class="gs3-s">One answer, one look.</p></div><div class="gs3-l"><p class="gs3-h">Stylized addition</p><p class="gs3-s">+ many fonts and poses</p></div><div class="gs3-l"><p class="gs3-h" style="color:#fff">Multiplication</p><p class="gs3-s" style="color:#fff">+ multi-hop</p></div><div class="gs3-l"><p class="gs3-h" style="color:#fff">Text continuation</p><p class="gs3-s" style="color:#fff">+ real language</p></div><div class="gs3-l"><p class="gs3-h" style="color:#067a69">Four tasks, each one step harder</p><p class="gs3-s"><span class="gs3-tap">Click</span> a card for another one.</p></div></div></div>
+        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h"></p><p class="gs3-s">The question and the answer are both images.</p></div><div class="gs3-l"><p class="gs3-h">Simple addition</p><p class="gs3-s">One sum, one way to draw it.</p></div><div class="gs3-l"><p class="gs3-h">Stylized addition</p><p class="gs3-s">The same sum can appear in many fonts and positions.</p></div><div class="gs3-l"><p class="gs3-h">Text continuation</p><p class="gs3-s">A story opening can lead to many different endings.</p></div><div class="gs3-l"><p class="gs3-h">Multiplication</p><p class="gs3-s">The model must combine partial products to get one answer.</p></div><div class="gs3-l"><p class="gs3-h">Four diagnostic tasks</p><p class="gs3-s"><span class="gs3-tap">Click</span> a card for another example.</p></div></div></div>
         <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
       </div>
     </div>
@@ -88,125 +134,304 @@
 
 <section class="sec cut pg" id="parts">
   <div class="w">
-    <p class="eyebrow rv">Design Choices</p>
-    <h2 class="hx rv" style="max-width:none">In Principle, <span class="dim">We Look at Three Parts.</span></h2>
-    <figure class="vid" id="s3-parts-fb" hidden><div class="vbox"><video data-src="img/st_parts.mp4" data-poster="img/st_parts_end.jpg" muted loop playsinline preload="none" aria-label="The training pipeline: encoder, noise, model and loss; the objective, the representation and the architecture light up in turn. The objective shows two losses: flow matching, which undoes noise and has to choose noise levels, and a normalizing flow, which makes the right image likely"></video><button class="vpp" type="button" aria-label="Pause or play" aria-pressed="true"><svg class="ic-pause" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg><svg class="ic-play" viewBox="0 0 14 14"><path d="M3 1.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L3.9.7a.6.6 0 0 0-.9.5z"/></svg></button><span class="vbar" aria-hidden="true"><i></i></span></div></figure>
-    <div class="gs3" id="s3-parts" style="--n:4.7">
-      <div class="gs3-stage" role="group" aria-label="Interactive 3D scene. The training pipeline: encoder, noise, model and loss; the objective, the representation and the architecture light up in turn. The objective shows two losses: flow matching, which undoes noise and has to choose noise levels, and a normalizing flow, which makes the right image likely.">
-        <div class="gs3-in" aria-hidden="true"></div>
-        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h">Which part keeps it from learning?</p><p class="gs3-s"></p></div><div class="gs3-l"><p class="gs3-h" style="color:#067a69">Objective</p><p class="gs3-s">Undo the noise. But which noise levels?</p></div><div class="gs3-l"><p class="gs3-h" style="color:#067a69">Representation</p><p class="gs3-s">What should images be turned into?</p></div><div class="gs3-l"><p class="gs3-h" style="color:#067a69">Architecture</p><p class="gs3-s">All at once.</p></div><div class="gs3-l"><p class="gs3-h">Three choices decide if it learns</p><p class="gs3-s"><span class="gs3-tap">Click</span> a part to look closer.</p></div></div><div class="gs3-tt"><div class="gs3-sg" role="group" aria-label="Objective" data-b="1" data-seg="obj"><button type="button" data-v="fm" aria-pressed="true">Flow matching</button><button type="button" data-v="nf" aria-pressed="false">Normalizing flow</button></div><div class="gs3-sg" role="group" aria-label="Representation" data-b="2" data-seg="enc"><button type="button" data-v="VAE" aria-pressed="true">VAE</button><button type="button" data-v="MAE" aria-pressed="false">MAE</button><button type="button" data-v="SigLIP2" aria-pressed="false">SigLIP2</button></div><div class="gs3-sg" role="group" aria-label="Architecture" data-b="3" data-seg="arch"><button type="button" data-v="MMDiT" aria-pressed="true">MMDiT</button><button type="button" data-v="AR DiT" aria-pressed="false">AR DiT</button><button type="button" data-v="STARFlow" aria-pressed="false">STARFlow</button></div></div></div>
-        <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
+    <p class="eyebrow rv">Three insights and two bonus experiments</p>
+    <h2 class="hx rv">What helps a generator <span class="dim">learn to reason?</span></h2>
+    <div class="lab rv">
+      <div role="tablist" aria-label="Three insights and two bonus experiments" class="lab-tabs">
+        <button type="button" role="tab" id="tab-h1" aria-selected="true" aria-controls="lab-h1"><span>Insight 1</span> Objective</button>
+        <button type="button" role="tab" id="tab-h2" aria-selected="false" aria-controls="lab-h2" tabindex="-1"><span>Insight 2</span> Representation</button>
+        <button type="button" role="tab" id="tab-h3" aria-selected="false" aria-controls="lab-h3" tabindex="-1"><span>Insight 3</span> Factorization</button>
+        <button type="button" role="tab" id="tab-b1" class="bonus-tab" aria-selected="false" aria-controls="lab-b1" tabindex="-1"><span>Bonus 1</span> Beyond Diffusion</button>
+        <button type="button" role="tab" id="tab-b2" class="bonus-tab" aria-selected="false" aria-controls="lab-b2" tabindex="-1"><span>Bonus 2</span> Scratchpads</button>
+      </div>
+      <div id="lab-h1" role="tabpanel" aria-labelledby="tab-h1" class="lab-panel">
+        <div class="lab-intro">
+          <h3>Denoising can reward copying.</h3>
+          <p>For 16 + 33, the denoiser copies a visible 56 and recovers 49 when the digits are obscured. Training more often with hidden answers raises accuracy from 2.8% to 99.9%.</p>
+          <a href="#objective">Explore insight 1 <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="experiment copy-test">
+          <figcaption>What does the denoiser recover?</figcaption>
+          <div class="noisy-row">
+            <div><strong>Visible</strong><span>σ = 0.3</span></div>
+            <canvas width="256" height="100" data-sigma="0.3" aria-label="Noisy target showing 56">56</canvas>
+            <span class="path-arrow" aria-hidden="true"></span>
+            <div class="guess wrong"><strong>56</strong><span>Copied</span></div>
+          </div>
+          <div class="noisy-row">
+            <div><strong>Hidden</strong><span>σ = 0.9</span></div>
+            <canvas width="256" height="100" data-sigma="0.9" aria-label="The digits are obscured by noise">?</canvas>
+            <span class="path-arrow" aria-hidden="true"></span>
+            <div class="guess"><strong>49</strong><span>Correct</span></div>
+          </div>
+          <p>Same question, same model, different visibility.</p>
+        </figure>
+      </div>
+      <div id="lab-h2" role="tabpanel" aria-labelledby="tab-h2" class="lab-panel" hidden>
+        <div class="lab-intro">
+          <h3>Style can obscure the difference between answers.</h3>
+          <p>Each dot represents one rendering of 72, 73 or 74. SigLIP2 separates these answers more clearly than the VAE. On new sums, accuracy rises from 9.3% to 85.8%.</p>
+          <a href="#representation">Explore insight 2 <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="experiment groups-test">
+          <figcaption>Same answers, different encoders</figcaption>
+          <div class="value-key"><span>72</span><span>73</span><span>74</span></div>
+          <div class="compare-plots">
+            <div><svg viewBox="-121 -121 242 242" data-cloud="vb" aria-label="VAE embeddings overlap" role="img"></svg><p>VAE <strong>9.3%</strong></p></div>
+            <div><svg viewBox="-121 -121 242 242" data-cloud="sb" aria-label="SigLIP2 embeddings form distinct clusters" role="img"></svg><p>SigLIP2 <strong>85.8%</strong></p></div>
+          </div>
+          <p>Test accuracy with varied fonts and positions. Each plot has its own scale.</p>
+        </figure>
+      </div>
+      <div id="lab-h3" role="tabpanel" aria-labelledby="tab-h3" class="lab-panel" hidden>
+        <div class="lab-intro">
+          <h3>What can the next patch see?</h3>
+          <p>DiT updates the whole image together. AR DiT predicts each patch from the ones it has already written. AR DiT gains 9.1 points on stylized addition and 29.7 points on story fluency.</p>
+          <a href="#architecture">Explore insight 3 <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="experiment patch-test">
+          <figcaption>Two ways to write “playtime”</figcaption>
+          <div class="patch-row"><div>DiT</div><div class="word-tiles" data-order="joint" aria-hidden="true"></div></div>
+          <div class="patch-row"><div>AR DiT</div><div class="word-tiles" data-order="row" aria-hidden="true"></div></div>
+          <label class="patch-progress"><output for="patch-count">50% complete</output><input id="patch-count" type="range" min="0" max="16" value="8" aria-label="Generation progress"></label>
+          <p>Move the slider to see how each model writes the same word.</p>
+        </figure>
+      </div>
+      <div id="lab-b1" role="tabpanel" aria-labelledby="tab-b1" class="lab-panel bonus-panel" hidden>
+        <div class="lab-intro">
+          <h3>What can a flow see as it writes?</h3>
+          <p>On single-font sums, only the single-layer flow learns faster than STARFlow. On stylized sums and stories, STARFlow leads the image generators we tested.</p>
+          <a href="#order">Explore bonus 1 <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="experiment flow-test">
+          <figcaption>STARFlow across three tasks</figcaption>
+          <div class="flow-overview">
+            <div><span>Single-font addition<small>First perfect score</small></span><b>8.4k steps</b></div>
+            <div><span>Stylized addition<small>Accuracy on 1,000 sums</small></span><b>95.7%</b></div>
+            <div><span>Text continuation<small>Lowest perplexity</small></span><b>14.4</b></div>
+          </div>
+        </figure>
+      </div>
+      <div id="lab-b2" role="tabpanel" aria-labelledby="tab-b2" class="lab-panel bonus-panel" hidden>
+        <div class="lab-intro">
+          <h3>Can the image itself be a scratchpad?</h3>
+          <p>For 83 × 16, the model can write 498 and 830 above the answer, 1328. Training it to show these partial products raises multiplication accuracy from 34.9% to 99.6%.</p>
+          <a href="#bonus">Explore bonus 2 <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="experiment scratchpad-test">
+          <figcaption>Multiplication accuracy</figcaption>
+          <div class="score-rows">
+            <div class="score-baseline"><span>Answer only</span><b>34.9%</b><i style="--score:34.9%"></i></div>
+            <div class="score-baseline"><span>Two blank lines</span><b>36.3%</b><i style="--score:36.3%"></i></div>
+            <div><span>Two partial products</span><b>99.6%</b><i style="--score:99.6%"></i></div>
+          </div>
+          <p>We tested the same DiT architecture on 809 held-out multiplication questions.</p>
+        </figure>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec cut pb" id="tool">
+<section class="sec finding result-section" id="objective">
   <div class="w">
-    <p class="eyebrow rv">Our Tool</p>
-    <h2 class="hx rv">Gradient Similarity</h2>
-    <p class="lede rv"><span class="ld">Intuitively, if two different targets pull the model in different directions, the model can learn to tell them apart.</span> If they pull it the same way, it cannot.</p>
-    <figure class="vid" id="gs3d-fb" hidden><div class="vbox"><video data-src="img/st_gsim.mp4" data-poster="img/st_gsim_end.jpg" muted loop playsinline preload="none" aria-label="A photo of a dog pulls the model in one direction, drawn as an arrow; another dog pulls in a similar direction, a cat in a different one. Then the answers to 16 + 33: 49 in another font pulls in a similar direction, 81 in a different one. If 49 and 81 pull the same way, the model cannot tell right from wrong"></video><button class="vpp" type="button" aria-label="Pause or play" aria-pressed="true"><svg class="ic-pause" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg><svg class="ic-play" viewBox="0 0 14 14"><path d="M3 1.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L3.9.7a.6.6 0 0 0-.9.5z"/></svg></button><span class="vbar" aria-hidden="true"><i></i></span></div></figure>
-  </div>
-  <div class="gs3" id="gs3d">
-    <div class="gs3-stage" role="group" aria-label="Interactive 3D scene. A photo of a dog pulls the model in one direction, drawn as an arrow; another dog pulls in a similar direction, a cat in a different one. Then the answers to 16 + 33: 49 in another font pulls in a similar direction, 81 in a different one. If 49 and 81 pull the same way, the model cannot tell right from wrong.">
-      <div class="gs3-in" aria-hidden="true"></div>
-      <span class="gs3-g b" aria-hidden="true">gradient</span><span class="gs3-g o" aria-hidden="true">gradient</span>
-      <p class="gs3-q">16 + 33 = ?</p>
-      <div class="gs3-cap">
-        <p class="gs3-v" aria-live="polite"><span>similar directions</span></p>
-        <div class="gs3-ls"><p class="gs3-l on">This is the model.</p><p class="gs3-l">This dog pulls it this way.</p><p class="gs3-l">Another dog should pull the same way.</p><p class="gs3-l">A cat should pull a different way.</p><p class="gs3-l">49 in another font: the same way.</p><p class="gs3-l">A wrong answer: a different way.</p><p class="gs3-l">What if right and wrong pull the same way?<br>Then the model can’t learn which answer is right.</p><p class="gs3-l">Your turn. <span class="gs3-tap">Click</span> an image, or drag an arrow.</p></div>
-        <div class="gs3-t" role="group" aria-label="Arrow to move"><button type="button" class="b" data-w="b" aria-pressed="false" aria-label="Move the blue arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L17 7M8.5 6H18v9.5"/></svg></button><button type="button" class="o" data-w="o" aria-pressed="true" aria-label="Move the orange arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L17 7M8.5 6H18v9.5"/></svg></button></div>
+    <p class="eyebrow tag">Insight 1 · Training objective</p>
+    <a class="paper-ref" href="paper.pdf#page=7" target="_blank" rel="noopener">Paper §5.1 ↗</a>
+    <h2 class="statement">A model can copy a digit <span class="dim">before it can add</span></h2>
+    <p class="lede">When the answer is visible during training, a denoiser can restore its shape even if the sum is wrong. We train the same DiT for 4.2k steps with six schedules. A larger shift hides the answer more often.</p>
+    <figure class="result-panel">
+      <figcaption>Single-font addition <small>Mean accuracy on 1,000 test sums ↑</small></figcaption>
+      <div class="pair-grid objective-grid">
+        <div class="output-pair">
+          <div><span>Shift 1</span><canvas data-strip="out" data-frame="0" width="256" height="100" role="img" aria-label="16 plus 33, generated answer 64">16 plus 33, generated answer 64</canvas><b class="is-wrong">64 · incorrect</b></div>
+          <div><span>Shift 15</span><canvas data-strip="out" data-frame="40" width="256" height="100" role="img" aria-label="16 plus 33, generated answer 49">16 plus 33, generated answer 49</canvas><b>49 · correct</b></div>
+        </div>
+        <div class="metrics"><div class="metric-row"><span>Shift 1</span><i aria-hidden="true"><em style="width:2.8%;background:#ac4e20"></em></i><b>2.8%</b></div><div class="metric-row"><span>Shift 2</span><i aria-hidden="true"><em style="width:14.3%;background:#7da89f"></em></i><b>14.3%</b></div><div class="metric-row"><span>Shift 3</span><i aria-hidden="true"><em style="width:49.8%;background:#7da89f"></em></i><b>49.8%</b></div><div class="metric-row"><span>Shift 4</span><i aria-hidden="true"><em style="width:74.9%;background:#7da89f"></em></i><b>74.9%</b></div><div class="metric-row"><span>Shift 8</span><i aria-hidden="true"><em style="width:99.8%;background:#7da89f"></em></i><b>99.8%</b></div><div class="metric-row"><span>Shift 15</span><i aria-hidden="true"><em style="width:99.9%;background:#007969"></em></i><b>99.9%</b></div></div>
       </div>
-      <div class="gs3-k" role="group" aria-label="Training images"></div>
+      <p class="graph-foot">Each bar is the mean across training runs. Both outputs come from the same test question.</p>
+    </figure>
+    <div id="tool" class="result-panel result-explain">
+      <div><h3>When does the model learn the difference?</h3>
+        <p>In a separate run, we compare a correct 49 with an incorrect 56 for 16 + 33 at the same noise level. At low noise, the two answers produce almost identical training gradients. Once the digits are obscured, the gradients diverge.</p>
+        <p>Shift 15 puts more training examples in this range. Accuracy rises from <strong>2.8% to 99.9%</strong>.</p>
+      </div>
+      <div><h4>Gradient similarity <small>Cosine at 9.8k steps</small></h4><svg class="learning" viewBox="0 0 410 220" role="img" aria-label="Cosine similarity of gradients for correct and incorrect answers at 9.8k steps."><title>Cosine similarity of gradients for correct and incorrect answers at 9.8k steps.</title><path d="M42.0,162.3 L390.0,162.3" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="166.9" class="tick" text-anchor="end">0</text><path d="M42.0,125.5 L390.0,125.5" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="130.1" class="tick" text-anchor="end">0.25</text><path d="M42.0,88.6 L390.0,88.6" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="93.2" class="tick" text-anchor="end">0.5</text><path d="M42.0,51.8 L390.0,51.8" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="56.4" class="tick" text-anchor="end">0.75</text><path d="M42.0,15.0 L390.0,15.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="19.6" class="tick" text-anchor="end">1</text><path d="M42.0,177.0 L42.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196.0" class="tick" text-anchor="middle">0</text><path d="M111.6,177.0 L111.6,181.0" stroke="#9ea4af" stroke-width="1"/><text x="111.6" y="196.0" class="tick" text-anchor="middle">0.2</text><path d="M181.2,177.0 L181.2,181.0" stroke="#9ea4af" stroke-width="1"/><text x="181.2" y="196.0" class="tick" text-anchor="middle">0.4</text><path d="M250.8,177.0 L250.8,181.0" stroke="#9ea4af" stroke-width="1"/><text x="250.8" y="196.0" class="tick" text-anchor="middle">0.6</text><path d="M320.4,177.0 L320.4,181.0" stroke="#9ea4af" stroke-width="1"/><text x="320.4" y="196.0" class="tick" text-anchor="middle">0.8</text><path d="M390.0,177.0 L390.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196.0" class="tick" text-anchor="middle">1</text><text x="216.0" y="217.0" class="tick" text-anchor="middle">Noise level (σ)</text><path d="M285.6,15.0 L285.6,177.0" stroke="#aab4bd" stroke-width="1"/><text x="76.8" y="65.1" class="graph-note" text-anchor="start">Similar gradients</text><g data-series="grad" fill="#6941bc"><path stroke="#6941bc" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none" d="M76.8,20.2 L146.4,18.5 L216.0,18.5 L250.8,62.6 L285.6,135.8 L320.4,165.1 L355.2,172.0 L390.0,157.9"/><circle cx="76.8" cy="20.2" r="4.3"/><circle cx="146.4" cy="18.5" r="4.3"/><circle cx="216.0" cy="18.5" r="4.3"/><circle cx="250.8" cy="62.6" r="4.3"/><circle cx="285.6" cy="135.8" r="4.3"/><circle cx="320.4" cy="165.1" r="4.3"/><circle cx="355.2" cy="172.0" r="4.3"/><circle cx="390.0" cy="157.9" r="4.3"/></g></svg></div>
     </div>
   </div>
 </section>
 
-<section class="sec finding" id="objective">
+<section class="sec finding result-section" id="representation">
   <div class="w">
-    <p class="eyebrow tag rv">Finding 1</p>
-    <p class="statement rv">Reasoning Is Learned Where Gradients Differ.</p>
-    <p class="lede rv">At low noise the noisy image already shows the answer, so a correct and a wrong answer pull the model the same way. Their gradients differ only at high noise.</p>
-    <figure class="vid" id="s3-find1-fb" hidden><div class="vbox"><video data-src="img/st_find1.mp4" data-poster="img/st_find1_end.jpg" muted loop playsinline preload="none" aria-label="A right and a wrong answer at low noise, where the answer is still visible, pull the model in the same direction; at high noise the directions differ. Usual training is mostly low noise and reaches 2.1 percent accuracy; shifting training to high noise reaches 100 percent"></video><button class="vpp" type="button" aria-label="Pause or play" aria-pressed="true"><svg class="ic-pause" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg><svg class="ic-play" viewBox="0 0 14 14"><path d="M3 1.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L3.9.7a.6.6 0 0 0-.9.5z"/></svg></button><span class="vbar" aria-hidden="true"><i></i></span></div></figure>
-    <div class="gs3" id="s3-find1" style="--n:3.7">
-      <div class="gs3-stage" role="group" aria-label="Interactive 3D scene. A right and a wrong answer at low noise, where the answer is still visible, pull the model in the same direction; at high noise the directions differ. Usual training is mostly low noise and reaches 2.1 percent accuracy; shifting training to high noise reaches 100 percent.">
-        <div class="gs3-in" aria-hidden="true"></div>
-        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h" style="color:#1d5fd8">similar directions</p><p class="gs3-s">Low noise: the answer is already visible.</p></div><div class="gs3-l"><p class="gs3-h" style="color:#c04c08">different directions</p><p class="gs3-s">High noise: the model has to work it out.</p></div><div class="gs3-l"><p class="gs3-h" style="color:#c04c08">2.1% accuracy</p><p class="gs3-s">Usual training is mostly at low noise.</p></div><div class="gs3-l"><p class="gs3-h" style="color:#067a69">100% accuracy</p><p class="gs3-s">Shift it to high noise, and the model learns to add.</p></div></div><div class="gs3-tt"><label class="gs3-r" data-b="0 1"><span>clean</span><input type="range" min="0" max="1000" value="0" data-n="s" aria-label="Noise level"><span>noise</span></label><label class="gs3-r" data-b="2 3"><span>low noise</span><input type="range" min="0" max="1000" value="0" data-n="h" aria-label="Where the training steps go"><span>high noise</span></label></div></div>
-        <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
+    <p class="eyebrow tag">Insight 2 · Representation</p>
+    <a class="paper-ref" href="paper.pdf#page=8" target="_blank" rel="noopener">Paper §5.2 ↗</a>
+    <h2 class="statement">Separating answers helps the model <span class="dim">generalize to new sums</span></h2>
+    <p class="lede">For <strong>41 + 32</strong>, a tilted 73 is still correct. The challenge is to keep its different renderings together and distinguish them from 72 and 74. We change the image encoder and train on one rendering per question.</p>
+    <figure class="result-panel">
+      <figcaption>Stylized addition <small>Test accuracy ↑</small></figcaption>
+      <div class="repr-top">
+        <div class="glyphs"><canvas data-strip="looks" data-frame="2" width="640" height="320" role="img" aria-label="Four variations each of 72, 73 and 74">Four variations each of 72, 73 and 74</canvas></div>
+        <table class="repr-table"><thead><tr><th scope="col">Encoder</th><th scope="col">Font</th><th scope="col">Pose</th><th scope="col">Both</th></tr></thead><tbody><tr><th scope="row">VAE</th><td style="--amount:99.7%"><span>99.7%</span></td><td style="--amount:58.6%"><span>58.6%</span></td><td style="--amount:9.3%"><span>9.3%</span></td></tr><tr><th scope="row">DINOv2-B</th><td style="--amount:57.3%"><span>57.3%</span></td><td style="--amount:26.2%"><span>26.2%</span></td><td style="--amount:10.2%"><span>10.2%</span></td></tr><tr><th scope="row">MAE</th><td style="--amount:97.3%"><span>97.3%</span></td><td style="--amount:77.8%"><span>77.8%</span></td><td style="--amount:38.3%"><span>38.3%</span></td></tr><tr><th scope="row">SigLIP2</th><td style="--amount:94%"><span>94.0%</span></td><td style="--amount:95.8%"><span>95.8%</span></td><td style="--amount:85.8%"><span>85.8%</span></td></tr></tbody></table>
       </div>
-    </div>
+      <div class="cloud-title"><h4>When both vary</h4><div class="value-key"><span>72</span><span>73</span><span>74</span></div></div>
+      <div class="repr-dots"><div><span>VAE</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="vb" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>9.3%</b></div><div><span>DINOv2-B</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="db" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>10.2%</b></div><div><span>MAE</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="mb" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>38.3%</b></div><div><span>SigLIP2</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="sb" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>85.8%</b></div></div>
+      <p class="graph-foot">Each dot is a rendering projected into two dimensions. Each plot has its own scale. Pose includes position and rotation.</p>
+    </figure>
+    <p class="lede">With both font and pose varying, the VAE mixes neighboring answers together. SigLIP2 keeps them more distinct, and accuracy on new sums rises from <strong>9.3% to 85.8%</strong>.</p>
   </div>
 </section>
 
-
-<section class="sec finding" id="representation">
+<section class="sec finding result-section" id="architecture">
   <div class="w">
-    <p class="eyebrow tag rv">Finding 2</p>
-    <p class="statement rv" style="max-width:none">A Good Latent:<br><span class="dim">Same Meaning Cluster,<br>Different Meanings Apart.</span></p>
-    <p class="lede rv">With many fonts and poses, the model easily overfits, most of all when answers overlap in the latent.</p>
-    <figure class="vid" id="s3-find2-fb" hidden><div class="vbox"><video data-src="img/st_find2.mp4" data-poster="img/st_find2_end.jpg" muted loop playsinline preload="none" aria-label="The same answer in many fonts, many poses and both: in the VAE latent the clusters of 72, 73 and 74 run into each other and accuracy falls from 100 to 59 to 9 percent. Rho is the squared distance between neighbouring answers over the squared spread of one answer. A grid shows VAE, DINOv2-B, MAE and SigLIP2 with fonts, poses and both; with both varying they reach 9, 10, 38 and 86 percent. Within each latent, accuracy follows rho"></video><button class="vpp" type="button" aria-label="Pause or play" aria-pressed="true"><svg class="ic-pause" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg><svg class="ic-play" viewBox="0 0 14 14"><path d="M3 1.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L3.9.7a.6.6 0 0 0-.9.5z"/></svg></button><span class="vbar" aria-hidden="true"><i></i></span></div></figure>
-    <div class="gs3" id="s3-find2" style="--n:4.7">
-      <div class="gs3-stage" role="group" aria-label="Interactive 3D scene. The same answer in many fonts, many poses and both: in the VAE latent the clusters of 72, 73 and 74 run into each other and accuracy falls from 100 to 59 to 9 percent. Rho is the squared distance between neighbouring answers over the squared spread of one answer. A grid shows VAE, DINOv2-B, MAE and SigLIP2 with fonts, poses and both; with both varying they reach 9, 10, 38 and 86 percent. Within each latent, accuracy follows rho.">
-        <div class="gs3-in" aria-hidden="true"></div>
-        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h">100% accuracy</p><p class="gs3-s">VAE latent, many fonts. Each marble is one image of 72, 73 or 74.</p></div><div class="gs3-l"><p class="gs3-h">59% accuracy</p><p class="gs3-s">Many poses: the answers start to overlap.</p></div><div class="gs3-l"><p class="gs3-h" style="color:#c04c08">9% accuracy</p><p class="gs3-s">Both at once: the answers are mixed.</p></div><div class="gs3-l"><p class="gs3-h">ρ = <span style="color:#1d5fd8">distance²</span> / <span style="color:#c04c08">spread²</span></p><p class="gs3-s">How far apart are two answers, and how far does one spread?</p></div><div class="gs3-l"><p class="gs3-h" style="color:#067a69">SigLIP2 keeps answers apart</p><p class="gs3-s"><span class="gs3-tap">Click</span> a latent to look closer.</p></div></div></div>
-        <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
-      </div>
+    <p class="eyebrow tag">Insight 3 · Factorization</p>
+    <a class="paper-ref" href="paper.pdf#page=11" target="_blank" rel="noopener">Paper §5.3 ↗</a>
+    <h2 class="statement">What can the next patch <span class="dim">see?</span></h2>
+    <p class="lede">DiT updates the entire image at once. AR DiT writes one patch at a time, using earlier patches to predict the next. Both use a denoising loss. AR DiT scores higher on both tasks.</p>
+    <div id="s-gen" class="pair-grid result-grid">
+      <figure class="result-panel">
+        <figcaption>Stylized addition <small>Accuracy ↑ · 1,000 sums</small></figcaption>
+        <div class="task-sample"><p>16 + 33 = ?</p>
+          <div class="style-choices"><canvas data-strip="sty" data-frame="0" width="522" height="130" role="img" aria-label="49 in a different font and pose">49 in a different font and pose</canvas><canvas data-strip="sty" data-frame="1" width="522" height="130" role="img" aria-label="49 in a different font and pose">49 in a different font and pose</canvas><canvas data-strip="sty" data-frame="3" width="522" height="130" role="img" aria-label="49 in a different font and pose">49 in a different font and pose</canvas></div>
+          <small>Three valid renderings of 49</small>
+        </div>
+        <div class="metrics"><div class="metric-row"><span>DiT</span><i aria-hidden="true"><em style="width:85.7%;background:#65738d"></em></i><b>85.7%</b></div><div class="metric-row"><span>AR DiT</span><i aria-hidden="true"><em style="width:94.8%;background:#067A69"></em></i><b>94.8%</b></div></div>
+        <p class="gain">+9.1 <span>percentage points</span></p>
+      </figure>
+      <figure class="result-panel">
+        <figcaption>Text continuation <small>Fluency ↑ · 200 prefixes</small></figcaption>
+        <div class="task-sample"><p>“Once upon a time, there was a little boy named Tom.”</p>
+          <div class="stories" style="--count:2"><div><span>DiT</span><img width="256" height="256" src="img/results/story-dit.png" loading="lazy" alt="Tom had routh olonse and a analk. He loved to eat bike word frown. One day, he saw a big new friends in the distapper."></div><div><span>AR DiT</span><img width="256" height="256" src="img/results/story-ar.png" loading="lazy" alt="Tom was playing with his green toy iron. He loved to make more funny shape and match youth things on his paw."></div></div>
+        </div>
+        <div class="metrics"><div class="metric-row"><span>DiT</span><i aria-hidden="true"><em style="width:21.8%;background:#65738d"></em></i><b>21.8%</b></div><div class="metric-row"><span>AR DiT</span><i aria-hidden="true"><em style="width:51.5%;background:#067A69"></em></i><b>51.5%</b></div></div>
+        <p class="gain">+29.7 <span>percentage points</span></p>
+      </figure>
     </div>
+    <p class="graph-foot">Addition uses eight training renderings per sum. The story images are model outputs at 100k steps. Perplexity falls from 245.5 to 72.4. The architectures and training procedures also differ, so this comparison cannot isolate factorization alone.</p>
   </div>
 </section>
 
-<section class="sec finding" id="architecture">
+<section class="sec finding bonus-study result-section" id="order">
   <div class="w">
-    <p class="eyebrow tag rv">Finding 3</p>
-    <p class="statement rv" style="max-width:none">Noise Control Is Hard. <span class="dim">Models Without It Do Better.</span></p>
-    <p class="lede rv">Writing patch by patch helps. MMDiT needs the right noise shift, AR DiT the right noise on its prefix. STARFlow needs neither.</p>
-    <span id="s-gen"></span>
-    <figure class="vid" id="s3-find3-fb" hidden><div class="vbox"><video data-src="img/st_find3.mp4" data-poster="img/st_find3_end.jpg" muted loop playsinline preload="none" aria-label="Three ways to write an image: MMDiT denoises the whole image together, AR DiT writes patch by patch and denoises each in many steps, STARFlow writes patch by patch, each in a single step. On stylized addition MMDiT ends at 85.7 percent, AR DiT at 94.8 and STARFlow at 95.7. With the noise set wrong MMDiT falls to 57.1 and AR DiT to 53.7 percent; STARFlow has nothing to tune"></video><button class="vpp" type="button" aria-label="Pause or play" aria-pressed="true"><svg class="ic-pause" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg><svg class="ic-play" viewBox="0 0 14 14"><path d="M3 1.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L3.9.7a.6.6 0 0 0-.9.5z"/></svg></button><span class="vbar" aria-hidden="true"><i></i></span></div></figure>
-    <div class="gs3" id="s3-find3" style="--n:3.7">
-      <div class="gs3-stage" role="group" aria-label="Interactive 3D scene. Three ways to write an image: MMDiT denoises the whole image together, AR DiT writes patch by patch and denoises each in many steps, STARFlow writes patch by patch, each in a single step. On stylized addition MMDiT ends at 85.7 percent, AR DiT at 94.8 and STARFlow at 95.7. With the noise set wrong MMDiT falls to 57.1 and AR DiT to 53.7 percent; STARFlow has nothing to tune.">
-        <div class="gs3-in" aria-hidden="true"></div>
-        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h"></p><p class="gs3-s">Three ways to write an image.</p></div><div class="gs3-l"><p class="gs3-h">Writing patch by patch</p><p class="gs3-s">STARFlow writes each patch in one step.</p></div><div class="gs3-l"><p class="gs3-h" style="color:#067a69">With the right noise</p><p class="gs3-s">Accuracy on stylized addition.</p></div><div class="gs3-l"><p class="gs3-h" style="color:#c04c08">With the wrong noise</p><p class="gs3-s">STARFlow has no noise to tune. <span class="gs3-tap">Click</span> a knob to set it right.</p></div></div><div class="gs3-tt"><label class="gs3-r" data-b="0 1"><span>start</span><input type="range" min="0" max="1000" value="0" data-n="p" aria-label="Writing progress"><span>done</span></label></div></div>
-        <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
-      </div>
+    <p class="eyebrow tag">Bonus 1 · Beyond Diffusion</p>
+    <a class="paper-ref" href="paper.pdf#page=13" target="_blank" rel="noopener">Paper §5.4 ↗</a>
+    <h2 class="statement" id="s-order">Can image generators learn <span class="dim">without diffusion?</span></h2>
+    <p class="lede">We start with a single font, so each question has just one correct image. Four normalizing flows (NFs) learn by maximizing the likelihood of that image. We compare them with DiT at two shifts.</p>
+    <div class="nf-gloss">
+      <div><b>Single-layer NF</b>Uses only the question to predict each patch independently.</div>
+      <div><b>STARFlow</b>Uses the question and the patches already written.</div>
+      <div><b>Coupling</b>Uses half a checkerboard of patches to predict the other half.</div>
+      <div><b>Deep-blind coupling</b>Hides the answer from the two blocks that read the question.</div>
     </div>
+    <figure class="result-panel flow-curve">
+      <figcaption>Single-font addition <small>Accuracy ↑ · 200 sums</small></figcaption>
+      <div class="pair-grid line-table"><svg class="learning" viewBox="0 0 410 220" role="img" aria-label="Single-font addition accuracy. STARFlow reaches 100% at 8.4k steps."><title>Single-font addition accuracy. STARFlow reaches 100% at 8.4k steps.</title><path d="M42.0,177.0 L390.0,177.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="181.6" class="tick" text-anchor="end">0</text><path d="M42.0,136.5 L390.0,136.5" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="141.1" class="tick" text-anchor="end">25</text><path d="M42.0,96.0 L390.0,96.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="100.6" class="tick" text-anchor="end">50</text><path d="M42.0,55.5 L390.0,55.5" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="60.1" class="tick" text-anchor="end">75</text><path d="M42.0,15.0 L390.0,15.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="19.6" class="tick" text-anchor="end">100</text><path d="M42.0,177.0 L42.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196.0" class="tick" text-anchor="middle">0</text><path d="M111.6,177.0 L111.6,181.0" stroke="#9ea4af" stroke-width="1"/><text x="111.6" y="196.0" class="tick" text-anchor="middle">7</text><path d="M181.2,177.0 L181.2,181.0" stroke="#9ea4af" stroke-width="1"/><text x="181.2" y="196.0" class="tick" text-anchor="middle">14</text><path d="M250.8,177.0 L250.8,181.0" stroke="#9ea4af" stroke-width="1"/><text x="250.8" y="196.0" class="tick" text-anchor="middle">21</text><path d="M320.4,177.0 L320.4,181.0" stroke="#9ea4af" stroke-width="1"/><text x="320.4" y="196.0" class="tick" text-anchor="middle">28</text><path d="M390.0,177.0 L390.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196.0" class="tick" text-anchor="middle">35</text><text x="216.0" y="217.0" class="tick" text-anchor="middle">Training steps (thousands)</text><g data-series="cf" fill="#C95319"><path stroke="#C95319" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none" d="M55.9,175.4 L69.8,177.0 L83.8,176.2 L97.7,171.3 L111.6,171.3 L125.5,168.1 L139.4,168.9 L153.4,167.3 L167.3,163.2 L181.2,163.2 L195.1,164.8 L209.0,162.4 L223.0,159.2 L236.9,158.4 L250.8,150.3 L264.7,119.5 L278.6,74.9 L292.6,53.1 L306.5,16.6 L320.4,17.4 L334.3,15.8 L348.2,15.8 L362.2,15.0 L376.1,15.0 L390.0,15.0"/><circle cx="390.0" cy="15.0" r="2.75"/></g><g data-series="s1" fill="#98720B"><path stroke="#98720B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 4 2 4" d="M55.9,177.0 L69.8,177.0 L83.8,176.2 L97.7,174.6 L111.6,174.6 L125.5,171.3 L139.4,172.9 L153.4,163.2 L167.3,151.1 L181.2,119.5 L195.1,100.0 L209.0,72.5"/><circle cx="55.9" cy="177.0" r="2.75"/><circle cx="69.8" cy="177.0" r="2.75"/><circle cx="83.8" cy="176.2" r="2.75"/><circle cx="97.7" cy="174.6" r="2.75"/><circle cx="111.6" cy="174.6" r="2.75"/><circle cx="125.5" cy="171.3" r="2.75"/><circle cx="139.4" cy="172.9" r="2.75"/><circle cx="153.4" cy="163.2" r="2.75"/><circle cx="167.3" cy="151.1" r="2.75"/><circle cx="181.2" cy="119.5" r="2.75"/><circle cx="195.1" cy="100.0" r="2.75"/><circle cx="209.0" cy="72.5" r="2.75"/></g><g data-series="blind" fill="#AD5291"><path stroke="#AD5291" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="3 5" d="M55.9,173.8 L69.8,172.1 L83.8,167.3 L97.7,160.0 L111.6,147.8 L125.5,121.1 L139.4,93.6 L153.4,41.7 L167.3,20.7 L181.2,15.0 L195.1,15.8 L209.0,15.0"/><circle cx="55.9" cy="173.8" r="2.75"/><circle cx="69.8" cy="172.1" r="2.75"/><circle cx="83.8" cy="167.3" r="2.75"/><circle cx="97.7" cy="160.0" r="2.75"/><circle cx="111.6" cy="147.8" r="2.75"/><circle cx="125.5" cy="121.1" r="2.75"/><circle cx="139.4" cy="93.6" r="2.75"/><circle cx="153.4" cy="41.7" r="2.75"/><circle cx="167.3" cy="20.7" r="2.75"/><circle cx="181.2" cy="15.0" r="2.75"/><circle cx="195.1" cy="15.8" r="2.75"/><circle cx="209.0" cy="15.0" r="2.75"/></g><g data-series="single" fill="#7A4BC4"><path stroke="#7A4BC4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 4" d="M55.9,175.4 L69.8,19.1 L83.8,19.9 L97.7,15.0 L111.6,20.7 L125.5,15.0 L139.4,15.0 L153.4,15.0 L167.3,15.0 L181.2,15.0 L195.1,15.0 L209.0,15.0"/><circle cx="55.9" cy="175.4" r="2.75"/><circle cx="69.8" cy="19.1" r="2.75"/><circle cx="83.8" cy="19.9" r="2.75"/><circle cx="97.7" cy="15.0" r="2.75"/><circle cx="111.6" cy="20.7" r="2.75"/><circle cx="125.5" cy="15.0" r="2.75"/><circle cx="139.4" cy="15.0" r="2.75"/><circle cx="153.4" cy="15.0" r="2.75"/><circle cx="167.3" cy="15.0" r="2.75"/><circle cx="181.2" cy="15.0" r="2.75"/><circle cx="195.1" cy="15.0" r="2.75"/><circle cx="209.0" cy="15.0" r="2.75"/></g><g data-series="dit" fill="#46577C"><path stroke="#46577C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="7 4" d="M55.9,172.1 L69.8,27.2 L83.8,17.4 L97.7,21.5 L111.6,15.0 L125.5,15.0 L139.4,15.0 L153.4,15.0 L167.3,15.0 L181.2,15.0 L195.1,15.8 L209.0,15.0"/><circle cx="55.9" cy="172.1" r="2.75"/><circle cx="69.8" cy="27.2" r="2.75"/><circle cx="83.8" cy="17.4" r="2.75"/><circle cx="97.7" cy="21.5" r="2.75"/><circle cx="111.6" cy="15.0" r="2.75"/><circle cx="125.5" cy="15.0" r="2.75"/><circle cx="139.4" cy="15.0" r="2.75"/><circle cx="153.4" cy="15.0" r="2.75"/><circle cx="167.3" cy="15.0" r="2.75"/><circle cx="181.2" cy="15.0" r="2.75"/><circle cx="195.1" cy="15.8" r="2.75"/><circle cx="209.0" cy="15.0" r="2.75"/></g><g data-series="sf" fill="#007968"><path stroke="#007968" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none" d="M55.9,176.2 L69.8,172.1 L83.8,172.1 L97.7,136.5 L111.6,33.6 L125.5,15.0 L139.4,15.8 L153.4,16.6 L167.3,15.8 L181.2,15.0 L195.1,15.8 L209.0,15.0"/><circle cx="55.9" cy="176.2" r="2.75"/><circle cx="69.8" cy="172.1" r="2.75"/><circle cx="83.8" cy="172.1" r="2.75"/><circle cx="97.7" cy="136.5" r="2.75"/><circle cx="111.6" cy="33.6" r="2.75"/><circle cx="125.5" cy="15.0" r="2.75"/><circle cx="139.4" cy="15.8" r="2.75"/><circle cx="153.4" cy="16.6" r="2.75"/><circle cx="167.3" cy="15.8" r="2.75"/><circle cx="181.2" cy="15.0" r="2.75"/><circle cx="195.1" cy="15.8" r="2.75"/><circle cx="209.0" cy="15.0" r="2.75"/></g></svg><table class="curve-key"><thead><tr><th scope="col">Model</th><th scope="col">Steps to ≥99%</th><th scope="col">At 16.8k</th></tr></thead><tbody><tr data-key="single"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#7A4BC4" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/></svg>Single-layer NF</th><td>5.6k</td><td>100%</td></tr><tr data-key="sf"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#007968" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/></svg>STARFlow</th><td>8.4k</td><td>100%</td></tr><tr data-key="blind"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#AD5291" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/></svg>Deep-blind coupling</th><td>14k</td><td>100%</td></tr><tr data-key="cf"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#C95319" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/></svg>Coupling</th><td>26.6k</td><td>9%</td></tr><tr data-key="dit"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#46577C" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 4"/></svg>DiT (shift 15)</th><td>7k</td><td>100%</td></tr><tr data-key="s1"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#98720B" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 4 2 4"/></svg>DiT (shift 1)</th><td>—</td><td>64.5%</td></tr></tbody></table></div>
+      <div class="sample-heading">One question at 16.8k steps <b>68 + 6 = 74</b></div>
+      <div class="sum-outputs"><div><span>Single-layer NF</span><img width="256" height="256" src="img/results/add-single.png" loading="lazy" alt="68 + 6, generated answer 74"></div><div><span>STARFlow</span><img width="256" height="256" src="img/results/add-sf.png" loading="lazy" alt="68 + 6, generated answer 74"></div><div><span>Deep-blind</span><img width="256" height="256" src="img/results/add-blind.png" loading="lazy" alt="68 + 6, generated answer 74"></div><div><span>Coupling</span><img width="256" height="256" src="img/results/add-coupling.png" loading="lazy" alt="68 + 6, generated answer 73"></div><div><span>DiT · shift 15</span><img width="256" height="256" src="img/results/add-dit.png" loading="lazy" alt="68 + 6, generated answer 74"></div><div><span>DiT · shift 1</span><img width="256" height="256" src="img/results/add-s1.png" loading="lazy" alt="68 + 6, generated answer 64"></div></div>
+      <p class="graph-foot">Unlike the 4.2k-step study in Insight 1, these runs track 200 sums every 1.4k steps. Coupling first reaches 100% at 32.2k steps.</p>
+    </figure>
+    <p class="lede">Among the flows, only the single-layer NF reaches 99% before <strong>STARFlow</strong>. STARFlow takes <strong>8.4k steps</strong>, close to DiT with shift 15 at 7k. Both coupling and DiT with shift 1 can draw clear digits long before they get the sum right.</p>
+    <a class="nf-jump" href="#coupling">Why does coupling learn so slowly? ↓</a>
+    <h3 class="result-head">What if many outputs are valid?</h3>
+    <p class="lede">A sum can appear in several fonts. A story can unfold in many ways. <strong>STARFlow scores highest on both tasks</strong> among the image generators we tested. The single-layer and deep-blind flows were tested only on single-font addition.</p>
+    <div class="pair-grid result-grid">
+      <figure class="result-panel flow-curve">
+        <figcaption>Stylized addition <small>Accuracy ↑ · 200 sums</small></figcaption>
+        <svg class="learning" viewBox="0 0 410 220" role="img" aria-label="Stylized addition accuracy. STARFlow reaches 95.5% at 22.4k steps."><title>Stylized addition accuracy. STARFlow reaches 95.5% at 22.4k steps.</title><path d="M42.0,177.0 L390.0,177.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="181.6" class="tick" text-anchor="end">0</text><path d="M42.0,136.5 L390.0,136.5" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="141.1" class="tick" text-anchor="end">25</text><path d="M42.0,96.0 L390.0,96.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="100.6" class="tick" text-anchor="end">50</text><path d="M42.0,55.5 L390.0,55.5" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="60.1" class="tick" text-anchor="end">75</text><path d="M42.0,15.0 L390.0,15.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="19.6" class="tick" text-anchor="end">100</text><path d="M42.0,177.0 L42.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196.0" class="tick" text-anchor="middle">0</text><path d="M129.0,177.0 L129.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="129.0" y="196.0" class="tick" text-anchor="middle">5.6</text><path d="M216.0,177.0 L216.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="216.0" y="196.0" class="tick" text-anchor="middle">11.2</text><path d="M303.0,177.0 L303.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="303.0" y="196.0" class="tick" text-anchor="middle">16.8</text><path d="M390.0,177.0 L390.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196.0" class="tick" text-anchor="middle">22.4</text><text x="216.0" y="217.0" class="tick" text-anchor="middle">Training steps (thousands)</text><g data-series="cf" fill="#C95319"><path stroke="#C95319" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none" d="M63.8,177.0 L85.5,175.4 L107.3,176.2 L129.0,176.2 L150.8,175.4 L172.5,177.0 L194.2,177.0 L216.0,175.4 L237.8,176.2 L259.5,176.2 L281.2,172.1 L303.0,172.9 L324.8,175.4 L346.5,170.5 L368.2,170.5 L390.0,171.3"/><circle cx="63.8" cy="177.0" r="2.75"/><circle cx="85.5" cy="175.4" r="2.75"/><circle cx="107.3" cy="176.2" r="2.75"/><circle cx="129.0" cy="176.2" r="2.75"/><circle cx="150.8" cy="175.4" r="2.75"/><circle cx="172.5" cy="177.0" r="2.75"/><circle cx="194.2" cy="177.0" r="2.75"/><circle cx="216.0" cy="175.4" r="2.75"/><circle cx="237.8" cy="176.2" r="2.75"/><circle cx="259.5" cy="176.2" r="2.75"/><circle cx="281.2" cy="172.1" r="2.75"/><circle cx="303.0" cy="172.9" r="2.75"/><circle cx="324.8" cy="175.4" r="2.75"/><circle cx="346.5" cy="170.5" r="2.75"/><circle cx="368.2" cy="170.5" r="2.75"/><circle cx="390.0" cy="171.3" r="2.75"/></g><g data-series="s1" fill="#98720B"><path stroke="#98720B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 4 2 4" d="M63.8,176.2 L85.5,177.0 L107.3,176.2 L129.0,177.0 L150.8,176.2 L172.5,176.2 L194.2,173.8 L216.0,173.8 L237.8,172.9 L259.5,173.8 L281.2,172.9 L303.0,172.1 L324.8,172.9 L346.5,171.3 L368.2,161.6 L390.0,168.1"/><circle cx="63.8" cy="176.2" r="2.75"/><circle cx="85.5" cy="177.0" r="2.75"/><circle cx="107.3" cy="176.2" r="2.75"/><circle cx="129.0" cy="177.0" r="2.75"/><circle cx="150.8" cy="176.2" r="2.75"/><circle cx="172.5" cy="176.2" r="2.75"/><circle cx="194.2" cy="173.8" r="2.75"/><circle cx="216.0" cy="173.8" r="2.75"/><circle cx="237.8" cy="172.9" r="2.75"/><circle cx="259.5" cy="173.8" r="2.75"/><circle cx="281.2" cy="172.9" r="2.75"/><circle cx="303.0" cy="172.1" r="2.75"/><circle cx="324.8" cy="172.9" r="2.75"/><circle cx="346.5" cy="171.3" r="2.75"/><circle cx="368.2" cy="161.6" r="2.75"/><circle cx="390.0" cy="168.1" r="2.75"/></g><g data-series="dit" fill="#46577C"><path stroke="#46577C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="7 4" d="M63.8,177.0 L85.5,176.2 L107.3,177.0 L129.0,177.0 L150.8,177.0 L172.5,172.1 L194.2,172.1 L216.0,166.5 L237.8,163.2 L259.5,154.3 L281.2,141.4 L303.0,129.2 L324.8,126.8 L346.5,117.1 L368.2,109.0 L390.0,103.3"/><circle cx="63.8" cy="177.0" r="2.75"/><circle cx="85.5" cy="176.2" r="2.75"/><circle cx="107.3" cy="177.0" r="2.75"/><circle cx="129.0" cy="177.0" r="2.75"/><circle cx="150.8" cy="177.0" r="2.75"/><circle cx="172.5" cy="172.1" r="2.75"/><circle cx="194.2" cy="172.1" r="2.75"/><circle cx="216.0" cy="166.5" r="2.75"/><circle cx="237.8" cy="163.2" r="2.75"/><circle cx="259.5" cy="154.3" r="2.75"/><circle cx="281.2" cy="141.4" r="2.75"/><circle cx="303.0" cy="129.2" r="2.75"/><circle cx="324.8" cy="126.8" r="2.75"/><circle cx="346.5" cy="117.1" r="2.75"/><circle cx="368.2" cy="109.0" r="2.75"/><circle cx="390.0" cy="103.3" r="2.75"/></g><g data-series="sf" fill="#007968"><path stroke="#007968" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none" d="M63.8,177.0 L85.5,177.0 L107.3,174.6 L129.0,174.6 L150.8,165.7 L172.5,139.7 L194.2,121.9 L216.0,83.0 L237.8,53.9 L259.5,40.1 L281.2,28.0 L303.0,29.6 L324.8,29.6 L346.5,24.7 L368.2,21.5 L390.0,22.3"/><circle cx="63.8" cy="177.0" r="2.75"/><circle cx="85.5" cy="177.0" r="2.75"/><circle cx="107.3" cy="174.6" r="2.75"/><circle cx="129.0" cy="174.6" r="2.75"/><circle cx="150.8" cy="165.7" r="2.75"/><circle cx="172.5" cy="139.7" r="2.75"/><circle cx="194.2" cy="121.9" r="2.75"/><circle cx="216.0" cy="83.0" r="2.75"/><circle cx="237.8" cy="53.9" r="2.75"/><circle cx="259.5" cy="40.1" r="2.75"/><circle cx="281.2" cy="28.0" r="2.75"/><circle cx="303.0" cy="29.6" r="2.75"/><circle cx="324.8" cy="29.6" r="2.75"/><circle cx="346.5" cy="24.7" r="2.75"/><circle cx="368.2" cy="21.5" r="2.75"/><circle cx="390.0" cy="22.3" r="2.75"/></g></svg><table class="curve-key"><thead><tr><th scope="col">Model</th><th scope="col">At 22.4k</th></tr></thead><tbody><tr data-key="sf"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#007968" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/></svg>STARFlow</th><td>95.5%</td></tr><tr data-key="dit"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#46577C" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 4"/></svg>DiT (shift 15)</th><td>45.5%</td></tr><tr data-key="s1"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#98720B" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 4 2 4"/></svg>DiT (shift 1)</th><td>5.5%</td></tr><tr data-key="cf"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#C95319" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/></svg>Coupling</th><td>3.5%</td></tr></tbody></table>
+        <p class="graph-foot">Each sum has eight training styles. These outputs show the same test sum at 22.4k steps.</p>
+        <div class="sum-outputs two"><div><span>STARFlow</span><img width="256" height="256" src="img/results/add-style_sf.png" loading="lazy" alt="68 + 6, generated answer 74"></div><div><span>DiT · shift 15</span><img width="256" height="256" src="img/results/add-style_dit.png" loading="lazy" alt="68 + 6, generated answer 67"></div><div><span>DiT · shift 1</span><img width="256" height="256" src="img/results/add-style_s1.png" loading="lazy" alt="68 + 6, generated answer 37"></div><div><span>Coupling</span><img width="256" height="256" src="img/results/add-style_coupling.png" loading="lazy" alt="68 + 6, generated answer 70"></div></div>
+      </figure>
+      <figure class="result-panel flow-curve">
+        <figcaption>Text continuation <small>Perplexity ↓ · log scale</small></figcaption>
+        <svg class="learning" viewBox="0 0 410 220" role="img" aria-label="Story perplexity. STARFlow reaches 14.4 at 93.8k steps."><title>Story perplexity. STARFlow reaches 14.4 at 93.8k steps.</title><path d="M42.0,177.0 L390.0,177.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="181.6" class="tick" text-anchor="end">10</text><path d="M42.0,111.6 L390.0,111.6" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="116.2" class="tick" text-anchor="end">100</text><path d="M42.0,46.2 L390.0,46.2" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="50.8" class="tick" text-anchor="end">1000</text><path d="M42.0,177.0 L42.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196.0" class="tick" text-anchor="middle">0</text><path d="M129.0,177.0 L129.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="129.0" y="196.0" class="tick" text-anchor="middle">25</text><path d="M216.0,177.0 L216.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="216.0" y="196.0" class="tick" text-anchor="middle">50</text><path d="M303.0,177.0 L303.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="303.0" y="196.0" class="tick" text-anchor="middle">75</text><path d="M390.0,177.0 L390.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196.0" class="tick" text-anchor="middle">100</text><text x="216.0" y="217.0" class="tick" text-anchor="middle">Training steps (thousands)</text><g data-series="cf" fill="#C95319"><path stroke="#C95319" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none" d="M46.9,21.4 L51.7,22.1 L56.6,24.3 L61.5,25.0 L66.4,27.5 L71.2,28.1 L76.1,27.8 L81.0,26.7 L85.8,26.8 L90.7,29.1 L95.6,28.1 L100.5,29.0 L105.3,26.6 L110.2,29.6 L115.1,28.8 L120.0,29.3 L124.8,28.0 L129.7,29.4 L134.6,31.5 L139.4,29.4 L144.3,29.0 L149.2,30.9 L154.1,29.8 L158.9,29.9 L163.8,29.3 L168.7,31.7 L173.5,32.5 L178.4,31.5 L183.3,28.5 L188.2,30.2 L193.0,30.5 L197.9,31.2 L202.8,31.1 L207.6,31.7"/><circle cx="207.6" cy="31.7" r="2.75"/></g><g data-series="s1" fill="#98720B"><path stroke="#98720B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 4 2 4" d="M46.9,16.1 L51.7,24.4 L56.6,25.9 L61.5,28.2 L66.4,33.2 L71.2,33.3 L76.1,32.0 L81.0,37.7 L85.8,33.7 L90.7,39.0 L95.6,39.4 L100.5,37.9 L105.3,37.7 L110.2,39.3 L115.1,38.9 L120.0,37.8 L124.8,40.2 L129.7,45.5 L134.6,48.4 L139.4,45.0 L144.3,42.6 L149.2,53.0 L154.1,48.8 L158.9,51.6 L163.8,50.1 L168.7,43.2 L173.5,49.3 L178.4,48.7 L183.3,46.7 L188.2,48.9 L193.0,44.0 L197.9,49.5 L202.8,48.6 L207.6,51.9 L212.5,52.1 L217.4,48.4 L222.3,53.0 L227.1,50.1 L232.0,47.6 L236.9,46.7 L241.8,48.0 L246.6,50.3 L251.5,58.7 L256.4,56.0 L261.2,55.7 L266.1,55.2 L271.0,48.9 L275.9,58.0 L280.7,49.8 L285.6,58.1 L290.5,52.6 L295.3,52.5 L300.2,54.4 L305.1,56.2 L310.0,53.0 L314.8,50.3 L319.7,54.1 L324.6,51.6 L329.4,54.0 L334.3,53.0 L339.2,52.8 L344.1,58.7 L348.9,58.1 L353.8,56.3 L358.7,57.2 L363.6,57.9 L368.4,51.1 L373.3,54.7 L378.2,64.1 L383.0,52.7 L387.9,55.5 L390.0,52.7"/><circle cx="390.0" cy="52.7" r="2.75"/></g><g data-series="ar" fill="#358CC4"><path stroke="#358CC4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="3 4" d="M46.9,26.9 L51.7,39.6 L56.6,47.2 L61.5,51.2 L66.4,55.9 L71.2,59.8 L76.1,65.4 L81.0,70.7 L85.8,73.0 L90.7,77.0 L95.6,78.2 L100.5,83.0 L105.3,81.4 L110.2,87.8 L115.1,91.3 L120.0,90.7 L124.8,91.8 L129.7,88.1 L134.6,99.4 L139.4,96.3 L144.3,98.1 L149.2,103.4 L154.1,98.8 L158.9,99.0 L163.8,102.4 L168.7,102.8 L173.5,100.0 L178.4,106.2 L183.3,104.0 L188.2,107.5 L193.0,108.5 L197.9,108.4 L202.8,110.4 L207.6,109.7 L212.5,106.8 L217.4,113.1 L222.3,110.1 L227.1,117.8 L232.0,111.4 L236.9,109.1 L241.8,113.8 L246.6,113.4 L251.5,108.5 L256.4,116.0 L261.2,112.2 L266.1,113.9 L271.0,114.1 L275.9,115.0 L280.7,121.0 L285.6,114.4 L290.5,117.8 L295.3,115.4 L300.2,119.1 L305.1,118.0 L310.0,119.6 L314.8,116.5 L319.7,116.0 L324.6,116.4 L329.4,120.1 L334.3,119.7 L339.2,115.5 L344.1,115.5 L348.9,121.8 L353.8,119.8 L358.7,118.1 L363.6,120.3 L368.4,121.6 L373.3,120.3 L378.2,122.5 L383.0,117.8 L387.9,122.9 L390.0,120.8"/><circle cx="390.0" cy="120.8" r="2.75"/></g><g data-series="dit" fill="#46577C"><path stroke="#46577C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="7 4" d="M46.9,22.5 L51.7,27.2 L56.6,31.8 L61.5,36.8 L66.4,42.4 L71.2,40.8 L76.1,48.8 L81.0,49.6 L85.8,52.2 L90.7,52.9 L95.6,53.5 L100.5,58.2 L105.3,54.0 L110.2,55.5 L115.1,60.3 L120.0,60.7 L124.8,61.0 L129.7,62.4 L134.6,59.5 L139.4,70.0 L144.3,59.7 L149.2,64.9 L154.1,64.6 L158.9,64.7 L163.8,69.8 L168.7,65.8 L173.5,67.7 L178.4,71.8 L183.3,76.6 L188.2,69.3 L193.0,69.8 L197.9,69.0 L202.8,72.0 L207.6,71.0 L212.5,78.6 L217.4,71.4 L222.3,73.1 L227.1,71.0 L232.0,75.9 L236.9,75.0 L241.8,78.3 L246.6,74.0 L251.5,71.3 L256.4,77.8 L261.2,74.5 L266.1,81.6 L271.0,81.3 L275.9,78.8 L280.7,78.6 L285.6,79.3 L290.5,75.7 L295.3,81.5 L300.2,76.8 L305.1,78.8 L310.0,81.3 L314.8,81.8 L319.7,76.0 L324.6,82.9 L329.4,83.9 L334.3,83.6 L339.2,81.3 L344.1,85.8 L348.9,84.8 L353.8,86.2 L358.7,83.0 L363.6,80.8 L368.4,83.2 L373.3,78.8 L378.2,82.9 L383.0,89.8 L387.9,86.9 L390.0,86.1"/><circle cx="390.0" cy="86.1" r="2.75"/></g><g data-series="sf" fill="#007968"><path stroke="#007968" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none" d="M46.9,56.4 L51.7,82.1 L56.6,100.5 L61.5,104.0 L66.4,113.2 L71.2,116.9 L76.1,122.4 L81.0,122.9 L85.8,127.4 L90.7,128.1 L95.6,132.7 L100.5,133.2 L105.3,133.7 L110.2,137.1 L115.1,135.4 L120.0,141.1 L124.8,139.1 L129.7,139.3 L134.6,141.5 L139.4,143.4 L144.3,148.2 L149.2,148.0 L154.1,148.7 L158.9,148.7 L163.8,147.2 L168.7,150.9 L173.5,153.7 L178.4,149.4 L183.3,149.5 L188.2,152.8 L193.0,153.0 L197.9,156.6 L202.8,156.3 L207.6,155.8 L212.5,159.3 L217.4,154.2 L222.3,158.4 L227.1,161.4 L232.0,156.6 L236.9,161.2 L241.8,160.9 L246.6,157.8 L251.5,158.3 L256.4,159.3 L261.2,158.7 L266.1,163.7 L271.0,157.1 L275.9,158.8 L280.7,162.9 L285.6,159.3 L290.5,160.1 L295.3,163.3 L300.2,161.9 L305.1,160.5 L310.0,161.2 L314.8,162.5 L319.7,166.4 L324.6,162.5 L329.4,163.2 L334.3,164.8 L339.2,163.6 L344.1,163.0 L348.9,163.9 L353.8,163.5 L358.7,162.3 L363.6,163.1 L368.4,166.7 L373.3,165.1 L378.2,162.7 L383.0,163.4 L387.9,163.4 L390.0,165.2"/><circle cx="390.0" cy="165.2" r="2.75"/><path d="M368.4,166.7 L354.4,141.7" stroke="#007968" stroke-width="1"/><circle cx="368.4" cy="166.7" r="4.2"/><text x="353.4" y="142.7" class="graph-note" text-anchor="end">14.4</text></g></svg><table class="curve-key"><thead><tr><th scope="col">Model</th><th scope="col">At 100k</th></tr></thead><tbody><tr data-key="sf"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#007968" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/></svg>STARFlow</th><td>15.2</td></tr><tr data-key="ar"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#358CC4" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4"/></svg>AR DiT</th><td>72.4</td></tr><tr data-key="dit"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#46577C" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 4"/></svg>DiT (shift 15)</th><td>245.5</td></tr><tr data-key="s1"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#98720B" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 4 2 4"/></svg>DiT (shift 1)</th><td>795.1</td></tr><tr data-key="cf"><th scope="row"><svg viewBox="0 0 26 10" aria-hidden="true" class="swatch"><path d="M1 5H25" fill="none" stroke="#C95319" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/></svg>Coupling</th><td>—</td></tr></tbody></table>
+        <p class="graph-foot">STARFlow writes by column. Its lowest perplexity is <strong>14.4 at 93.8k</strong>. The coupling run ended before 100k.</p><div class="story-peek"><span>Story opening</span><p>“Once upon a time, there was a little boy named Tom.”</p><span>STARFlow · first sentence as generated</span><p>“Tom liked to waar his favorite daring sunglasses.”</p></div>
+      </figure>
+    </div>
+    <figure class="result-panel story-ex">
+      <figcaption>One opening, three continuations <small>Model outputs at 100k steps</small></figcaption>
+      <p class="prefix">“Once upon a time, there was a little boy named Tom.”</p>
+      <div class="stories" style="--count:3"><div><span>DiT · shift 15</span><img width="256" height="256" src="img/results/story-dit.png" loading="lazy" alt="Tom had routh olonse and a analk. He loved to eat bike word frown. One day, he saw a big new friends in the distapper."></div><div><span>STARFlow · rows</span><img width="256" height="256" src="img/results/story-ras.png" loading="lazy" alt="He lived in a small house with his mom and dad. Tom loved to peen in his wardrobe every day."></div><div><span>STARFlow · columns</span><img width="256" height="256" src="img/results/story-sf.png" loading="lazy" alt="Tom liked to waar his favorite daring sunglasses. One day, Tom saw a big tree and wanted to climb it."></div></div>
+      <details class="order-film"><summary>See how STARFlow writes by row and by column</summary>
+        <video controls playsinline muted preload="none" poster="img/st_find4_end.jpg" src="img/st_find4.mp4" aria-label="Raster order writes the top halves of all eight letters in playtime first. Column order completes the first four letters in the same number of patches."></video>
+      </details>
+    </figure>
+    <div class="benchmark-wrap primary-results">
+      <table class="benchmark">
+        <caption>Full test results</caption>
+        <thead>
+          <tr><th rowspan="2" scope="col">Model</th><th scope="col">Stylized addition</th><th scope="colgroup" colspan="2">Text continuation</th></tr>
+          <tr><th scope="col">Accuracy ↑</th><th scope="col">Fluency ↑</th><th scope="col">PPL ↓</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">DiT · shift 1</th><td>2.8%</td><td>6.0%</td><td>795.1</td></tr>
+          <tr><th scope="row">DiT · shift 3</th><td>85.7%</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">DiT · shift 15</th><td>57.1%</td><td>21.8%</td><td>245.5</td></tr>
+          <tr><th scope="row">AR DiT</th><td>94.8%</td><td>51.5%</td><td>72.4</td></tr>
+          <tr><th scope="row">STARFlow · rows</th><td><strong>95.7%</strong></td><td>65.0%</td><td>50.8</td></tr>
+          <tr><th scope="row">STARFlow · columns</th><td>—</td><td><strong>89.0%</strong></td><td><strong>15.2</strong></td></tr>
+        </tbody>
+      </table>
+      <p>We score 1,000 sums at 22.4k steps and 200 story prefixes at 100k. The learning curves use a 200-sum subset. Fluency is the share of sentences judged fluent. Lower perplexity (PPL) is better. A dash means no result was reported. <a href="paper.pdf#page=14" target="_blank" rel="noopener">Table 3 ↗</a></p>
+    </div>
+    <section class="substudy nf-study" id="coupling" aria-labelledby="coupling-title">
+      <h3 id="coupling-title">Why can a flow make the same mistake as diffusion?</h3>
+      <p class="lede">Both can learn to finish a digit from a visual clue. A denoiser may still see a faint 4. A coupling block predicting the top of the 4 in <strong>68 + 6 = 74</strong> can see its bottom half. In either case, completing the shape can reduce the training loss before the model learns to add.</p>
+            <figure class="nf-demo rv">
+        <figcaption>What can the block see during training?</figcaption>
+        <div class="nf-comparison">
+          <div class="nf-illustration">
+            <div class="nf-input">Q: 68 + 6 = ?</div>
+            <div class="nf-mask" aria-hidden="true"></div>
+            <div class="nf-key"><span>Visible</span><span>Hidden</span><span>To predict</span></div>
+            <p id="nf-explain" aria-live="polite">The checkerboard exposes the lower half of the 4 while the block predicts the upper half.</p>
+          </div>
+          <div class="nf-results">
+            <p class="nf-instruction">Select a model to compare its mask.</p>
+            <div class="nf-row nf-head" aria-hidden="true"><span>Model</span><span>Accuracy<br>at 16.8k</span><span>Steps to<br>≥99%</span></div>
+            <div role="group" aria-label="Simple addition results by model" class="nf-models">
+              <button type="button" class="nf-row" data-mask="coupling" aria-pressed="true" aria-controls="nf-explain" aria-label="Coupling, 9% at 16.8k steps, first reaches 99% at 26.6k"><span>Coupling</span><b>9%</b><span>26.6k</span></button>
+              <button type="button" class="nf-row" data-mask="blind" aria-pressed="false" aria-controls="nf-explain" aria-label="Deep-blind coupling, 100% at 16.8k steps, first reaches at least 99% at 14k"><span>Deep-blind coupling</span><b>100%</b><span>14.0k</span></button>
+              <button type="button" class="nf-row" data-mask="ar" aria-pressed="false" aria-controls="nf-explain" aria-label="STARFlow, 100% at 16.8k steps, first reaches at least 99% at 8.4k"><span>STARFlow</span><b>100%</b><span>8.4k</span></button>
+              <button type="button" class="nf-row" data-mask="gaussian" aria-pressed="false" aria-controls="nf-explain" aria-label="Single-layer NF, 100% at 16.8k steps, first reaches at least 99% at 5.6k"><span>Single-layer NF</span><b>100%</b><span>5.6k</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="nf-note">The diagram illustrates which patch positions are visible to a block that reads the question. We check 200 held-out sums every 1.4k steps and report the first checkpoint at or above 99% accuracy. <a href="paper.pdf#page=13" target="_blank" rel="noopener">Table 2 ↗</a></p>
+      </figure>
 
+      <p class="lede">Changing only the mask in the two blocks that read the question raises accuracy from <strong>9% to 100%</strong> at 16.8k steps. With the original mask, eight draws of the same sum produce an average of 5.78 different units digits. STARFlow gives the correct digit on every draw.</p>
+      <p class="graph-foot">We resampled 40 questions. In a separate story comparison at 44.8k steps, STARFlow reaches 70.9% fluency and coupling 1.6%. <a href="paper.pdf#page=28" target="_blank" rel="noopener">Appendix E ↗</a></p>
+      <h4>How STARFlow balances context and copying</h4>
+      <p class="lede">A single-layer flow learns a fixed rendering quickly. If it must choose a font at random, independent patches have no way to share that choice. Coupling lets patches coordinate, but it can also expose the answer.</p>
+      <p class="lede"><strong>STARFlow can use what it has already written.</strong> Earlier letters establish a font or a story. When the model starts the 4, its later strokes are still hidden. This may explain why it learns single-font sums quickly and leads on the two tasks with many valid outputs.</p>
+    </section>
   </div>
 </section>
 
-<section class="sec finding" id="order">
+<section class="sec finding bonus-study" id="bonus">
   <div class="w">
-    <p class="eyebrow tag rv">Finding 4</p>
-    <p class="statement rv" id="s-order">Order Matters <span class="dim">for AR.</span></p>
-    <p class="lede rv">A character is usually cut into an upper and a lower patch. Column order writes the two halves together, and STARFlow's stories become as fluent as a language model's.</p>
-    <figure class="vid" id="s3-find4-fb" hidden><div class="vbox"><video data-src="img/st_find4.mp4" data-poster="img/st_find4_end.jpg" muted loop playsinline preload="none" aria-label="The word playtime written row by row, halfway only the top halves, and column by column, halfway four whole letters; then one story prefix continued by MMDiT, STARFlow row by row and STARFlow column by column, rated 22, 65 and 90 percent fluent. STARFlow by column and a language model trained on the text are both at 90 percent"></video><button class="vpp" type="button" aria-label="Pause or play" aria-pressed="true"><svg class="ic-pause" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg><svg class="ic-play" viewBox="0 0 14 14"><path d="M3 1.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L3.9.7a.6.6 0 0 0-.9.5z"/></svg></button><span class="vbar" aria-hidden="true"><i></i></span></div></figure>
-    <div class="gs3" id="s3-find4" style="--n:3.7">
-      <div class="gs3-stage" role="group" aria-label="Interactive 3D scene. The word playtime written row by row, halfway only the top halves, and column by column, halfway four whole letters; then one story prefix continued by MMDiT, STARFlow row by row and STARFlow column by column, rated 22, 65 and 90 percent fluent. STARFlow by column and a language model trained on the text are both at 90 percent.">
-        <div class="gs3-in" aria-hidden="true"></div>
-        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h">Which order should it write in?</p><p class="gs3-s"></p></div><div class="gs3-l"><p class="gs3-h">Halfway</p><p class="gs3-s">Rows give half letters, columns give whole ones.</p></div><div class="gs3-l"><p class="gs3-h">Column order writes better stories</p><p class="gs3-s">They continue “… a little boy named Tom.” <span class="gs3-tap">Click</span> a story to read it.</p></div><div class="gs3-l"><p class="gs3-h" style="color:#067a69">As fluent as a language model</p><p class="gs3-s">The language model is trained on the text itself.</p></div></div><div class="gs3-tt"><label class="gs3-r" data-b="0 1"><span>start</span><input type="range" min="0" max="1000" value="0" data-n="p" aria-label="Writing progress"><span>done</span></label></div></div>
-        <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
+    <p class="eyebrow tag rv">Bonus 2 · Visual Scratchpads</p>
+    <a class="paper-ref" href="paper.pdf#page=15" target="_blank" rel="noopener">Paper §5.5 ↗</a>
+    <h2 class="statement rv">Writing out the steps <span class="dim">improves accuracy</span></h2>
+    <p class="lede rv">Can the generator use its own canvas to work out a product? For 83 × 16, it can write 498 and 830 in the same image before giving the sum, 1328.</p>
+    <p class="lede rv">With only the final answer in the target, DiT gets <strong>34.9%</strong> right. Leaving two empty lines gives <strong>36.3%</strong>. Training it to write the two partial products there raises accuracy to <strong>99.6%</strong>.</p>
+    <figure class="result-panel multi-results">
+      <figcaption>Multiplication <small>Accuracy ↑ · 809 questions</small></figcaption>
+      <div class="pair-grid objective-grid">
+        <div class="output-pair"><div><span>Answer only</span><samp>Q: 83 × 16 = ?<br>A: <i>1388</i></samp><b class="is-wrong">1388 · incorrect</b></div>
+        <div><span>With steps</span><samp>Q: 83 × 16 = ?<br>83 × 6 = 498<br>83 × 10 = 830<br>A: <i>1328</i></samp><b>1328 · correct</b></div></div>
+        <div class="metrics"><div class="metric-row"><span>Answer only</span><i aria-hidden="true"><em style="width:34.9%;background:#65738d"></em></i><b>34.9%</b></div><div class="metric-row"><span>Blank lines</span><i aria-hidden="true"><em style="width:36.3%;background:#65738d"></em></i><b>36.3%</b></div><div class="metric-row"><span>With steps</span><i aria-hidden="true"><em style="width:99.6%;background:#067A69"></em></i><b>99.6%</b></div></div>
       </div>
-    </div>
-    <p class="gs3-fc">Fluency: share of generated stories an LLM judge rates fluent, read from the image by OCR.</p>
-
-  </div>
-</section>
-
-<section class="sec cut pb" id="bonus">
-  <div class="w">
-    <p class="eyebrow rv">Bonus</p>
-    <h2 class="hx rv">Inner CoT <span class="dim">Helps!</span></h2>
-    <p class="lede rv">We find that the model fails on the multiplication task when it writes the product directly. With the partial products in the same image, it goes correct.</p>
+      <p class="graph-foot">The examples transcribe two model outputs for the same question. Blank lines give the model extra space without showing any intermediate steps.</p>
+    </figure>
+    <details class="extra-scratch"><summary>Watch the model write the partial products</summary>
     <figure class="vid" id="s3-bonus-fb" hidden><div class="vbox"><video data-src="img/st_bonus.mp4" data-poster="img/st_bonus_end.jpg" muted loop playsinline preload="none" aria-label="Two models answer 83 times 16. Answer only: 1388, wrong, 34.9 percent accuracy. Steps first in the same image: 498, 830, then 1328, right, 99.6 percent. The image generator gets the crown: I can reason, too"></video><button class="vpp" type="button" aria-label="Pause or play" aria-pressed="true"><svg class="ic-pause" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg><svg class="ic-play" viewBox="0 0 14 14"><path d="M3 1.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L3.9.7a.6.6 0 0 0-.9.5z"/></svg></button><span class="vbar" aria-hidden="true"><i></i></span></div></figure>
     <div class="gs3" id="s3-bonus" style="--n:2.7">
       <div class="gs3-stage" role="group" aria-label="Interactive 3D scene. Two models answer 83 times 16. Answer only: 1388, wrong, 34.9 percent accuracy. Steps first in the same image: 498, 830, then 1328, right, 99.6 percent. The image generator gets the crown: I can reason, too.">
         <div class="gs3-in" aria-hidden="true"></div>
-        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h">Can it work step by step inside one image?</p><p class="gs3-s"></p></div><div class="gs3-l"><p class="gs3-h">1388 is wrong, 1328 is right</p><p class="gs3-s"></p></div><div class="gs3-l"><p class="gs3-h" style="color:#067a69">More than a renderer</p><p class="gs3-s">Accuracy on multiplication.</p></div></div><div class="gs3-tt"><label class="gs3-r" data-b="0 1"><span>noise</span><input type="range" min="0" max="1000" value="0" data-n="p" aria-label="Generation progress"><span>image</span></label></div></div>
+        <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h">Can it work step by step inside one image?</p><p class="gs3-s"></p></div><div class="gs3-l"><p class="gs3-h">1388 is wrong, 1328 is right</p><p class="gs3-s"></p></div><div class="gs3-l"><p class="gs3-h" style="color:#067a69">Writing the partial products helps</p><p class="gs3-s">Accuracy on multiplication.</p></div></div><div class="gs3-tt"><label class="gs3-r" data-b="0 1"><span>noise</span><input type="range" min="0" max="1000" value="0" data-n="p" aria-label="Generation progress"><span>image</span></label></div></div>
         <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
       </div>
     </div>
 
-    <p class="one mt rv">An image can hold intermediate steps. <span class="dim">The model learns to use them.</span></p>
+    </details>
   </div>
 </section>
 
@@ -214,14 +439,14 @@
   <div class="w">
     <div class="top2 fin"><div class="tl2">
     <p class="eyebrow rv">Takeaways</p>
-    <h2 class="hx rv" style="max-width:none;text-wrap:wrap">Image Generators Can Do<br><span class="dim">Visual Text Reasoning!</span></h2>
-    <p class="lede rv">Three design choices decide whether a generator computes the text it draws.</p>
+    <h2 class="hx rv" style="max-width:none">Can the generator <span class="dim">compute what it draws?</span></h2>
+    <p class="lede rv">Yes. On these tasks, the generator can learn to compute a sum, continue a story and even use the image as a scratchpad. Three design choices help explain when it succeeds.</p>
     </div>
 <div class="scene s-end rv" role="img" aria-label="The image generator now wears the crown and says: I can reason, too! The language model says: OK, fair enough."><div class="say b1 t"><p>I can reason, too!</p></div><div class="say b2 v"><p>OK, fair enough.</p></div><div class="ch gen"><span class="bd"><svg class="msc g crown" data-mood="smile" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc2"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc2)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></span><span class="ntag">Image generator</span></div><div class="ch lm"><span class="bd"><svg class="msc l" data-mood="wow" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="100" fill="#6941c6"/><path d="M0 0L94 34.2A100 100 0 0 1 -94 34.2Z" fill="#623cb8"/><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g><rect class="lid" x="-59" y="-43" width="46" height="21" fill="#6941c6"/></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g><rect class="lid" x="13" y="-43" width="46" height="21" fill="#6941c6"/></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#4c2f8f"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></span><span class="ntag">Language model</span></div></div></div>
     <div class="tks mt">
-      <div class="tk rv"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><line x1="4" y1="50" x2="116" y2="50"/><line class="g-mk" x1="82" y1="6" x2="82" y2="50"/><path class="g-hump" d="M12 50C26 50 30 10 40 10S54 50 68 50"/></svg><p>Reasoning is learned where gradients differ.</p></div>
-      <div class="tk rv" style="--d:1"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><g class="g-c1" fill="#6941c6"><circle cx="50" cy="20" r="3"/><circle cx="58" cy="32" r="3"/><circle cx="46" cy="36" r="3"/><circle cx="62" cy="18" r="3"/></g><g fill="#d2570f"><circle cx="60" cy="26" r="3"/><circle cx="54" cy="40" r="3"/><circle cx="66" cy="38" r="3"/><circle cx="56" cy="14" r="3"/></g><g class="g-c3" fill="#067a69"><circle cx="70" cy="22" r="3"/><circle cx="64" cy="30" r="3"/><circle cx="72" cy="34" r="3"/><circle cx="60" cy="44" r="3"/></g></svg><p>A good latent keeps different meanings apart.</p></div>
-      <div class="tk rv" style="--d:2"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><g class="g-cells"><rect x="9" y="12" width="12" height="12" rx="2"/><rect x="9" y="32" width="12" height="12" rx="2"/><rect x="27" y="12" width="12" height="12" rx="2"/><rect x="27" y="32" width="12" height="12" rx="2"/><rect x="45" y="12" width="12" height="12" rx="2"/><rect x="45" y="32" width="12" height="12" rx="2"/><rect x="63" y="12" width="12" height="12" rx="2"/><rect x="63" y="32" width="12" height="12" rx="2"/><rect x="81" y="12" width="12" height="12" rx="2"/><rect x="81" y="32" width="12" height="12" rx="2"/><rect x="99" y="12" width="12" height="12" rx="2"/><rect x="99" y="32" width="12" height="12" rx="2"/></g></svg><p>The right generation<br>order helps.</p></div>
+      <div class="tk rv"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><line x1="4" y1="50" x2="116" y2="50"/><line class="g-mk" x1="82" y1="6" x2="82" y2="50"/><path class="g-hump" d="M12 50C26 50 30 10 40 10S54 50 68 50"/></svg><p><strong>Objective</strong> Give the model examples where it must infer the answer.</p></div>
+      <div class="tk rv" style="--d:1"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><g class="g-c1" fill="#6941c6"><circle cx="50" cy="20" r="3"/><circle cx="58" cy="32" r="3"/><circle cx="46" cy="36" r="3"/><circle cx="62" cy="18" r="3"/></g><g fill="#d2570f"><circle cx="60" cy="26" r="3"/><circle cx="54" cy="40" r="3"/><circle cx="66" cy="38" r="3"/><circle cx="56" cy="14" r="3"/></g><g class="g-c3" fill="#067a69"><circle cx="70" cy="22" r="3"/><circle cx="64" cy="30" r="3"/><circle cx="72" cy="34" r="3"/><circle cx="60" cy="44" r="3"/></g></svg><p><strong>Representation</strong> Keep different answers distinct as their appearance varies.</p></div>
+      <div class="tk rv" style="--d:2"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><g class="g-cells"><rect x="9" y="12" width="12" height="12" rx="2"/><rect x="9" y="32" width="12" height="12" rx="2"/><rect x="27" y="12" width="12" height="12" rx="2"/><rect x="27" y="32" width="12" height="12" rx="2"/><rect x="45" y="12" width="12" height="12" rx="2"/><rect x="45" y="32" width="12" height="12" rx="2"/><rect x="63" y="12" width="12" height="12" rx="2"/><rect x="63" y="32" width="12" height="12" rx="2"/><rect x="81" y="12" width="12" height="12" rx="2"/><rect x="81" y="32" width="12" height="12" rx="2"/><rect x="99" y="12" width="12" height="12" rx="2"/><rect x="99" y="32" width="12" height="12" rx="2"/></g></svg><p><strong>Factorization</strong> Let each patch use what the model has already written.</p></div>
     </div>
   </div>
 </section>
@@ -231,10 +456,11 @@
     <p class="eyebrow">Citation</p>
     <div class="bib">
       <button class="copy" id="copy" type="button">Copy</button>
-<pre id="bibtex">@misc{yu2026renderer,
-  title  = {More Than a Renderer: Can Image Generators Learn Visual Text Reasoning?},
+<pre id="bibtex">@misc{yu2026visualtextreasoning,
+  title  = {Can Image Generators Learn Visual Text Reasoning?},
   author = {Yu, Suhao and Park, Yong-Hyun and Kim, Joon Hyeok and Gu, Jiatao},
-  year   = {2026}
+  year   = {2026},
+  url    = {https://suhaoyu1020.github.io/visual-text-reasoning/}
 }</pre>
     </div>
   </div>
@@ -243,29 +469,28 @@
 <aside class="rail" aria-label="Contents">
   <p class="rl">Contents</p>
   <nav class="rn" id="rail" aria-label="Contents">
-    <i class="rm" aria-hidden="true"><svg class="msc g" data-mood="sad" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc4"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc4)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></i>
-    <div class="ri"><a href="#definition">Task Definition</a></div>
-    <div class="ri"><a href="#parts">Design Choices</a></div>
-    <div class="ri"><a href="#tool">Our Tool</a></div>
-    <div class="ri"><a href="#objective">Finding 1: Objective</a></div>
-    <div class="ri"><a href="#representation">Finding 2: Representation</a></div>
-    <div class="ri"><a href="#architecture">Finding 3: Architecture</a></div>
-    <div class="ri"><a href="#order">Finding 4: Order</a></div>
-    <div class="ri"><a href="#bonus">Bonus</a></div>
+    <div class="rail-track" aria-hidden="true"></div>
+    <div class="rm" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Jump to section" aria-valuemin="1" aria-valuenow="1" aria-valuemax="9" title="Drag to a section or use the arrow keys"><svg class="msc g" data-mood="sad" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc4"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc4)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></div>
+    <div class="ri"><a href="#definition">Renderer vs. Reasoner</a></div>
+    <div class="ri"><a href="#tasks">Diagnostic Tasks</a></div>
+    <div class="ri"><a href="#parts">Three Insights</a></div>
+    <div class="ri"><a href="#objective"><span>1</span>Objective</a><div class="rs"><div><a href="#tool">Gradient similarity</a></div></div></div>
+    <div class="ri"><a href="#representation"><span>2</span>Representation</a></div>
+    <div class="ri"><a href="#architecture"><span>3</span>Factorization</a></div>
+    <div class="ri bonus-link"><a href="#order"><span>Bonus 1</span> Beyond Diffusion</a></div>
+    <div class="ri bonus-link"><a href="#bonus"><span>Bonus 2</span> Scratchpads</a></div>
     <div class="ri"><a href="#takeaways">Takeaways</a></div>
   </nav>
   <a class="rp" href="#cite">BibTeX</a>
 </aside>
 </div>
-<footer class="foot"><div class="w">Figures and numbers are from the paper. The multiplication results under Bonus are additional experiments.</div></footer>
+<footer class="foot"><div class="w"><a href="paper.pdf">Read the paper</a> for experimental details and additional results.</div></footer>
 <script defer src="lib/three-0.159.0.min.js"></script>
 <script defer src="s3_data.js"></script>
 <script defer src="s3.js"></script>
-<script defer src="gs3d_img.js"></script>
-<script defer src="gs3d.js"></script>
 <script defer src="s3_scenes.js"></script>
 <script defer src="s3_go.js"></script>
 <script src="page_data.js"></script>
-<script src="page.js"></script>
+<script defer src="page.js"></script>
 </body>
 </html>
