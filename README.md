@@ -11,6 +11,7 @@ The opening addition example loops in place, independently of scrolling. Select 
 - **Objective** keeps the DiT and VAE fixed. The stylized example follows the same 41 + 42 test image in 16 saved checkpoints for shifts 1 and 15. The lines use these 200-sum evaluations. The bars show the separate 1,000-sum sweep in Fig. 8 and Table 1. The gradient plots use Figs. 5, 8 and 9. The stylized training trajectories compare shifts 3 and 15.
 - **Representation** fixes shift 15 and compares encoders. The main table uses one rendering per question. The separate example with 68 + 6 uses eight.
 - **Factorization** compares whole-image and patchwise diffusion. The grids illustrate update order using a real target image. The scores come from model evaluations.
+- **Beyond diffusion** shows a two-row excerpt of the patch grid. STARFlow alternates forward and reverse scans across four inverse blocks. Coupling swaps the fixed and updated checkerboard halves across five. Select a block to pause on its update pattern. The separate training example shows only the blocks that read the question.
 
 ## Change the text
 

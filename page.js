@@ -396,6 +396,14 @@ function stepper(root,opt){
     });
   });
 
+  // Let a link to an overview tab open the matching demonstration.
+  function selectLinkedTab(){
+    var tab=tabs.find(function(t){ return '#'+t.id===location.hash; });
+    if(tab) select(tab);
+  }
+  selectLinkedTab();
+  window.addEventListener('hashchange',selectLinkedTab);
+
   // Reuse the original strips. Rows are indexed by (schedule, test question).
   var frames={};
   $$('canvas[data-strip]').forEach(function(canvas){
@@ -468,8 +476,9 @@ function stepper(root,opt){
       play.classList.toggle('playing',!paused);
       if(running) frame=requestAnimationFrame(tick);
     }
-    function seek(p){
-      paused=true;phase=p;sync();draw(p);
+    function seek(p,keepPlaying){
+      if(!keepPlaying) paused=true;
+      phase=p;sync();draw(p);
     }
     play.addEventListener('click',function(){paused=!paused;sync();});
     document.addEventListener('visibilitychange',sync);
@@ -708,50 +717,76 @@ function stepper(root,opt){
   // this diagram encode block order, not latency or model throughput.
   var pipeline=$('[data-pipeline]'), route=$('#reuse-path',pipeline);
   var packet=$('[data-moving]',pipeline), routeLength=route.getTotalLength();
-  var maskCells=$$('.flow-mask i',pipeline), steps=$('.inverse-steps',pipeline);
-  var flow='star', count=4, phase=0, previousBlock=-1, previousToken=-1, previousStep=-1;
+  // The grid is a two-row excerpt. Positions keep their identity as the
+  // autoregressive ordering or the transformed checkerboard half changes.
+  var columns=6, patchCount=2*columns;
+  function checkerHalf(i){ return (Math.floor(i/columns)+i%columns)%2; }
+  var mask=$('.flow-mask',pipeline), steps=$('.inverse-steps',pipeline);
+  var maskCells=Array.from({length:patchCount},function(){
+    var tile=document.createElement('i'); mask.appendChild(tile); return tile;
+  });
+  var flow, count, previousBlock=-1, previousToken=-1, previousStep=-1;
+  function blockLabel(b){
+    if(flow==='star') return b%2?'Reverse scan':'Forward scan';
+    return 'Update '+(b%2?'B':'A');
+  }
   function renderPipeline(p){
-    phase=p;
-    var step=Math.min(23,Math.floor(24*p)), block=Math.floor(p*count);
+    var step=Math.min(23,Math.floor(24*p)), block=Math.min(count-1,Math.floor(p*count));
     if(step!==previousStep){
       $('[data-step-count]',pipeline).textContent='Step '+(step+1)+' / 24';
       previousStep=step;
     }
     var point=route.getPointAtLength((p*24%1)*routeLength);
     packet.setAttribute('cx',point.x);packet.setAttribute('cy',point.y);
+    var star=flow==='star', flip=block%2, token=Math.min(patchCount-1,Math.floor((p*count-block)*patchCount));
+    if(block===previousBlock && (!star || token===previousToken)) return;
     if(block!==previousBlock){
-      $('[data-block-count]',pipeline).textContent='Inverse block '+(block+1)+' / '+count;
+      var deep=block<(star?1:2);
+      $('[data-block-count]',pipeline).textContent=(deep?'Deep':'Shallow')+' block · '+(block+1)+' / '+count;
       Array.from(steps.children).forEach(function(cell,i){
-        cell.classList.toggle('active',i===block);
+        cell.setAttribute('aria-pressed',String(i===block));
         cell.classList.toggle('passed',i<block);
+      });
+      $('[data-flow-direction]',pipeline).textContent=blockLabel(block);
+      $('[data-flow-caption]',pipeline).textContent=star?
+        (flip?'Start at the bottom right and scan backwards.':'Start at the top left and scan row by row.'):
+        (flip?'Keep A fixed. Update all B patches together.':'Keep B fixed. Update all A patches together.');
+      maskCells.forEach(function(cell,i){
+        cell.textContent=star?(flip?patchCount-i:i+1):(checkerHalf(i)?'B':'A');
       });
       previousBlock=block;
     }
-    var token=Math.floor((p*count%1)*12);
-    if(previousToken===token&&flow==='star') return;
     previousToken=token;
     maskCells.forEach(function(cell,i){
-      var seen=flow==='star'?i<token:(Math.floor(i/6)+i%6+block)%2===0;
-      cell.className=seen?'past':flow==='coupling'||token===i?'active':'';
+      var rank=flip?patchCount-1-i:i;
+      if(star) cell.className=rank<token?'past':rank===token?'active':'';
+      else cell.className=checkerHalf(i)===flip?'active':'past';
     });
   }
   function chooseFlow(type){
-    flow=type; count=flow==='star'?4:5;
+    if(type===flow) return;
+    flow=type;
+    var star=flow==='star';
+    count=star?4:5;
     previousBlock=previousToken=-1;
     $$('[data-flow]',pipeline).forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.flow===type));});
+    $('[data-flow-context]',pipeline).textContent=star?'Updated':'Fixed';
+    $('[data-flow-pending]',pipeline).hidden=!star;
     steps.replaceChildren();
-    for(var i=count;i>=1;i--){
-      var block=document.createElement('span');
-      block.innerHTML='f<sub>'+i+'</sub><sup>−1</sup>';
-      steps.appendChild(block);
+    for(let b=0;b<count;b++){
+      var button=document.createElement('button'), number=count-b;
+      button.type='button';
+      button.setAttribute('aria-label','Inverse of block '+number+', '+blockLabel(b).toLowerCase());
+      button.innerHTML='f<sub>'+number+'</sub><sup>−1</sup><small aria-hidden="true">'+
+        (star?(b%2?'←':'→'):(b%2?'B':'A'))+'</small>';
+      button.addEventListener('click',function(){ seekPipeline((b+0.45)/count); });
+      steps.appendChild(button);
     }
-    $('[data-flow-caption]',pipeline).textContent=flow==='star'?
-      'Each orange patch uses the teal patches already written.':'Teal patches stay fixed while the block transforms all orange patches at once.';
-    renderPipeline(phase);
+    if(seekPipeline) seekPipeline(0.10,true);
   }
   $$('[data-flow]',pipeline).forEach(function(b){b.addEventListener('click',function(){chooseFlow(b.dataset.flow);});});
   chooseFlow('star');
-  comparison(pipeline,14600,renderPipeline,0.39);
+  var seekPipeline=comparison(pipeline,14600,renderPipeline,RM?0.10:0);
   var working=$('[data-working]'), previousPart=-1;
   comparison(working,9000,function(p){
     var part=p<0.2?0:p<0.4?1:p<0.6?2:3;
@@ -794,37 +829,53 @@ function stepper(root,opt){
   },RM?lastCheckpoint/slots:0);
   checkpointInput.addEventListener('input',function(){seekCheckpoint(+checkpointInput.value/slots);});
 
-})();
-
-/* Visible inputs to the question-conditioned block in the four likelihood models. */
-(function(){
-  var root=$('#coupling');
-  if(!root) return;
-  var mask=$('.nf-mask',root), buttons=$$('[data-mask]',root), explanation=$('#nf-explain',root);
-  var models={
-    coupling:{visible:[1,3,5,6,8,10],note:'The checkerboard exposes the lower half of the 4 while the block predicts the upper half.'},
-    blind:{visible:[],note:'Both deep blocks see only the question. The three shallow blocks still exchange target information, but they cannot read the question.'},
-    ar:{visible:[0,1,2,3],note:'In raster order, the deep block can use earlier positions in the sequence. The lower half of the 4 comes later.'},
-    gaussian:{visible:[],note:'A single block predicts a mean and scale for every patch from the question alone. There are no shallow blocks.'}
-  };
-  var cells=[];
-  for(var i=0;i<12;i++){
-    var tile=document.createElement('span'),glyph=document.createElement('b');
-    glyph.textContent='A: 74 '[i%6];
-    tile.appendChild(glyph);
-    mask.appendChild(tile);
-    cells.push(tile);
-  }
-  function choose(btn){
-    var model=models[btn.dataset.mask];
-    buttons.forEach(function(other){other.setAttribute('aria-pressed',String(btn===other));});
-    cells.forEach(function(cell,k){
-      cell.className=k===4?'nf-focus':model.visible.indexOf(k)>=0?'nf-visible':'';
+  // Training view: only the deep blocks condition on the question. STARFlow
+  // has one such block. The coupling flow has two complementary masks.
+  function trainingMasks(){
+    var root=$('#coupling');
+    if(!root) return;
+    var grid=$('.nf-mask',root), buttons=$$('[data-mask]',root), explanation=$('#nf-explain',root);
+    var swap=$('.nf-swap',root), phaseLabel=$('[data-mask-phase]',swap);
+    var notes={
+      coupling:explanation.textContent,
+      blind:'Both deep blocks use only the question. The shallow blocks can exchange patches of the answer, but cannot read the question.',
+      ar:'In the forward scan, the deep block can use earlier patches from “A: 7” when it starts the 4. The bottom of the 4 comes later.',
+      gaussian:'One block predicts a mean and scale for every patch from the question alone.'
+    };
+    var cells=Array.from({length:patchCount},function(_,i){
+      var tile=document.createElement('span'),glyph=document.createElement('b');
+      glyph.textContent='A: 74 '[i%columns];
+      tile.appendChild(glyph);
+      grid.appendChild(tile);
+      return tile;
     });
-    explanation.textContent=model.note;
+    var selected, lastHalf=-1;
+    function paint(half){
+      var coupling=selected==='coupling', focus=coupling && half?10:4;
+      cells.forEach(function(cell,k){
+        var visible=coupling?checkerHalf(k)!==half:selected==='ar' && k<focus;
+        cell.className=k===focus?'nf-focus':visible?'nf-visible':'';
+      });
+      phaseLabel.textContent=half?'Predicting the bottom of 4':'Predicting the top of 4';
+    }
+    var reset=comparison(swap,8400,function(p){
+      var half=p<0.5?0:1;
+      if(selected!=='coupling' || half===lastHalf) return;
+      paint(half); lastHalf=half;
+    },0);
+    function choose(btn){
+      selected=btn.dataset.mask;
+      buttons.forEach(function(other){other.setAttribute('aria-pressed',String(btn===other));});
+      swap.hidden=selected!=='coupling';
+      explanation.textContent=notes[selected];
+      lastHalf=-1;
+      if(selected==='coupling') reset(0,true);
+      else paint(0);
+    }
+    buttons.forEach(function(button){button.addEventListener('click',function(){choose(button);});});
+    choose(buttons[0]);
   }
-  buttons.forEach(function(button){button.addEventListener('click',function(){choose(button);});});
-  choose(buttons[0]);
+  trainingMasks();
 })();
 
 /* definition: the same three conditions, a different task on every pass */

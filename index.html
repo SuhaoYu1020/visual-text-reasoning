@@ -155,12 +155,12 @@
     <p class="eyebrow rv">Three insights and two bonus experiments</p>
     <h2 class="hx rv">What helps a generator <span class="dim">learn to reason?</span></h2>
     <div class="insight-intro rv">
-      <p class="lede">In all four tasks, the model learns from pictures of answers. Take <strong>16 + 33</strong>. One image shows both how to draw <strong>49</strong> and what the two numbers add up to. What makes it learn the rule behind the digits?</p>
-      <p class="lede">We study what training rewards, what the encoder preserves, and how the model uses context.</p>
+      <p class="lede">In all four tasks, the model learns from images alone. For <strong>16 + 33</strong>, the target is a picture of <strong>49</strong>. How does the model learn to add from the same pixels that teach it to draw?</p>
+      <p class="lede">We look at what training rewards, how the model represents each number, and how it builds the answer.</p>
       <dl class="insight-questions">
-        <div><dt>Objective</dt><dd>Can the model lower its loss just by tracing digits that are still visible in the noisy image?</dd></div>
-        <div><dt>Representation</dt><dd>Do two versions of 49 in different fonts look more alike to the encoder than 49 and 48 in the same font?</dd></div>
-        <div><dt>Factorization</dt><dd>Does generating patches in reading order help the model build on the words it has already written?</dd></div>
+        <div><dt>Objective</dt><dd>If 49 is still visible through the noise, can the model lower its loss by simply copying it?</dd></div>
+        <div><dt>Representation</dt><dd>Does changing the font affect the image encoding more than changing 49 to 48?</dd></div>
+        <div><dt>Factorization</dt><dd>Does writing one patch at a time in reading order help the model tell a coherent story?</dd></div>
       </dl>
     </div>
     <div class="lab rv">
@@ -174,13 +174,13 @@
       <div id="lab-h1" role="tabpanel" aria-labelledby="tab-h1" class="lab-panel">
         <div class="lab-intro">
           <h3>When does denoising teach addition?</h3>
-          <p>A denoiser can trace digits it can still read. The shift controls how often noise hides the answer during training. Moving from shift 1 to shift 15 hides the digits more often and raises single-font accuracy from 2.8% to 99.9%.</p>
-          <p>For stylized sums, an intermediate setting works best. Shift 3 reaches <strong>85.7%</strong>, compared with <strong>57.1%</strong> for shift 15.</p>
+          <p>During training, the model sees a clean question and a noisy answer. If it can still read 49, it can copy the digits without doing the sum. The shift controls how often the noise hides the answer.</p>
+          <p>On single-font addition, increasing the shift from 1 to 15 raises accuracy from <strong>2.8% to 99.9%</strong>. For stylized sums, shift 3 works best at <strong>85.7%</strong>, compared with 57.1% at shift 15.</p>
           <a href="#objective">Explore insight 1 <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="experiment mini-schedule" data-schedule>
-          <figcaption>How much of 49 is left? <button type="button" class="demo-control" data-play>Play</button></figcaption>
-          <div class="schedule-cols"><div class="scol s1"><strong>Shift 1</strong><canvas data-noise="1" width="256" height="100" role="img" aria-label="Noisy target for 16 plus 33 with shift 1"></canvas><span>20% at high noise</span><b>2.8%</b><span>test accuracy</span></div><div class="scol s15"><strong>Shift 15</strong><canvas data-noise="15" width="256" height="100" role="img" aria-label="Noisy target for 16 plus 33 with shift 15"></canvas><span>97% at high noise</span><b>99.9%</b><span>test accuracy</span></div></div>
+          <figcaption>Can you still read 49? <button type="button" class="demo-control" data-play>Play</button></figcaption>
+          <div class="schedule-cols"><div class="scol s1"><strong>Shift 1</strong><canvas data-noise="1" width="256" height="100" role="img" aria-label="Noisy target for 16 plus 33 with shift 1"></canvas><span>20% of training samples at high noise</span><b>2.8%</b><span>test accuracy</span></div><div class="scol s15"><strong>Shift 15</strong><canvas data-noise="15" width="256" height="100" role="img" aria-label="Noisy target for 16 plus 33 with shift 15"></canvas><span>97% of training samples at high noise</span><b>99.9%</b><span>test accuracy</span></div></div>
           <p>High noise means σ &gt; 0.7. Both models train for 4,200 steps on single-font addition.</p>
         </figure>
       </div>
@@ -219,8 +219,9 @@
       <div id="lab-b1" role="tabpanel" aria-labelledby="tab-b1" class="lab-panel bonus-panel" hidden>
         <div class="lab-intro">
           <h3>Diffusion vs. normalizing flows</h3>
-          <p>Given the image of 41 + 12, DiT refines a noisy canvas by running the same network 24 times. A normalizing flow (NF) learns an invertible path from images to noise. To generate 53, it runs the blocks in reverse.</p>
-          <p>Inside a flow block, STARFlow generates patches in sequence. Coupling transforms half the patches together. STARFlow performs best on stylized sums and stories.</p>
+          <p>For 41 + 12, DiT turns noise into an image of 53 by applying the same network 24 times. A normalizing flow (NF) learns to turn images into noise, then runs its blocks in reverse to draw the answer.</p>
+          <p><strong>STARFlow</strong> updates one patch at a time, reversing the scan direction after each block. <strong>Coupling</strong> updates half the checkerboard in parallel, then switches halves in the next block.</p>
+          <p>STARFlow leads the image generators we tested on both stylized addition and text continuation.</p>
           <a href="#order">Compare the four flows <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="experiment pipeline" data-pipeline>
@@ -239,9 +240,13 @@
             <text x="374" y="37" fill="#171925">53</text><circle data-moving r="5" fill="#586988"/>
           </svg>
           <div class="path-caption"><strong>Normalizing flow</strong><span data-block-count></span></div>
-          <div class="inverse-track"><span class="noise-chip" aria-hidden="true"></span><span>→</span><div class="inverse-steps" aria-label="Inverse blocks in reverse order"></div><span>→</span><strong>53</strong></div>
+          <div class="inverse-track"><span class="noise-chip" aria-hidden="true"></span><span>→</span><div class="inverse-steps" role="group" aria-label="Select an inverse block to pause and inspect it"></div><span>→</span><strong>53</strong></div>
           <div class="mode-select" role="group" aria-label="Normalizing flow architecture"><button type="button" data-flow="star" aria-pressed="true">STARFlow</button><button type="button" data-flow="coupling" aria-pressed="false">Coupling</button></div>
-          <div class="flow-mask-note"><div class="flow-mask" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p data-flow-caption></p></div>
+          <div class="flow-mask-note">
+            <div class="flow-mask" aria-hidden="true"></div>
+            <div class="flow-description"><strong data-flow-direction></strong><p data-flow-caption></p></div>
+          </div>
+          <div class="flow-key"><span data-flow-context></span><span>Updating</span><span data-flow-pending>Pending</span></div>
         </figure>
       </div>
       <div id="lab-b2" role="tabpanel" aria-labelledby="tab-b2" class="lab-panel bonus-panel" hidden>
@@ -468,8 +473,8 @@
     <p class="lede">We start with a single font, so each question has just one correct image. Four normalizing flows (NFs) learn by maximizing the likelihood of that image. We compare them with DiT under the <a href="#objective">standard and high-noise schedules</a> (shifts 1 and 15).</p>
     <div class="nf-gloss">
       <div><b>Single-layer NF</b>Uses only the question to predict each patch independently.</div>
-      <div><b>STARFlow</b>Uses the question and the patches already written.</div>
-      <div><b>Coupling</b>Uses half a checkerboard of patches to predict the other half.</div>
+      <div><b>STARFlow</b>Updates one patch at a time. Successive blocks scan in opposite directions.</div>
+      <div><b>Coupling</b>Holds half the patches fixed and updates the other half in parallel. The two halves swap roles in each block.</div>
       <div><b>Deep-blind coupling</b>Hides the answer from the two blocks that read the question.</div>
     </div>
     <figure class="result-panel flow-curve">
@@ -522,14 +527,15 @@
     <section class="substudy nf-study" id="coupling" aria-labelledby="coupling-title">
       <h3 id="coupling-title">Why can a flow make the same mistake as diffusion?</h3>
       <p class="lede">Both can learn to finish a digit from a visual clue. A denoiser may still see a faint 4. A coupling block predicting the top of the 4 in <strong>68 + 6 = 74</strong> can see its bottom half. In either case, completing the shape can reduce the training loss before the model learns to add.</p>
-            <figure class="nf-demo rv">
+      <figure class="nf-demo rv">
         <figcaption>What can the block see during training?</figcaption>
         <div class="nf-comparison">
           <div class="nf-illustration">
             <div class="nf-input">Q: 68 + 6 = ?</div>
             <div class="nf-mask" aria-hidden="true"></div>
             <div class="nf-key"><span>Visible</span><span>Hidden</span><span>To predict</span></div>
-            <p id="nf-explain" aria-live="polite">The checkerboard exposes the lower half of the 4 while the block predicts the upper half.</p>
+            <div class="nf-swap" hidden><strong data-mask-phase></strong><button type="button" class="demo-control" data-play>Play</button></div>
+            <p id="nf-explain" aria-live="polite">One block uses the bottom of the 4 to predict the top. The other uses the top to predict the bottom.</p>
           </div>
           <div class="nf-results">
             <p class="nf-instruction">Select a model to compare its mask.</p>
@@ -542,14 +548,14 @@
             </div>
           </div>
         </div>
-        <p class="nf-note">The diagram illustrates which patch positions are visible to a block that reads the question. We check 200 held-out sums every 1.4k steps and report the first checkpoint at or above 99% accuracy. <a href="paper.pdf#page=13" target="_blank" rel="noopener">Table 2 ↗</a></p>
+        <p class="nf-note">The diagram shows only blocks that read the question. The × marks the patch we track in the digit 4. We check 200 held-out sums every 1.4k steps and report the first checkpoint at or above 99% accuracy. <a href="paper.pdf#page=13" target="_blank" rel="noopener">Table 2 ↗</a></p>
       </figure>
 
       <p class="lede">Changing only the mask in the two blocks that read the question raises accuracy from <strong>9% to 100%</strong> at 16.8k steps. With the original mask, eight draws of the same sum produce an average of 5.78 different units digits. STARFlow gives the correct digit on every draw.</p>
       <p class="graph-foot">We resampled 40 questions. In a separate story comparison at 44.8k steps, STARFlow reaches 70.9% fluency and coupling 1.6%. <a href="paper.pdf#page=28" target="_blank" rel="noopener">Appendix E ↗</a></p>
       <h4>How STARFlow balances context and copying</h4>
       <p class="lede">A single-layer flow learns a fixed rendering quickly. If it must choose a font at random, independent patches have no way to share that choice. Coupling lets patches coordinate, but it can also expose the answer.</p>
-      <p class="lede"><strong>STARFlow can use what it has already written.</strong> Earlier letters establish a font or a story. When the model starts the 4, its later strokes are still hidden. This may explain why it learns single-font sums quickly and leads on the two tasks with many valid outputs.</p>
+      <p class="lede"><strong>STARFlow can use what it has already written.</strong> Earlier patches can establish a font or set up a story. In the block that reads the question, the model starts the 4 before it can use the lower half. This may explain why it learns single-font sums quickly and leads on the two tasks with many valid outputs.</p>
     </section>
   </div>
 </section>
