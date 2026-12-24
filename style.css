@@ -1000,7 +1000,14 @@ body::before{background:#efede8}
 .reasoner .flow .path-arrow:first-of-type{margin-inline:2%}
 .lede strong{color:var(--ink);font-weight:600}
 .lede strong.proxy{font-weight:700}
-.definition-copy{max-width:78ch}
+.definition-copy,.reasoning-gap .lede,#tasks .lede{max-width:78ch}
+.prior-work{margin:0 0 22px}
+.prior-work a{color:var(--vio);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.prior-work a:hover{color:var(--deep)}
+.reasoning-gap{margin-top:clamp(24px,3vw,36px)}
+.reasoning-gap .lede:first-child{margin-top:0}
+.hero:has(.reasoning-gap){padding-bottom:0}
+#tasks .lede+.lede{margin-top:10px}
 .lede+.lede{margin-top:12px}
 #demo{margin-top:clamp(30px,4.4vw,58px)}
 #tasks .hx,#parts .hx,.statement{max-width:29ch}

@@ -67,6 +67,7 @@
           <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M16.5 8a7 7 0 1 0-.7 5M16.5 3.5V8H12"/></svg>Another sum
         </button>
       </div>
+      <p class="lede definition-copy prior-work">In our earlier work on <a href="https://arxiv.org/abs/2405.21048" target="_blank" rel="noopener">Kaleido Diffusion</a>, a language model planned where to place objects and a diffusion model drew the scene. For addition, one model could work out the sum and the other could draw it. Could the image generator do both?</p>
       <div class="routes" aria-live="polite" aria-atomic="true">
         <div class="route renderer">
           <div class="role-copy"><h3>Renderer</h3><p>A vision-language model (VLM) solves the sum and tells the generator what to draw.</p></div>
@@ -104,7 +105,7 @@
         <button type="button" class="demo-control" data-play>Play</button>
       </div>
       <p class="hook-d">For 16 + 33, our diffusion model writes a perfectly legible <b>64</b>. After 4,200 steps of standard training, it gets just <b>2.8%</b> of unseen sums right on average.</p>
-      <p class="hook-d">At first glance, visual reasoning looks out of reach. <strong>Why does the model learn to draw the digits but struggle to add them?</strong></p>
+      <p class="hook-d">If it can barely add, how could it ever learn to reason?</p>
       <div id="s3-base-fb" class="example-fallback" hidden>
         <p>Question image</p><span class="qa-sheet">Q: 16 + 33 = ?<br>A: <span class="blank-sum"></span></span>
         <p>Standard training</p><span class="qa-sheet">Q: 16 + 33 = ?<br>A: <b class="wrong">64</b></span>
@@ -117,6 +118,10 @@
         <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
       </div>
     </div>
+      <div class="reasoning-gap">
+        <p class="lede">Ask an LLM for 16 + 33 and it can generate “49” as text. Ask an image generator to draw “49” and it can do that, too. <strong>Both are generative models. So why does the same sum look so hard to solve in pixels?</strong></p>
+        <p class="lede">To find out, we designed four tasks that let us study two skills separately. Can the model work out <strong>what to write</strong> (reasoning)? Can it <strong>draw the answer</strong> legibly (rendering)?</p>
+      </div>
     </div>
   </div>
 </section>
@@ -128,7 +133,8 @@
       <h2 class="hx">Four tasks for visual text reasoning</h2>
       <button type="button" class="demo-control" data-play>Play</button>
     </div>
-    <p class="lede rv">For each question, how many answers make sense (<strong>reasoning</strong>)? For a given answer, how many ways can it be drawn (<strong>rendering</strong>)? We call one possibility <em>unimodal</em> and many <em>multimodal</em>. Multiplication separately tests whether the model can combine partial products.</p>
+    <p class="lede rv">Simple addition gives us one answer in one font. Stylized addition keeps the answer fixed but allows many ways to draw it. Text continuation keeps the font fixed but allows many valid endings. Multiplication asks a separate question. Can the model combine intermediate results?</p>
+    <p class="lede rv">For both reasoning and rendering, we call one possibility <em>unimodal</em> and multiple possibilities <em>multimodal</em>.</p>
     <div id="s3-tasks-fb" class="task-examples" hidden>
       <div><h3>Simple addition</h3><p>One sum in a fixed style</p><samp>41 + 12 = <b>53</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b>Unimodal</b></span></div></div>
       <div><h3>Stylized addition</h3><p>One sum in many styles</p><samp>41 + 12 = <b class="tilt">53</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b class="multi">Multimodal</b></span></div></div>
