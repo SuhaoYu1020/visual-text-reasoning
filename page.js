@@ -534,44 +534,64 @@ function stepper(root,opt){
     }
   }
   normalQuantiles[1000]=Infinity;
-  var target=new Image();
-  target.onload=function(){
-    $$('[data-schedule]').forEach(function(root){
-      var slider=$('input',root), readout=$('[data-percentile]',root);
-      var tiles=$$('[data-noise]',root), previous=-1;
-      function show(phase){
-        var q=Math.round(1000*(1-Math.abs(2*phase-1)));
-        if(previous===q) return;
-        previous=q;
-        if(slider){
-          slider.value=q;
-          readout.textContent=(q/1000).toFixed(2);
-        }
-        var values=tiles.map(function(canvas){
-          var sigma=1/(1+Math.exp(-normalQuantiles[q])/Number(canvas.dataset.noise)), strip=data.ok;
-          var f=sigma*(strip.n-1), i=Math.floor(f), ctx=canvas.getContext('2d');
-          ctx.globalAlpha=1;
-          ctx.drawImage(target,0,i*strip.h,strip.w,strip.h,0,0,canvas.width,canvas.height);
-          if(f>i){
-            ctx.globalAlpha=f-i;
-            ctx.drawImage(target,0,(i+1)*strip.h,strip.w,strip.h,0,0,canvas.width,canvas.height);
-            ctx.globalAlpha=1;
-          }
-          var col=canvas.closest('.scol'), meter=$('output',col);
-          if(meter) meter.value=sigma.toFixed(2);
-          col.style.setProperty('--sigma',sigma*100+'%');
-          return sigma.toFixed(2);
-        });
-        if(slider) slider.setAttribute('aria-valuetext','Quantile '+(q/1000).toFixed(2)+'. Shift 1, noise '+values[0]+'. Shift 15, noise '+values[1]);
+  // Each strip decodes one training target at equally spaced noise levels.
+  // Interpolate neighboring frames so both views share the same continuous sweep.
+  function bindSchedule(root, strip){
+    var slider=$('input',root), readout=$('[data-percentile]',root);
+    var tiles=$$('[data-noise]',root), choices=$$('[data-strip-src]',root);
+    var target, current=-1, requested=0;
+    function paint(q){
+      current=q;
+      if(slider){
+        slider.value=q;
+        readout.textContent=(q/1000).toFixed(2);
       }
-      var seek=comparison(root,14000,show,RM?0.1:0);
+      var values=tiles.map(function(canvas){
+        var sigma=1/(1+Math.exp(-normalQuantiles[q])/Number(canvas.dataset.noise));
+        var f=sigma*(strip.n-1), i=Math.floor(f), ctx=canvas.getContext('2d');
+        ctx.globalAlpha=1;
+        ctx.drawImage(target,0,i*strip.h,strip.w,strip.h,0,0,canvas.width,canvas.height);
+        if(f>i){
+          ctx.globalAlpha=f-i;
+          ctx.drawImage(target,0,(i+1)*strip.h,strip.w,strip.h,0,0,canvas.width,canvas.height);
+          ctx.globalAlpha=1;
+        }
+        var col=canvas.closest('.scol'), meter=$('output',col);
+        if(meter) meter.value=sigma.toFixed(2);
+        col.style.setProperty('--sigma',sigma*100+'%');
+        return sigma.toFixed(2);
+      });
+      if(slider) slider.setAttribute('aria-valuetext','Quantile '+(q/1000).toFixed(2)+'. Shift 1, noise '+values[0]+'. Shift 15, noise '+values[1]);
+    }
+    function start(){
+      var seek=comparison(root,14000,function(phase){
+        var q=Math.round(1000*(1-Math.abs(2*phase-1)));
+        if(current!==q) paint(q);
+      },RM?0.1:0);
       if(slider){
         slider.addEventListener('input',function(){seek(+slider.value/2000);});
-        $('[data-sample]',root).addEventListener('click',function(){seek((0.5+Math.floor(Math.random()*999))/2000);});
+        $('[data-sample]',root).addEventListener('click',function(){seek((1+Math.floor(Math.random()*999))/2000);});
       }
+    }
+    function loadTarget(choice){
+      var id=++requested, image=new Image();
+      image.onload=function(){
+        if(id!==requested) return;
+        target=image;
+        choices.forEach(function(button){button.setAttribute('aria-pressed',String(button===choice));});
+        if(current<0) start();
+        else paint(current);
+      };
+      image.src=choice?choice.dataset.stripSrc:strip.src;
+    }
+    choices.forEach(function(button){
+      button.addEventListener('click',function(){loadTarget(button);});
     });
-  };
-  target.src=data.ok.src;
+    loadTarget(choices[0]);
+  }
+  $$('[data-schedule]').forEach(function(root){
+    bindSchedule(root,root.dataset.schedule==='stylized'?{n:26,w:256,h:100}:data.ok);
+  });
   var questionIndex=0;
   $('[data-next-sum]').addEventListener('click',function(){
     questionIndex=(questionIndex+1)%data.outq.length;
@@ -806,28 +826,6 @@ function stepper(root,opt){
       else if(!RM) video.play().catch(function(){});
     });
   }
-
-  // Keep both saved generations and the cursor on the same checkpoint.
-  var checkpoints=$('[data-checkpoints]'), checkpointInput=$('input',checkpoints);
-  var checkpointGroups=$$('.checkpoint-images',checkpoints), checkpointIndex=-1;
-  var checkpointMarks=$$('[data-series="style-one"] circle',checkpoints);
-  var lastCheckpoint=checkpointMarks.length-1, slots=lastCheckpoint+3;
-  var seekCheckpoint=comparison(checkpoints,17100,function(p){
-    var index=Math.min(lastCheckpoint,Math.floor(p*slots+1e-8));
-    if(index===checkpointIndex) return;
-    checkpointGroups.forEach(function(group){
-      if(checkpointIndex>=0) group.children[checkpointIndex].hidden=true;
-      else group.children[lastCheckpoint].hidden=true;
-      group.children[index].hidden=false;
-    });
-    checkpointIndex=index;
-    checkpointInput.value=index;
-    var label=((index+1)*1.4).toFixed(1)+'k steps';
-    checkpointInput.setAttribute('aria-valuetext',label);
-    $('output',checkpoints).value=label;
-    $('.checkpoint-guide',checkpoints).setAttribute('d','M'+checkpointMarks[index].getAttribute('cx')+' 15V177');
-  },RM?lastCheckpoint/slots:0);
-  checkpointInput.addEventListener('input',function(){seekCheckpoint(+checkpointInput.value/slots);});
 
   // Training view: only the deep blocks condition on the question. STARFlow
   // has one such block. The coupling flow has two complementary masks.
