@@ -12,12 +12,12 @@ function off(m,k){ m.visible=k>0.004; m.scale.setScalar(Math.max(k,0.004)); }
   var W=1.5, H=W*100/256, Q=[['16 + 33','64'],['88 + 67','129'],['24 + 32','29'],['66 + 98','156'],['51 + 31','75'],['50 + 76','134'],['27 + 60','71'],['72 + 78','183'],['61 + 28','88'],['95 + 59','139'],['53 + 36','72'],['78 + 62','143'],['11 + 84','92'],['89 + 70','126'],['67 + 11','71'],['93 + 34','149']];
   function sum(q){ var a=q.split(' + '); return String(+a[0]+ +a[1]); }
   var BIG=V(), BS=1.85;
-  S3.scene('s3-base',{sh:5.6,beats:[
+  S3.base=S3.scene('s3-base',{autoplay:true,sh:5.6,beats:[
     {yaw:-16,pitch:5,pts:function(c){ return c.pa; }},{yaw:12,pitch:4,pts:function(c){ return c.pa; }},{yaw:0,pitch:4,pts:function(c){ return c.pb; }}],
   build:function(c){
     S3.floor(c.scene,-0.1); c.d=S3.disc(c.scene,6.4); c.me=c.person({s:0.6}); c.at=V(); c.cards=Q.map(function(q,j){
       var s=S3.sheet(W,H,j?640:1024,function(x,w){ S3.qa(x,w,q[0],sum(q[0])); }); c.add(s.g); s.q=q; s.v=0; s.t=0; s.hv=0; s.p=V();
-      s.o=c.hit(s.hit,{name:'Show the right answer to '+q[0],on:function(){ c.take(); s.t=s.t?0:1; c.last=s.t?s:null; },ok:function(){ return s.g.visible && (c.bi===2 || (j===0 && c.bi===1)); }}); return s; });
+      s.o=c.hit(s.hit,{name:'Show the right answer to '+q[0],on:function(){ c.take(); c.holdUntil=performance.now()+2400; s.t=s.t?0:1; c.last=s.t?s:null; },ok:function(){ return s.g.visible && (c.bi===2 || (j===0 && c.bi===1)); }}); return s; });
   },
   place:function(c){
     var p=c.portrait(), nx=p?3:4, n=p?12:16, ny=n/nx, dx=1.64, dy=0.74, y0=p?1.5:0.55, cx=p?0:0.62, R=9; c.n=n;
@@ -70,6 +70,8 @@ function off(m,k){ m.visible=k>0.004; m.scale.setScalar(Math.max(k,0.004)); }
     });
     c.modes=tasks.map(function(task){ return c.under(c.lab(task.querySelector('.task-modes').innerHTML,'task-modes')); });
     var rows=tasks.map(function(task,i){
+      var note=task.querySelector('.task-modes strong');
+      if(note) return '<tr><th>'+c.nm[i].t+'</th><td colspan="2">'+note.outerHTML+'</td></tr>';
       var values=task.querySelectorAll('.task-modes b');
       return '<tr><th>'+c.nm[i].t+'</th><td>'+values[0].outerHTML+'</td><td>'+values[1].outerHTML+'</td></tr>';
     });

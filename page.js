@@ -425,7 +425,7 @@ function stepper(root,opt){
 
   var strip=data.lie, source=new Image();
   source.onload=function(){
-    $$('[data-sigma]',lab).forEach(function(canvas){
+    $$('[data-sigma]').forEach(function(canvas){
       var ctx=canvas.getContext('2d'), frame=+canvas.dataset.sigma*(strip.n-1), i=Math.floor(frame);
       function draw(j){ ctx.drawImage(source,0,j*strip.h,strip.w,strip.h,0,0,canvas.width,canvas.height); }
       draw(i);
@@ -451,28 +451,349 @@ function stepper(root,opt){
     });
   });
 
-  var slider=$('#patch-count'), meter=$('.patch-progress output',lab), cells=[];
-  var joint=$('.word-tiles[data-order="joint"]',lab);
-  $$('.word-tiles',lab).forEach(function(word){
-    for(var i=0;i<16;i++){
-      var cell=document.createElement('span'), glyph=document.createElement('b');
-      var column=i%8;
-      glyph.textContent='playtime'[column];
-      cell.appendChild(glyph);
-      word.appendChild(cell);
-      if(word!==joint) cells.push(cell);
+  // Each visible demonstration loops independently. Explicit pauses survive scrolling.
+  function comparison(root, duration, draw, initial, stage) {
+    var play=$('[data-play]',root), frame=0, phase=initial||0, last=null;
+    var visible=!HAS_IO, paused=RM;
+    function tick(now) {
+      if(last!==null && !(stage && stage.holdUntil>now)) phase=(phase+Math.min(160,now-last)/duration)%1;
+      last=now;
+      draw(phase);
+      frame=requestAnimationFrame(tick);
     }
-  });
-  function paint(){
-    var p=slider.value/slider.max;
-    meter.textContent=Math.round(p*100)+'% complete';
-    slider.setAttribute('aria-valuetext',meter.textContent);
-    joint.style.setProperty('--visibility',p);
-    joint.style.setProperty('--blur',(1-p)*1.5+'cqw');
-    cells.forEach(function(cell,i){ cell.classList.toggle('written',i<slider.value); });
+    function sync() {
+      var running=visible&&!paused&&!document.hidden;
+      cancelAnimationFrame(frame); last=null;
+      play.textContent=paused?'Play':'Pause';
+      play.classList.toggle('playing',!paused);
+      if(running) frame=requestAnimationFrame(tick);
+    }
+    function seek(p){
+      paused=true;phase=p;sync();draw(p);
+    }
+    play.addEventListener('click',function(){paused=!paused;sync();});
+    document.addEventListener('visibilitychange',sync);
+    if(HAS_IO) {
+      new IntersectionObserver(function(entries){
+        visible=entries[0].isIntersecting && (!stage || entries[0].intersectionRatio>=0.25);
+        sync();
+      },{threshold:stage?0.25:0}).observe(stage?stage.element:root);
+    }
+    draw(phase);sync();
+    return seek;
   }
-  slider.addEventListener('input',paint);
-  paint();
+
+  // The opener runs in place: question, wrong answer, then a wall of mistakes.
+  // The shared WebGL renderer still handles the cards and their click targets.
+  var opening=window.S3 && window.S3.base;
+  var openingStage={element:opening?opening.root:$('#s3-base-fb')};
+  var demo=$('#demo');
+  if(opening){
+    comparison(demo,11600,function(p){
+      openingStage.holdUntil=opening.holdUntil;
+      var t=p*11.6;
+      opening.playhead=t<1.4?0:t<3.2?(t-1.4)/1.8:t<5.6?1:t<7.5?1+(t-5.6)/1.9:2;
+      // Fade between completed examples and the next question without rewinding.
+      var alpha=Math.min(1,t/0.38,(11.6-t)/0.38);
+      opening.stage.style.setProperty('--picture',alpha.toFixed(2));
+    },RM?0.35:0.04,openingStage);
+  }else{
+    // Non-WebGL browsers show the same failure one step at a time.
+    var fallbackCards=$$('.qa-sheet',openingStage.element), activeCard=-1;
+    comparison(demo,8000,function(p){
+      var index=p<0.24?0:p<0.6?1:2;
+      if(activeCard===index) return;
+      activeCard=index;
+      fallbackCards.forEach(function(card,i){
+        card.classList.toggle('current',i===index);
+        card.classList.toggle('pending',i>index);
+      });
+    },RM?0.75:0,openingStage);
+  }
+
+  // Invert the standard normal CDF for equally spaced training quantiles.
+  // Integrate its density on [0, 5] once, using symmetry for the left half.
+  var normalQuantiles=[-Infinity], mass=0.5, bin=501;
+  normalQuantiles[500]=0;
+  for(var j=1;j<=5000&&bin<1000;j++){
+    var u=(j-0.5)/1000;
+    mass+=Math.exp(-u*u/2)/(1000*Math.sqrt(2*Math.PI));
+    if(mass>=bin/1000){
+      normalQuantiles[bin]=j/1000;
+      normalQuantiles[1000-bin]=-normalQuantiles[bin];
+      bin++;
+    }
+  }
+  normalQuantiles[1000]=Infinity;
+  var target=new Image();
+  target.onload=function(){
+    $$('[data-schedule]').forEach(function(root){
+      var slider=$('input',root), readout=$('[data-percentile]',root);
+      var tiles=$$('[data-noise]',root), previous=-1;
+      function show(phase){
+        var q=Math.round(1000*(1-Math.abs(2*phase-1)));
+        if(previous===q) return;
+        previous=q;
+        if(slider){
+          slider.value=q;
+          readout.textContent=(q/1000).toFixed(2);
+        }
+        var values=tiles.map(function(canvas){
+          var sigma=1/(1+Math.exp(-normalQuantiles[q])/Number(canvas.dataset.noise)), strip=data.ok;
+          var f=sigma*(strip.n-1), i=Math.floor(f), ctx=canvas.getContext('2d');
+          ctx.globalAlpha=1;
+          ctx.drawImage(target,0,i*strip.h,strip.w,strip.h,0,0,canvas.width,canvas.height);
+          if(f>i){
+            ctx.globalAlpha=f-i;
+            ctx.drawImage(target,0,(i+1)*strip.h,strip.w,strip.h,0,0,canvas.width,canvas.height);
+            ctx.globalAlpha=1;
+          }
+          var col=canvas.closest('.scol'), meter=$('output',col);
+          if(meter) meter.value=sigma.toFixed(2);
+          col.style.setProperty('--sigma',sigma*100+'%');
+          return sigma.toFixed(2);
+        });
+        if(slider) slider.setAttribute('aria-valuetext','Quantile '+(q/1000).toFixed(2)+'. Shift 1, noise '+values[0]+'. Shift 15, noise '+values[1]);
+      }
+      var seek=comparison(root,14000,show,RM?0.1:0);
+      if(slider){
+        slider.addEventListener('input',function(){seek(+slider.value/2000);});
+        $('[data-sample]',root).addEventListener('click',function(){seek((0.5+Math.floor(Math.random()*999))/2000);});
+      }
+    });
+  };
+  target.src=data.ok.src;
+  var questionIndex=0;
+  $('[data-next-sum]').addEventListener('click',function(){
+    questionIndex=(questionIndex+1)%data.outq.length;
+    var question=data.outq[questionIndex];
+    $$('.shift-demo .output-pair canvas').forEach(function(tile,i){
+      var schedule=i?5:0, strip=data.out, frame=schedule*data.outq.length+questionIndex;
+      tile.dataset.frame=frame;
+      var correct=!!question.ok[schedule], answer=question.a[schedule];
+      if(frames.out.naturalWidth) tile.getContext('2d').drawImage(frames.out,0,frame*strip.h,strip.w,strip.h,0,0,tile.width,tile.height);
+      tile.setAttribute('aria-label',question.q+' generated answer '+answer);
+      var label=$('b',tile.parentNode);
+      label.textContent=answer+' · '+(correct?'correct':'incorrect');
+      label.classList.toggle('is-wrong',!correct);
+    });
+  });
+
+  var variants=$('[data-variants]'), styleIndex=-1, variantSlider=$('input',variants);
+  function showVariant(i){
+    styleIndex=(i+8)%8;
+    variantSlider.value=styleIndex+1;
+    $('output',variants).value='Style '+(styleIndex+1)+' of 8';
+    $$('.variant',variants).forEach(function(group){
+      $$('img',group).forEach(function(image,j){image.hidden=styleIndex!==j;});
+    });
+  }
+  var stopVariants=comparison(variants,11200,function(p){
+    var i=Math.min(7,Math.floor(p*8));
+    if(i!==styleIndex) showVariant(i);
+  });
+  variantSlider.addEventListener('input',function(){stopVariants((+variantSlider.value-1)/8);});
+  $('[data-prev]',variants).addEventListener('click',function(){stopVariants(((styleIndex+7)%8)/8);});
+  $('[data-next]',variants).addEventListener('click',function(){stopVariants(((styleIndex+1)%8)/8);});
+
+  var mini=$('.groups-test'), lastVariant=-1;
+  comparison(mini,12800,function(phase){
+    var i=Math.floor(phase*8);
+    if(i===lastVariant) return;
+    lastVariant=i;
+    var sources=$$('.variant:nth-child(2) img',variants);
+    $$('.mini-sums img',mini).forEach(function(img,j){
+      var original=sources[(i+(j?7:1))%8];
+      img.src=original.src;img.alt=original.alt;
+    });
+  });
+
+  var repr=$('[data-repr]'), modeText={
+    f:'When only the font varies, the VAE reaches 99.7% accuracy on unseen questions.',
+    p:'Changing position and angle lowers VAE accuracy to 58.6%. SigLIP2 keeps the answers separated and reaches 95.8%.',
+    b:'When font and pose both vary, the VAE groups overlap and accuracy falls to 9.3%. SigLIP2 keeps the answers more distinct and reaches 85.8%.'
+  };
+  function setMode(mode){
+    $$('[data-mode]',repr).forEach(function(b){b.setAttribute('aria-pressed',String(mode===b.dataset.mode));});
+    $('[data-repr-text]',repr).textContent=modeText[mode];
+    $$('.dots',repr).forEach(function(plot){
+      var id=plot.dataset.cloud[0]+mode, cloud=data.cloud[id];
+      plot.dataset.cloud=id;
+      var extent=Math.max(111,Math.ceil(Math.max.apply(null,cloud.xy.map(Math.abs))*100)+8);
+      plot.setAttribute('viewBox',[-extent,-extent,2*extent,2*extent].join(' '));
+      $$('circle',plot).forEach(function(dot,i){
+        dot.setAttribute('cx',100*cloud.xy[2*i]);
+        dot.setAttribute('cy',-100*cloud.xy[2*i+1]);
+      });
+      $('b',plot.parentNode).textContent=data.acc[id].toFixed(1)+'%';
+    });
+    var frame='fpb'.indexOf(mode), tile=$('canvas',repr), sheet=data.looks;
+    tile.dataset.frame=frame;
+    if(frames.looks.naturalWidth) tile.getContext('2d').drawImage(frames.looks,0,frame*sheet.h,sheet.w,sheet.h,0,0,tile.width,tile.height);
+    $$('.repr-table tr',repr).forEach(function(row){
+      Array.from(row.cells).forEach(function(cell,j){cell.classList.toggle('selected-mode',j===frame+1);});
+    });
+  }
+  $$('[data-mode]',repr).forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
+  setMode('b');
+
+  // The two schematics share an actual training target. Each tile is a 16px square
+  // on the answer line. Only the update pattern is simulated, never a model score.
+  var sample=$('.patch-reference');
+  function buildBoards(){
+    var noise=document.createElement('canvas');
+    noise.width=224; noise.height=64;
+    var ctx=noise.getContext('2d'), pixels=ctx.createImageData(224,64), seed=123;
+    for(var i=0;i<pixels.data.length;i+=4){
+      seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+      var gray=seed>>>24;
+      pixels.data.set([gray,gray,gray,255],i);
+    }
+    ctx.putImageData(pixels,0,0);
+    $$('[data-factor]').forEach(function(root){
+      var slider=$('input',root), status=$('[data-status]',root), boards=$$('[data-board]',root);
+      function paint(progress){
+        var n=Math.floor(progress), end=n===14;
+        slider.value=n;
+        slider.setAttribute('aria-valuetext',n+' of 14 illustrated patches written by AR DiT');
+        boards.forEach(function(canvas){
+          var ctx=canvas.getContext('2d'), ar=canvas.dataset.board==='ar';
+          ctx.save(); ctx.scale(6,6);
+          ctx.fillStyle='#fff';ctx.fillRect(0,0,112,32);
+          for(var i=0;i<14;i++){
+            var x=(i%7)*16,y=Math.floor(i/7)*16;
+            var written=end||(ar&&i<n), hidden=ar&&i>n;
+            ctx.fillStyle=written?'#d9f1e9':hidden?'#e6e7eb':'#ffebd5';
+            ctx.fillRect(x,y,16,16);
+            if(!hidden){
+              ctx.globalCompositeOperation='multiply';
+              ctx.globalAlpha=written?1:ar?0.05+0.8*(progress-n):0.10+0.89*progress/14;
+              ctx.drawImage(sample,x,128+y,16,16,x,y,16,16);
+              if(!written){
+                ctx.globalAlpha=ar?0.78*(1-(progress-n)):0.8*(1-progress/14);
+                ctx.drawImage(noise,x*2,y*2,32,32,x,y,16,16);
+              }
+              ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+            }
+            ctx.strokeStyle=written?'#68a99b':hidden?'#cbd0d8':'#c96b26';
+            ctx.lineWidth=ar&&n===i?1.1:0.27;
+            ctx.strokeRect(x+ctx.lineWidth/2,y+ctx.lineWidth/2,16-ctx.lineWidth,16-ctx.lineWidth);
+          }
+          ctx.restore();
+        });
+        if(!status) return;
+        var message=end?'Both grids now show 53. DiT refined every patch together. AR DiT finished one patch before starting another.':
+          n>=12?'AR DiT uses the top of the 3 to finish its lower half. DiT can still revise both halves.':
+          n>=7?'AR DiT has finished the top row and is writing the bottom row. DiT still updates both rows together.':
+          'Every orange tile is being updated. DiT updates all 14 shown here. AR DiT updates one, then moves to the right.';
+        if(status.textContent!==message) status.textContent=message;
+      }
+      function phaseForPatch(n){
+        if(n<=12) return n*0.56/12;
+        return 0.72+(n-12)*0.06;
+      }
+      var seek=comparison(root,9900,function(t){
+        // Hold on the lower part of the 3, then on the complete answer.
+        var v=t<0.56?12*t/0.56:t<0.72?12:t<0.84?12+(t-0.72)/0.06:14;
+        paint(Math.min(14,v+1e-8));
+      },RM?phaseForPatch(12):0);
+      slider.addEventListener('input',function(){seek(phaseForPatch(+slider.value));});
+      $('[data-focus]',root).addEventListener('click',function(){seek(phaseForPatch(12));});
+    });
+  }
+  if(sample.complete && sample.naturalWidth) buildBoards();
+  else sample.addEventListener('load',buildBoards,{once:true});
+
+  // Compare an iterated denoising network with an inverse stack. Positions in
+  // this diagram encode block order, not latency or model throughput.
+  var pipeline=$('[data-pipeline]'), route=$('#reuse-path',pipeline);
+  var packet=$('[data-moving]',pipeline), routeLength=route.getTotalLength();
+  var maskCells=$$('.flow-mask i',pipeline), steps=$('.inverse-steps',pipeline);
+  var flow='star', count=4, phase=0, previousBlock=-1, previousToken=-1, previousStep=-1;
+  function renderPipeline(p){
+    phase=p;
+    var step=Math.min(23,Math.floor(24*p)), block=Math.floor(p*count);
+    if(step!==previousStep){
+      $('[data-step-count]',pipeline).textContent='Step '+(step+1)+' / 24';
+      previousStep=step;
+    }
+    var point=route.getPointAtLength((p*24%1)*routeLength);
+    packet.setAttribute('cx',point.x);packet.setAttribute('cy',point.y);
+    if(block!==previousBlock){
+      $('[data-block-count]',pipeline).textContent='Inverse block '+(block+1)+' / '+count;
+      Array.from(steps.children).forEach(function(cell,i){
+        cell.classList.toggle('active',i===block);
+        cell.classList.toggle('passed',i<block);
+      });
+      previousBlock=block;
+    }
+    var token=Math.floor((p*count%1)*12);
+    if(previousToken===token&&flow==='star') return;
+    previousToken=token;
+    maskCells.forEach(function(cell,i){
+      var seen=flow==='star'?i<token:(Math.floor(i/6)+i%6+block)%2===0;
+      cell.className=seen?'past':flow==='coupling'||token===i?'active':'';
+    });
+  }
+  function chooseFlow(type){
+    flow=type; count=flow==='star'?4:5;
+    previousBlock=previousToken=-1;
+    $$('[data-flow]',pipeline).forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.flow===type));});
+    steps.replaceChildren();
+    for(var i=count;i>=1;i--){
+      var block=document.createElement('span');
+      block.innerHTML='f<sub>'+i+'</sub><sup>−1</sup>';
+      steps.appendChild(block);
+    }
+    $('[data-flow-caption]',pipeline).textContent=flow==='star'?
+      'Each orange patch uses the teal patches already written.':'Teal patches stay fixed while the block transforms all orange patches at once.';
+    renderPipeline(phase);
+  }
+  $$('[data-flow]',pipeline).forEach(function(b){b.addEventListener('click',function(){chooseFlow(b.dataset.flow);});});
+  chooseFlow('star');
+  comparison(pipeline,14600,renderPipeline,0.39);
+  var working=$('[data-working]'), previousPart=-1;
+  comparison(working,9000,function(p){
+    var part=p<0.2?0:p<0.4?1:p<0.6?2:3;
+    if(part!==previousPart){
+      $$('.work-grid samp span',working).forEach(function(line,i){
+        line.classList.toggle('read-line',i===part);
+      });
+      previousPart=part;
+    }
+  },RM?0.7:0);
+
+  var movie=$('.order-film');
+  if(movie){
+    var video=$('video',movie);
+    movie.addEventListener('toggle',function(){
+      if(!movie.open) video.pause();
+      else if(!RM) video.play().catch(function(){});
+    });
+  }
+
+  // Keep both saved generations and the cursor on the same checkpoint.
+  var checkpoints=$('[data-checkpoints]'), checkpointInput=$('input',checkpoints);
+  var checkpointGroups=$$('.checkpoint-images',checkpoints), checkpointIndex=-1;
+  var checkpointMarks=$$('[data-series="style-one"] circle',checkpoints);
+  var lastCheckpoint=checkpointMarks.length-1, slots=lastCheckpoint+3;
+  var seekCheckpoint=comparison(checkpoints,17100,function(p){
+    var index=Math.min(lastCheckpoint,Math.floor(p*slots+1e-8));
+    if(index===checkpointIndex) return;
+    checkpointGroups.forEach(function(group){
+      if(checkpointIndex>=0) group.children[checkpointIndex].hidden=true;
+      else group.children[lastCheckpoint].hidden=true;
+      group.children[index].hidden=false;
+    });
+    checkpointIndex=index;
+    checkpointInput.value=index;
+    var label=((index+1)*1.4).toFixed(1)+'k steps';
+    checkpointInput.setAttribute('aria-valuetext',label);
+    $('output',checkpoints).value=label;
+    $('.checkpoint-guide',checkpoints).setAttribute('d','M'+checkpointMarks[index].getAttribute('cx')+' 15V177');
+  },RM?lastCheckpoint/slots:0);
+  checkpointInput.addEventListener('input',function(){seekCheckpoint(+checkpointInput.value/slots);});
+
 })();
 
 /* Visible inputs to the question-conditioned block in the four likelihood models. */

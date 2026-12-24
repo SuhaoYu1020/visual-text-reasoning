@@ -1,6 +1,6 @@
 /* s3.js -- shared parts of the 3D scenes of the page (2026-12-22): one WebGL renderer for all of them, camera, captions, input, characters, paper.
-   Every scene is a stage (.gs3) that stays while the page scrolls through it; the scroll position moves the camera from beat to beat, so it also
-   runs backwards.  Only the stage that fills most of the window is live: it holds the canvas, the others show their last picture.
+   The opening stage follows a looping timeline. The other stages follow scroll position.
+   Only the stage that fills most of the window is live: it holds the canvas, the others show their last picture.
    The scenes are in s3_scenes.js and gs3d.js.  Without WebGL every stage is replaced by the clip in #<id>-fb. */
 (function(){
 'use strict';
@@ -246,7 +246,7 @@ S3.scene=function(id,def){
   inp.addEventListener('pointerdown',function(e){ if(e.button || !c.ready) return; var p=xy(e); drag={id:e.pointerId,x:p.x,y:p.y,px:p.x,py:p.y,far:0,o:at(p)}; try{ inp.setPointerCapture(e.pointerId); }catch(x){} inp.classList.add('grab'); });
   inp.addEventListener('pointermove',function(e){
     if(!c.ready) return; var p=xy(e);
-    if(drag && drag.id===e.pointerId){ drag.far=Math.max(drag.far,Math.hypot(p.x-drag.x,p.y-drag.y)); if(drag.far>5){ var L=def.orb||[70,-14,40]; orb.at=sc.raw; orb.tx=cl(orb.tx-(p.x-drag.px)*0.24,-L[0],L[0]); orb.ty=cl(orb.ty+(p.y-drag.py)*0.16,L[1],L[2]); } drag.px=p.x; drag.py=p.y; c.need=true; return; }
+    if(drag && drag.id===e.pointerId){ drag.far=Math.max(drag.far,Math.hypot(p.x-drag.x,p.y-drag.y)); if(drag.far>5 && !def.autoplay){ var L=def.orb||[70,-14,40]; orb.at=sc.raw; orb.tx=cl(orb.tx-(p.x-drag.px)*0.24,-L[0],L[0]); orb.ty=cl(orb.ty+(p.y-drag.py)*0.16,L[1],L[2]); } drag.px=p.x; drag.py=p.y; c.need=true; return; }
     if(e.pointerType==='touch') return; hov.tx=p.x/c.W*2-1; hov.ty=p.y/c.H*2-1; hq=p; c.need=true;
   });
   function up(e){ if(!drag || drag.id!==e.pointerId) return; var d=drag; drag=null; inp.classList.remove('grab'); if(d.o && d.far<7 && e.type!=='pointercancel') d.o.on(); c.need=true; }
@@ -258,10 +258,12 @@ S3.scene=function(id,def){
     c.free=[-1+2*(W<700?12:30)/W,1-2*(W<700?12:30)/W,-1+2*capH/H+0.04,1-2*Math.max(18,H*0.04)/H]; var ds=W/H<1.35?2.6:1; (c.scene.userData.discs||[]).forEach(function(d){ d.scale.set(ds,1,ds); }); if(def.place) def.place(c);
     c.shots=B.map(function(b){ var f=c.free.slice(), m=(typeof b.pad==='function'?b.pad(c):b.pad)||[0,0,0,0]; f=[f[0]+m[0],f[1]-m[1],f[2]+m[2],f[3]-m[3]]; return S3.fit(W,H,b.yaw,b.pitch,b.pts(c),f,b.min); }); if(tw && tw.to){ tw=null; c.flying=false; } c.need=true;
   };
-  function target(){ var r=root.getBoundingClientRect(), range=Math.max(1,r.height-c.H); enter=cl((r.top-c.stick)/c.H,0,1); return cl((c.stick-r.top)/range*(NB+TAIL),0,NB); }
+  function target(){
+    if(def.autoplay) return c.playhead || 0;
+    var r=root.getBoundingClientRect(), range=Math.max(1,r.height-c.H); enter=cl((r.top-c.stick)/c.H,0,1); return cl((c.stick-r.top)/range*(NB+TAIL),0,NB); }
   function show(){ var q=c.cap===null?c.bi:c.cap, nt=tool.length>0; lines.forEach(function(l,j){ l.classList.toggle('on',j===q); l.setAttribute('aria-hidden',j===q?'false':'true'); }); tool.forEach(function(t){ var on=(' '+t.getAttribute('data-b')+' ').indexOf(' '+q+' ')>=0; t.classList.toggle('on',on); t.inert=!on; if(on) nt=false; }); c.stage.classList.toggle('nt',nt); if(def.beat && c.was!==c.bi){ c.was=c.bi; def.beat(c); } }
   c.tick=function(dt,fix){
-    var p=target(), e0, h; c.pd=sc.go(p,dt,fix!==undefined); if(RM || fix!==undefined) en.e=fix===undefined?enter:fix; else { glide(en,'e',enter,14,dt); still(en,'e',enter,0.0004); } e0=en.e;
+    var p=target(), e0, h; c.pd=sc.go(p,dt,def.autoplay || fix!==undefined); if(def.autoplay) en.e=0; else if(RM || fix!==undefined) en.e=fix===undefined?enter:fix; else { glide(en,'e',enter,14,dt); still(en,'e',enter,0.0004); } e0=en.e;
     if(hq && !drag){ h=at(hq); hq=null; if(h!==c.hot){ c.hot=h; inp.style.cursor=h?'pointer':''; } }
     c.i=S3.cl(Math.floor(c.pd),0,NB-1); c.f=c.pd-c.i; c.u=sm((c.f-0.08)/0.84); c.bi=c.u<0.5?c.i:c.i+1; c.time+=dt; c.moving=false; c.enter=e0;
     if(c.own && Math.abs(p-c.ownAt)>0.3) release();
@@ -271,7 +273,7 @@ S3.scene=function(id,def){
     if(!drag){ glide(hov,'x',hov.tx,6,dt); glide(hov,'y',hov.ty,6,dt); } if(RM){ orb.x=orb.tx; orb.y=orb.ty; } else { glide(orb,'x',orb.tx,drag?22:9,dt); glide(orb,'y',orb.ty,drag?22:9,dt); }
     var st=S3.path(c.shots,c.i,c.f); st.d+=Math.sin(Math.PI*c.u)*((def.arc===undefined?0.8:def.arc)+0.42*Math.max(0,c.shots[c.i].c.distanceTo(c.shots[c.i+1].c)-4));      /* a long way: pull back, travel, come closer */
     if(tw){ tw.t=RM?1:Math.min(1,tw.t+dt/1.05); if(tw.t<1) c.moving=true; st=blend(tw.from,tw.to||st,mix(sm(tw.t),io(tw.t),0.5)); if(tw.t>=1 && !tw.to) tw=null; } cur=st;
-    var par=RM||COARSE?0:1, yaw=c.yaw=st.yaw+orb.x+hov.x*2.2*par+(RM?0:e0*(def.enter===undefined?22:def.enter)), pit=cl(st.pitch+orb.y+hov.y*1.3*par+(RM?0:e0*8),1.2,86), d=st.d*(1+Math.min(0.35,Math.abs(orb.x)/260))+(RM?0:e0*1.4);
+    var par=RM||COARSE||def.autoplay?0:1, yaw=c.yaw=st.yaw+orb.x+hov.x*2.2*par+(RM?0:e0*(def.enter===undefined?22:def.enter)), pit=cl(st.pitch+orb.y+hov.y*1.3*par+(RM?0:e0*8),1.2,86), d=st.d*(1+Math.min(0.35,Math.abs(orb.x)/260))+(RM?0:e0*1.4);
     c.ax=axes(yaw,pit); c.pitch=pit; c.look.copy(st.c); c.cam.position.copy(st.c).addScaledVector(c.ax.f,d); c.cam.lookAt(st.c); c.cam.updateMatrixWorld();
     def.frame(c,dt); c.who.forEach(function(w){ w.tick(c,dt); });
     var s=[c.pd,yaw,pit,d,st.c.x,st.c.y,st.c.z].map(function(v){ return v.toFixed(4); }).join(), go=c.need||c.moving||s!==sig||!!drag||c.labs.some(function(l){ return l.on!==l.was; }); sig=s; c.need=false; return go;

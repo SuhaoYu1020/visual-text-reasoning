@@ -4,6 +4,14 @@ The GitHub Pages site uses the `gh-pages` branch at https://suhaoyu1020.github.i
 
 The three insights follow §§5.1–5.3. Static charts, test examples and tables work with or without WebGL. Bonus 1 compares four normalizing flows with DiT on single-font sums, then shows stylized addition and TinyStories. The curves track 200 examples per task. The full addition test has 1,000 sums. The 44.8k comparison in Appendix E uses a separate STARFlow run. Bonus 2 covers visual scratchpads from §5.5. Check paper links in index.html when replacing the PDF.
 
+## Reading the comparisons
+
+The opening addition example loops in place, independently of scrolling. Select a card to flip it and check the correct answer. The five overview tabs also loop while visible. People who prefer reduced motion can start each animation manually. Scrubbing pauses a demonstration. The charts and final scores stay in view.
+
+- **Objective** keeps the DiT and VAE fixed. The stylized example follows the same 41 + 42 test image in 16 saved checkpoints for shifts 1 and 15. The lines use these 200-sum evaluations. The bars show the separate 1,000-sum sweep in Fig. 8 and Table 1. The gradient plots use Figs. 5, 8 and 9. The stylized training trajectories compare shifts 3 and 15.
+- **Representation** fixes shift 15 and compares encoders. The main table uses one rendering per question. The separate example with 68 + 6 uses eight.
+- **Factorization** compares whole-image and patchwise diffusion. The grids illustrate update order using a real target image. The scores come from model evaluations.
+
 ## Change the text
 
 1. Open [index.html](https://github.com/SuhaoYu1020/visual-text-reasoning/edit/gh-pages/index.html) in the GitHub editor and search for the sentence.
@@ -22,6 +30,6 @@ Without write access, GitHub offers **Propose changes** instead. It opens a pull
 | `s3_data.js` | Model outputs, gradient similarities and embedding projections used in the examples |
 | `s3.js` | Camera, light and input of all scenes |
 | `style.css` | Colours, sizes and layout |
-| `img/` | Original evaluation images in results/, an optional patch-order clip, and a multiplication fallback |
+| `img/` | Training images and evaluation checkpoints in results/, an optional patch-order clip, and a multiplication fallback |
 
 To look at it on your own computer: `python3 -m http.server`, then open http://localhost:8000.
