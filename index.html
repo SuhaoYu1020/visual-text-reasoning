@@ -158,7 +158,7 @@
       <p class="lede">The four tasks reveal different ways a generator can go wrong. It can draw the wrong sum, blend two styles or write a sentence that makes no sense. Where do these errors come from?</p>
       <p class="lede">We examine what the loss rewards, how the encoder represents each answer, and how the generator builds the image from patches.</p>
       <dl class="insight-questions">
-        <div><dt>Objective</dt><dd>Does the loss reward drawing 49 even before the model learns to add 16 and 33?</dd></div>
+        <div><dt>Objective</dt><dd>When does denoising teach the model to draw 49, and when does it teach the model to add?</dd></div>
         <div><dt>Representation</dt><dd>Does changing the font affect the image encoding more than changing 49 to 48?</dd></div>
         <div><dt>Factorization</dt><dd>Does writing one patch at a time in reading order help the model tell a coherent story?</dd></div>
       </dl>
@@ -173,9 +173,9 @@
       </div>
       <div id="lab-h1" role="tabpanel" aria-labelledby="tab-h1" class="lab-panel">
         <div class="lab-intro">
-          <h3>When does hiding the answer help?</h3>
-          <p>When 49 is visible through the noise, DiT can reduce its loss by restoring the digits. It gets practice drawing 49 without having to add 16 and 33.</p>
-          <p>Shift 15 hides the digits more often and speeds up learning with one font. With eight styles, the same noise also hides the strokes DiT needs to keep a style consistent.</p>
+          <h3>What does the noise level teach DiT?</h3>
+          <p><strong>Low noise favors rendering.</strong> When 49 is still visible, DiT can learn to draw the digits clearly without adding 16 and 33.</p>
+          <p><strong>High noise encourages reasoning.</strong> When the digits disappear, DiT has to infer the sum from the question. Shift 15 gives it more practice doing that.</p>
           <a href="#objective">Explore insight 1 <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="experiment mini-schedule" data-schedule>
@@ -274,9 +274,9 @@
   <div class="w">
     <p class="eyebrow tag">Insight 1 · Training objective</p>
     <a class="paper-ref" href="paper.pdf#page=7" target="_blank" rel="noopener">Paper §5.1 ↗</a>
-    <h2 class="statement">Denoising can favor <span class="dim">rendering over reasoning</span></h2>
-    <p class="lede">DiT uses <strong>the same weights</strong> for reasoning and rendering. During training, it sees a clean question and a noisy answer. If 49 is still visible, DiT can lower its loss by restoring the strokes without adding 16 and 33.</p>
-    <p class="lede">On single-font addition, that can leave <strong>reasoning undertrained</strong> within a fixed budget. What happens if we hide the answer more often?</p>
+    <h2 class="statement">Low noise favors <span class="dim">rendering over reasoning</span></h2>
+    <p class="lede">DiT uses <strong>the same weights</strong> for rendering and reasoning. At low noise, the model can see most of 49. Restoring the missing strokes teaches it how to draw the digits, even if it ignores 16 + 33.</p>
+    <p class="lede">At high noise, the digits disappear and DiT has to work out the sum. If too few training examples hide the answer, <strong>reasoning can remain undertrained</strong> even after the digits become legible.</p>
     <figure class="result-panel shift-demo" data-schedule>
       <figcaption>What changes between shift 1 and shift 15? <button type="button" class="demo-control" data-play>Play</button></figcaption>
       <p class="explain"><strong>Shift</strong> sets how often the model sees each noise level <i>σ</i>, from 0 (clean) to 1 (pure noise). Above 0.7, the digits become hard to read. The two panels follow the same training quantile so you can see how often each schedule hides the answer.</p>
@@ -316,7 +316,7 @@
     </figure>
     <h3 class="result-head" id="stylized">Why does shift 15 struggle with stylized addition?</h3>
     <p class="lede">For 41 + 32, the answer is always 73. Now there are eight ways to draw it. With shift 15, accuracy falls from <strong>99.9% with one font</strong> to <strong>57.1% with eight styles</strong>.</p>
-    <p class="lede">With <strong>multimodal rendering</strong>, the two skills make conflicting demands. Hiding 73 makes DiT work out the sum. Leaving some strokes visible helps it finish the digits in a consistent style.</p>
+    <p class="lede">With <strong>multimodal rendering</strong>, the two skills make conflicting demands. High noise pushes DiT to compute 73, but it also erases the style. At intermediate noise, enough strokes remain for DiT to learn how to finish 73 in one consistent style.</p>
     <figure class="result-panel shift-demo" data-schedule="stylized">
       <figcaption>41 + 32 = 73 <button type="button" class="demo-control" data-play>Play</button></figcaption>
       <p class="explain">Pick a style. Both schedules add noise to the same image. Can you still tell which version of 73 you picked?</p>
@@ -423,7 +423,7 @@
     <p class="lede">Here the conflict may arise within reasoning itself. <strong>The same word is both a prediction and a clue.</strong> If “puppy” is visible, DiT can restore its letters without deciding what Tom found. Hiding “puppy” also removes the context that makes “it wagged its tail” a natural next sentence.</p>
     <aside class="objective-takeaway" aria-labelledby="objective-lesson">
       <h3 id="objective-lesson">Insight 1 · Takeaway</h3>
-      <p>With one font, the schedule mainly changes <strong>how fast DiT learns to add</strong>. With multiple valid outputs, <strong>the model faces conflicting demands</strong>. It needs enough noise to reason out the answer and enough context to keep a style or a story consistent.</p>
+      <p><strong>Low noise favors rendering. High noise encourages reasoning.</strong> With one font, the balance mainly affects how fast DiT learns to add. With multiple valid outputs, the two demands can conflict. Hiding the answer can also erase the clues needed to keep a style or a story consistent.</p>
     </aside>
   </div>
 </section>
@@ -660,7 +660,7 @@
     </div>
 <div class="scene s-end rv" role="img" aria-label="The image generator now wears the crown and says: I can reason, too! The vision-language model says: OK, fair enough."><div class="say b1 t"><p>I can reason, too!</p></div><div class="say b2 v"><p>OK, fair enough.</p></div><div class="ch gen"><span class="bd"><svg class="msc g crown" data-mood="smile" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc2"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc2)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></span><span class="ntag">Image generator</span></div><div class="ch lm"><span class="bd"><svg class="msc l" data-mood="wow" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="100" fill="#6941c6"/><path d="M0 0L94 34.2A100 100 0 0 1 -94 34.2Z" fill="#623cb8"/><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g><rect class="lid" x="-59" y="-43" width="46" height="21" fill="#6941c6"/></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g><rect class="lid" x="13" y="-43" width="46" height="21" fill="#6941c6"/></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#4c2f8f"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></span><span class="ntag">VLM</span></div></div></div>
     <div class="tks mt">
-      <div class="tk rv"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><line x1="4" y1="50" x2="116" y2="50"/><line class="g-mk" x1="82" y1="6" x2="82" y2="50"/><path class="g-hump" d="M12 50C26 50 30 10 40 10S54 50 68 50"/></svg><p><strong>Objective</strong> Hiding the answer speeds up learning on simple sums. It can also erase the clues needed to maintain a style or a storyline.</p></div>
+      <div class="tk rv"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><line x1="4" y1="50" x2="116" y2="50"/><line class="g-mk" x1="82" y1="6" x2="82" y2="50"/><path class="g-hump" d="M12 50C26 50 30 10 40 10S54 50 68 50"/></svg><p><strong>Objective</strong> Low noise helps DiT learn how to draw the digits. High noise pushes it to work out which digits to draw.</p></div>
       <div class="tk rv" style="--d:1"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><g class="g-c1" fill="#6941c6"><circle cx="50" cy="20" r="3"/><circle cx="58" cy="32" r="3"/><circle cx="46" cy="36" r="3"/><circle cx="62" cy="18" r="3"/></g><g fill="#d2570f"><circle cx="60" cy="26" r="3"/><circle cx="54" cy="40" r="3"/><circle cx="66" cy="38" r="3"/><circle cx="56" cy="14" r="3"/></g><g class="g-c3" fill="#067a69"><circle cx="70" cy="22" r="3"/><circle cx="64" cy="30" r="3"/><circle cx="72" cy="34" r="3"/><circle cx="60" cy="44" r="3"/></g></svg><p><strong>Representation</strong> Keep different answers distinct as their appearance varies.</p></div>
       <div class="tk rv" style="--d:2"><svg class="gl" viewBox="0 0 120 56" aria-hidden="true"><g class="g-cells"><rect x="9" y="12" width="12" height="12" rx="2"/><rect x="9" y="32" width="12" height="12" rx="2"/><rect x="27" y="12" width="12" height="12" rx="2"/><rect x="27" y="32" width="12" height="12" rx="2"/><rect x="45" y="12" width="12" height="12" rx="2"/><rect x="45" y="32" width="12" height="12" rx="2"/><rect x="63" y="12" width="12" height="12" rx="2"/><rect x="63" y="32" width="12" height="12" rx="2"/><rect x="81" y="12" width="12" height="12" rx="2"/><rect x="81" y="32" width="12" height="12" rx="2"/><rect x="99" y="12" width="12" height="12" rx="2"/><rect x="99" y="32" width="12" height="12" rx="2"/></g></svg><p><strong>Factorization</strong> Let each patch use what the model has already written.</p></div>
     </div>
