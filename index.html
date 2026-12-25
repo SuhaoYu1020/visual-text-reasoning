@@ -274,9 +274,9 @@
   <div class="w">
     <p class="eyebrow tag">Insight 1 · Training objective</p>
     <a class="paper-ref" href="paper.pdf#page=7" target="_blank" rel="noopener">Paper §5.1 ↗</a>
-    <h2 class="statement">Low noise favors <span class="dim">rendering over reasoning</span></h2>
-    <p class="lede">DiT uses <strong>the same weights</strong> for rendering and reasoning. At low noise, the model can see most of 49. Restoring the missing strokes teaches it how to draw the digits, even if it ignores 16 + 33.</p>
-    <p class="lede">At high noise, the digits disappear and DiT has to work out the sum. If too few training examples hide the answer, <strong>reasoning can remain undertrained</strong> even after the digits become legible.</p>
+    <h2 class="statement">The standard diffusion objective favors <span class="dim">rendering over reasoning</span></h2>
+    <p class="lede">DiT learns to recover a clean image from a noisy one. It uses <strong>the same weights</strong> to draw the digits and compute the sum. At low noise, most of 49 is still visible. DiT can restore the missing strokes without ever adding 16 and 33.</p>
+    <p class="lede">High noise hides the digits and pushes DiT to work out the sum. Under the standard schedule (shift 1), only <strong>20% of training samples</strong> fall in this range. DiT can learn to render legible digits while <strong>reasoning remains undertrained</strong>.</p>
     <figure class="result-panel shift-demo" id="single-font" data-schedule>
       <figcaption>Single-font addition with shift 1 and shift 15 <button type="button" class="demo-control" data-play>Play</button></figcaption>
       <p class="explain"><strong>Shift</strong> sets how often the model sees each noise level <i>σ</i>, from 0 (clean) to 1 (pure noise). Above 0.7, the digits become hard to read. The two panels follow the same training quantile so you can see how often each schedule hides the answer.</p>
@@ -423,7 +423,7 @@
       <ol>
         <li><strong>In single-font addition, noise mainly affects learning speed.</strong> Reasoning and rendering are both deterministic. Low noise favors rendering, while high noise hides the digits and helps DiT learn to add faster.</li>
         <li><strong>Stochastic rendering creates a trade-off.</strong> In stylized addition, reasoning stays deterministic. High noise encourages DiT to compute the sum, but intermediate noise preserves the strokes it needs to follow one style.</li>
-        <li><strong>Gradients reveal when the sum matters most.</strong> For correct and incorrect answers, gradient similarity is lowest at high noise (σ ≈ 0.9) with one font and at intermediate noise (σ ≈ 0.6) with multiple styles.</li>
+        <li><strong>Gradients show when DiT is most sensitive to a wrong sum.</strong> For 16 + 33, if 49 and 56 produce nearly identical updates, DiT learns little about which answer is right. The updates differ most at high noise with one font, but at intermediate noise with varied handwriting. Shift 15 rarely samples that range.</li>
         <li><strong>Stochastic reasoning can create a trade-off even with deterministic rendering.</strong> In text continuation, hiding a word forces DiT to predict it but removes a clue for the next word. Perplexity stays high with shift 15 (245.5 vs. 9.0 for the original stories).</li>
       </ol>
     </aside>
