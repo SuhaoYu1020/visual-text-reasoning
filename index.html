@@ -315,37 +315,33 @@
       <p class="graph-foot">The curves track a fixed subset every 100 steps. The bars average full-test accuracy across runs. The longer run uses 22,400 steps and a nearly constant learning rate. <a href="paper.pdf#page=23" target="_blank" rel="noopener">Table A2 ↗</a> · <a href="paper.pdf#page=24" target="_blank" rel="noopener">Fig. A3 ↗</a></p>
     </figure>
     <h3 class="result-head" id="stylized">Why does shift 15 struggle with stylized addition?</h3>
-    <p class="lede">For 41 + 32, the answer is always 73. Now there are eight ways to draw it. With shift 15, accuracy falls from <strong>99.9% with one font</strong> to <strong>57.1% with eight styles</strong>.</p>
-    <p class="lede">With <strong>multimodal rendering</strong>, the two skills make conflicting demands. High noise pushes DiT to compute 73, but it also erases the style. At intermediate noise, enough strokes remain for DiT to learn how to finish 73 in one consistent style.</p>
-    <figure class="result-panel shift-demo" data-schedule="stylized">
-      <figcaption>41 + 32 = 73 <button type="button" class="demo-control" data-play>Play</button></figcaption>
-      <p class="explain">Pick a style. Both schedules add noise to the same image. Can you still tell which version of 73 you picked?</p>
-      <div class="target-styles" role="group" aria-label="Eight ways to write 73">
-        <button type="button" aria-label="Style 1 of 8" aria-pressed="true" data-strip-src="img/results/noise-73-k0.jpg"><img width="256" height="256" src="img/results/sum-73-k0.png" alt=""></button>
-        <button type="button" aria-label="Style 2 of 8" aria-pressed="false" data-strip-src="img/results/noise-73-k1.jpg"><img width="256" height="256" src="img/results/sum-73-k1.png" alt=""></button>
-        <button type="button" aria-label="Style 3 of 8" aria-pressed="false" data-strip-src="img/results/noise-73-k2.jpg"><img width="256" height="256" src="img/results/sum-73-k2.png" alt=""></button>
-        <button type="button" aria-label="Style 4 of 8" aria-pressed="false" data-strip-src="img/results/noise-73-k3.jpg"><img width="256" height="256" src="img/results/sum-73-k3.png" alt=""></button>
-        <button type="button" aria-label="Style 5 of 8" aria-pressed="false" data-strip-src="img/results/noise-73-k4.jpg"><img width="256" height="256" src="img/results/sum-73-k4.png" alt=""></button>
-        <button type="button" aria-label="Style 6 of 8" aria-pressed="false" data-strip-src="img/results/noise-73-k5.jpg"><img width="256" height="256" src="img/results/sum-73-k5.png" alt=""></button>
-        <button type="button" aria-label="Style 7 of 8" aria-pressed="false" data-strip-src="img/results/noise-73-k6.jpg"><img width="256" height="256" src="img/results/sum-73-k6.png" alt=""></button>
-        <button type="button" aria-label="Style 8 of 8" aria-pressed="false" data-strip-src="img/results/noise-73-k7.jpg"><img width="256" height="256" src="img/results/sum-73-k7.png" alt=""></button>
-      </div>
-      <div class="schedule-cols"><div class="scol s1">
-          <div class="schedule-title">Shift 1<small>Standard schedule</small></div>
-          <div class="sample-train"><canvas data-noise="1" width="256" height="100" role="img" aria-label="Stylized target for 41 plus 32 with shift 1"></canvas><span class="sigma">σ = <output></output></span></div>
-          <div class="noise-ruler"><i></i><b></b></div>
-          <div class="ruler-labels"><span>Clean</span><span>0.7</span><span>Noise</span></div>
-          <p><b>20%</b> of samples at σ &gt; 0.7</p>
-        </div><div class="scol s15">
-          <div class="schedule-title">Shift 15<small>More high-noise targets</small></div>
-          <div class="sample-train"><canvas data-noise="15" width="256" height="100" role="img" aria-label="Stylized target for 41 plus 32 with shift 15"></canvas><span class="sigma">σ = <output></output></span></div>
-          <div class="noise-ruler"><i></i><b></b></div>
-          <div class="ruler-labels"><span>Clean</span><span>0.7</span><span>Noise</span></div>
-          <p><b>97%</b> of samples at σ &gt; 0.7</p>
-        </div></div>
-      <div class="train-controls"><label class="draw-range"><span>0</span><input type="range" aria-label="Stylized addition training quantile" min="0" max="1000" value="200"><span>1</span></label><span>Quantile <b data-percentile>0.20</b></span><button type="button" class="demo-control" data-sample>Sample once</button></div>
-      <p class="graph-foot">Both panels use the same noise sample. We decode the noisy VAE latents so you can see which strokes remain.</p>
+    <p class="lede">Each sum now has eight valid renderings. With shift 15, accuracy falls from <strong>99.9% with one font</strong> to <strong>57.1% with eight styles</strong>.</p>
+    <figure class="result-panel generated-sums">
+      <figcaption id="generated-caption">What the models drew <small>Held-out sums · 22,400 steps</small></figcaption>
+      <p>Shift 1 often writes a clear but incorrect number. Shift 15 can get the sum right and still produce <strong>blurry, overlapping strokes</strong>. Look at the 6 in 116.</p>
+      <table aria-labelledby="generated-caption" aria-describedby="generated-note">
+        <thead><tr><th scope="col">Correct sum</th><th scope="col">Shift 1</th><th scope="col">Shift 15</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row">55 + 61 = <strong>116</strong></th>
+          <td><div class="digit-zoom"><img src="img/results/stylized-000332-s1.png" width="256" height="256" alt="Shift 1 output for 55 + 61, read as 126 by OCR" loading="lazy"></div><span>OCR <b>126</b></span></td>
+          <td><div class="digit-zoom"><img src="img/results/stylized-000332-s15.png" width="256" height="256" alt="Shift 15 output for 55 + 61, read as 116 by OCR" loading="lazy"></div><span>OCR <b>116</b></span></td>
+        </tr>
+        <tr>
+          <th scope="row">77 + 76 = <strong>153</strong></th>
+          <td><div class="digit-zoom"><img src="img/results/stylized-000587-s1.png" width="256" height="256" alt="Shift 1 output for 77 + 76, read as 160 by OCR" loading="lazy"></div><span>OCR <b>160</b></span></td>
+          <td><div class="digit-zoom"><img src="img/results/stylized-000587-s15.png" width="256" height="256" alt="Shift 15 output for 77 + 76, read as 165 by OCR" loading="lazy"></div><span>OCR <b>165</b></span></td>
+        </tr>
+        <tr>
+          <th scope="row">36 + 60 = <strong>96</strong></th>
+          <td><div class="digit-zoom"><img src="img/results/stylized-000593-s1.png" width="256" height="256" alt="Shift 1 output for 36 + 60, read as 97 by OCR" loading="lazy"></div><span>OCR <b>97</b></span></td>
+          <td><div class="digit-zoom"><img src="img/results/stylized-000593-s15.png" width="256" height="256" alt="Shift 15 output for 36 + 60, read as 99 by OCR" loading="lazy"></div><span>OCR <b>99</b></span></td>
+        </tr>
+        </tbody>
+      </table>
+      <p class="graph-foot" id="generated-note">Three examples from the 200-sum evaluation below. Each pair shows the same question at the same magnification. OCR reports what the text reader recognized.</p>
     </figure>
+    <p class="lede">With <strong>multimodal rendering</strong>, the two skills make conflicting demands. High noise pushes DiT to compute 116, but also erases the style. At intermediate noise, a few visible strokes help it finish the digits in one consistent style.</p>
     <figure class="result-panel">
       <figcaption>Stylized addition <small>Test accuracy</small></figcaption>
       <div class="pair-grid objective-grid">
@@ -379,18 +375,17 @@
       </div>
     </div>
     <figure class="result-panel gradient-study">
-      <figcaption>How the learning signal changes with noise</figcaption>
+      <figcaption>Gradient similarity by noise level</figcaption>
       <div class="pair-grid objective-grid">
-        <div><h4>Gradient similarity by noise level</h4>
+        <div>
           <div class="line-key task-gradient"><span>Single-font</span><span>Stylized</span></div><svg class="learning" viewBox="0 0 410 220" role="img" aria-label="Cosine similarity of correct and incorrect answer gradients. It stays low near pure noise for single-font sums and rises again for stylized sums."><title>Cosine similarity of correct and incorrect answer gradients. It stays low near pure noise for single-font sums and rises again for stylized sums.</title><path d="M42.0,162.3 L390.0,162.3" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="166.9" class="tick" text-anchor="end">0</text><path d="M42.0,125.5 L390.0,125.5" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="130.1" class="tick" text-anchor="end">0.25</text><path d="M42.0,88.6 L390.0,88.6" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="93.2" class="tick" text-anchor="end">0.5</text><path d="M42.0,51.8 L390.0,51.8" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="56.4" class="tick" text-anchor="end">0.75</text><path d="M42.0,15.0 L390.0,15.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="19.6" class="tick" text-anchor="end">1</text><path d="M42.0,177.0 L42.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196.0" class="tick" text-anchor="middle">0</text><path d="M111.6,177.0 L111.6,181.0" stroke="#9ea4af" stroke-width="1"/><text x="111.6" y="196.0" class="tick" text-anchor="middle">0.2</text><path d="M181.2,177.0 L181.2,181.0" stroke="#9ea4af" stroke-width="1"/><text x="181.2" y="196.0" class="tick" text-anchor="middle">0.4</text><path d="M250.8,177.0 L250.8,181.0" stroke="#9ea4af" stroke-width="1"/><text x="250.8" y="196.0" class="tick" text-anchor="middle">0.6</text><path d="M320.4,177.0 L320.4,181.0" stroke="#9ea4af" stroke-width="1"/><text x="320.4" y="196.0" class="tick" text-anchor="middle">0.8</text><path d="M390.0,177.0 L390.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196.0" class="tick" text-anchor="middle">1</text><text x="216.0" y="217.0" class="tick" text-anchor="middle">Noise level (σ)</text><g data-series="simple-grad" fill="#49597c"><path stroke="#49597c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 4" d="M76.8,20.2 L146.4,18.5 L216.0,18.5 L250.8,62.6 L285.6,135.8 L320.4,165.1 L355.2,172.0 L390.0,157.9"/><circle cx="76.8" cy="20.2" r="2.75"/><circle cx="146.4" cy="18.5" r="2.75"/><circle cx="216.0" cy="18.5" r="2.75"/><circle cx="250.8" cy="62.6" r="2.75"/><circle cx="285.6" cy="135.8" r="2.75"/><circle cx="320.4" cy="165.1" r="2.75"/><circle cx="355.2" cy="172.0" r="2.75"/><circle cx="390.0" cy="157.9" r="2.75"/></g><g data-series="style-grad" fill="#6744a4"><path stroke="#6744a4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none" d="M76.8,47.9 L111.6,103.2 L146.4,130.3 L181.2,143.8 L216.0,146.4 L250.8,146.7 L285.6,144.9 L320.4,130.3 L337.8,102.6 L355.2,77.8 L372.6,62.9 L390.0,48.9"/><circle cx="76.8" cy="47.9" r="2.75"/><circle cx="111.6" cy="103.2" r="2.75"/><circle cx="146.4" cy="130.3" r="2.75"/><circle cx="181.2" cy="143.8" r="2.75"/><circle cx="216.0" cy="146.4" r="2.75"/><circle cx="250.8" cy="146.7" r="2.75"/><circle cx="285.6" cy="144.9" r="2.75"/><circle cx="320.4" cy="130.3" r="2.75"/><circle cx="337.8" cy="102.6" r="2.75"/><circle cx="355.2" cy="77.8" r="2.75"/><circle cx="372.6" cy="62.9" r="2.75"/><circle cx="390.0" cy="48.9" r="2.75"/></g></svg>
-          <p>With one font, the gradients separate at <strong>high noise</strong>. With eight styles, they differ most at <strong>intermediate noise</strong> and come closer together again near pure noise.</p>
         </div>
-        <div><h4>Gradient similarity on stylized sums</h4>
-          <div class="line-key training-gradient"><span>Shift 3</span><span>Shift 15</span></div><svg class="learning" viewBox="0 0 410 220" role="img" aria-label="Stylized addition. Mean gradient cosine similarity at 22,400 steps is 0.40 for shift 3 and 0.56 for shift 15."><title>Stylized addition. Mean gradient cosine similarity at 22,400 steps is 0.40 for shift 3 and 0.56 for shift 15.</title><path d="M42.0,177.0 L390.0,177.0" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="181.6" class="tick" text-anchor="end">0.3</text><path d="M42.0,146.4 L390.0,146.4" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="151.0" class="tick" text-anchor="end">0.4</text><path d="M42.0,115.9 L390.0,115.9" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="120.5" class="tick" text-anchor="end">0.5</text><path d="M42.0,85.3 L390.0,85.3" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="89.9" class="tick" text-anchor="end">0.6</text><path d="M42.0,54.7 L390.0,54.7" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="59.3" class="tick" text-anchor="end">0.7</text><path d="M42.0,24.2 L390.0,24.2" stroke="#d9dcd9" stroke-width="1"/><text x="35.0" y="28.8" class="tick" text-anchor="end">0.8</text><path d="M42.0,177.0 L42.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196.0" class="tick" text-anchor="middle">0</text><path d="M129.0,177.0 L129.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="129.0" y="196.0" class="tick" text-anchor="middle">5.6</text><path d="M216.0,177.0 L216.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="216.0" y="196.0" class="tick" text-anchor="middle">11.2</text><path d="M303.0,177.0 L303.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="303.0" y="196.0" class="tick" text-anchor="middle">16.8</text><path d="M390.0,177.0 L390.0,181.0" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196.0" class="tick" text-anchor="middle">22.4</text><text x="216.0" y="217.0" class="tick" text-anchor="middle">Training steps (thousands)</text><g data-series="grad-three" fill="#6744a4"><path stroke="#6744a4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 4" d="M63.8,39.8 L85.5,53.4 L107.3,58.6 L129.0,61.6 L150.8,71.4 L172.5,87.8 L194.2,86.6 L216.0,92.3 L237.8,78.5 L259.5,98.0 L281.2,108.7 L303.0,110.3 L324.8,98.3 L346.5,126.0 L368.2,145.4 L390.0,146.3"/><circle cx="63.8" cy="39.8" r="2.75"/><circle cx="85.5" cy="53.4" r="2.75"/><circle cx="107.3" cy="58.6" r="2.75"/><circle cx="129.0" cy="61.6" r="2.75"/><circle cx="150.8" cy="71.4" r="2.75"/><circle cx="172.5" cy="87.8" r="2.75"/><circle cx="194.2" cy="86.6" r="2.75"/><circle cx="216.0" cy="92.3" r="2.75"/><circle cx="237.8" cy="78.5" r="2.75"/><circle cx="259.5" cy="98.0" r="2.75"/><circle cx="281.2" cy="108.7" r="2.75"/><circle cx="303.0" cy="110.3" r="2.75"/><circle cx="324.8" cy="98.3" r="2.75"/><circle cx="346.5" cy="126.0" r="2.75"/><circle cx="368.2" cy="145.4" r="2.75"/><circle cx="390.0" cy="146.3" r="2.75"/></g><g data-series="grad-fifteen" fill="#007565"><path stroke="#007565" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none" d="M63.8,25.5 L85.5,40.2 L107.3,32.0 L129.0,35.0 L150.8,48.0 L172.5,51.5 L194.2,49.8 L216.0,65.3 L237.8,66.0 L259.5,73.7 L281.2,83.0 L303.0,85.9 L324.8,100.8 L346.5,79.5 L368.2,91.2 L390.0,98.0"/><circle cx="63.8" cy="25.5" r="2.75"/><circle cx="85.5" cy="40.2" r="2.75"/><circle cx="107.3" cy="32.0" r="2.75"/><circle cx="129.0" cy="35.0" r="2.75"/><circle cx="150.8" cy="48.0" r="2.75"/><circle cx="172.5" cy="51.5" r="2.75"/><circle cx="194.2" cy="49.8" r="2.75"/><circle cx="216.0" cy="65.3" r="2.75"/><circle cx="237.8" cy="66.0" r="2.75"/><circle cx="259.5" cy="73.7" r="2.75"/><circle cx="281.2" cy="83.0" r="2.75"/><circle cx="303.0" cy="85.9" r="2.75"/><circle cx="324.8" cy="100.8" r="2.75"/><circle cx="346.5" cy="79.5" r="2.75"/><circle cx="368.2" cy="91.2" r="2.75"/><circle cx="390.0" cy="98.0" r="2.75"/></g></svg>
-          <p>Shift 15 spends little time at intermediate noise. Its final gradient similarity is <strong>0.56</strong>, compared with 0.40 for a schedule that samples this range more often.</p>
+        <div class="gradient-reading">
+          <p><strong>Single-font addition.</strong> The gradients for right and wrong answers separate at high noise, when the digits are hard to see.</p>
+          <p><strong>Stylized addition.</strong> The gradients differ most at intermediate noise. Near pure noise they become more alike again, just where shift 15 spends much of training.</p>
         </div>
       </div>
-      <p class="graph-foot">The noise curves use the single-font model trained with uniform noise at 9.8k steps and the stylized model with shift 3 at 22.4k. The training curves average over noise levels for shifts 3 and 15. See <a href="paper.pdf#page=9" target="_blank" rel="noopener">Fig. 5</a>, <a href="paper.pdf#page=11" target="_blank" rel="noopener">Fig. 8</a> and <a href="paper.pdf#page=12" target="_blank" rel="noopener">Fig. 9</a>.</p>
+      <p class="graph-foot">We compare the single-font model trained with uniform noise at 9.8k steps and the stylized model trained with shift 3 at 22.4k steps. See <a href="paper.pdf#page=9" target="_blank" rel="noopener">Fig. 5</a> and <a href="paper.pdf#page=11" target="_blank" rel="noopener">Fig. 8</a>.</p>
     </figure>
     <figure class="result-panel writing-test">
       <figcaption>Can we train the two skills at different times?</figcaption>

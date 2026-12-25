@@ -534,12 +534,11 @@ function stepper(root,opt){
     }
   }
   normalQuantiles[1000]=Infinity;
-  // Each strip decodes one training target at equally spaced noise levels.
+  // The two single-font views share the same decoded training target.
   // Interpolate neighboring frames so both views share the same continuous sweep.
   function bindSchedule(root, strip){
     var slider=$('input',root), readout=$('[data-percentile]',root);
-    var tiles=$$('[data-noise]',root), choices=$$('[data-strip-src]',root);
-    var target, current=-1, requested=0;
+    var tiles=$$('[data-noise]',root), target=new Image(), current=-1;
     function paint(q){
       current=q;
       if(slider){
@@ -573,25 +572,10 @@ function stepper(root,opt){
         $('[data-sample]',root).addEventListener('click',function(){seek((1+Math.floor(Math.random()*999))/2000);});
       }
     }
-    function loadTarget(choice){
-      var id=++requested, image=new Image();
-      image.onload=function(){
-        if(id!==requested) return;
-        target=image;
-        choices.forEach(function(button){button.setAttribute('aria-pressed',String(button===choice));});
-        if(current<0) start();
-        else paint(current);
-      };
-      image.src=choice?choice.dataset.stripSrc:strip.src;
-    }
-    choices.forEach(function(button){
-      button.addEventListener('click',function(){loadTarget(button);});
-    });
-    loadTarget(choices[0]);
+    target.onload=start;
+    target.src=strip.src;
   }
-  $$('[data-schedule]').forEach(function(root){
-    bindSchedule(root,root.dataset.schedule==='stylized'?{n:26,w:256,h:100}:data.ok);
-  });
+  $$('[data-schedule]').forEach(function(root){bindSchedule(root,data.ok);});
   var questionIndex=0;
   $('[data-next-sum]').addEventListener('click',function(){
     questionIndex=(questionIndex+1)%data.outq.length;
