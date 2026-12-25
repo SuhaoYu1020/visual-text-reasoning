@@ -132,16 +132,16 @@
   <div class="w">
     <p class="eyebrow rv">Diagnostic tasks</p>
     <h2 class="hx rv">Four tasks, starting with a simple sum</h2>
-    <p class="lede rv">We designed four tasks that build on a simple question. Can an image generator add 16 and 33? First we fix the font. Then we vary <strong>how 49 is drawn</strong>. In text continuation, we fix the font again but allow <strong>many valid answers</strong>. Finally, multiplication returns to a single answer and tests whether the model can <strong>combine intermediate results</strong>.</p>
-    <p class="lede rv">For both reasoning and rendering, we call one valid choice <em>unimodal</em> and several valid choices <em>multimodal</em>.</p>
+    <p class="lede rv">We start with 16 + 33. The answer is always 49. First we fix the font, then we randomly vary <strong>how 49 is drawn</strong>. In text continuation, we fix the font again, but the same opening can lead to <strong>many different stories</strong>. Multiplication returns to a single answer and tests whether the model can <strong>combine intermediate results</strong>.</p>
+    <p class="lede rv">A target is <em>deterministic</em> if it is fixed and <em>stochastic</em> if it is sampled from several possibilities. For reasoning, the target is the answer to a given question. For rendering, it is the appearance of a given answer.</p>
     <div id="s3-tasks-fb" class="task-examples" hidden>
-      <div><h3>Simple addition</h3><p>Can it compute the sum in a fixed font?</p><samp>16 + 33 = <b>49</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b>Unimodal</b></span></div></div>
-      <div><h3>Stylized addition</h3><p>Can it keep the sum correct as the style varies?</p><samp>16 + 33 = <b class="tilt">49</b></samp><div class="task-modes"><span>Reasoning <b>Unimodal</b></span><span>Rendering <b class="multi">Multimodal</b></span></div></div>
-      <div><h3>Text continuation</h3><p>Can it choose one coherent continuation among many?</p><samp>Tom opened the box. <b>A kitten peeked out.</b></samp><div class="task-modes"><span>Reasoning <b class="multi">Multimodal</b></span><span>Rendering <b>Unimodal</b></span></div></div>
+      <div><h3>Simple addition</h3><p>Can it compute the sum in a fixed font?</p><samp>16 + 33 = <b>49</b></samp><div class="task-modes"><span>Reasoning <b>Deterministic</b></span><span>Rendering <b>Deterministic</b></span></div></div>
+      <div><h3>Stylized addition</h3><p>Can it keep the sum correct as the style varies?</p><samp>16 + 33 = <b class="tilt">49</b></samp><div class="task-modes"><span>Reasoning <b>Deterministic</b></span><span>Rendering <b class="stochastic">Stochastic</b></span></div></div>
+      <div><h3>Text continuation</h3><p>Can it choose one coherent continuation among many?</p><samp>Tom opened the box. <b>A kitten peeked out.</b></samp><div class="task-modes"><span>Reasoning <b class="stochastic">Stochastic</b></span><span>Rendering <b>Deterministic</b></span></div></div>
       <div><h3>Multiplication</h3><p>Can it combine two partial products to get the answer?</p><samp>83 × 16 = <b>1328</b></samp><div class="task-modes"><strong>Need Intermediate Reasoning</strong></div></div>
     </div>
     <div class="gs3" id="s3-tasks" style="--n:5.7">
-      <div class="gs3-stage" role="group" aria-label="Four tasks probe computing a sum, varying the rendering, choosing a coherent story and combining intermediate results. The dashed line separates multiplication as a test of intermediate reasoning. Select a card to change the example.">
+      <div class="gs3-stage" role="group" aria-label="Simple addition has a deterministic answer and rendering. Stylized addition makes the rendering stochastic. Text continuation makes the answer stochastic and keeps the rendering fixed. The dashed line separates multiplication as a test of intermediate reasoning. Select a card to change the example.">
         <div class="gs3-in" aria-hidden="true"></div>
         <div class="gs3-cap"><div class="gs3-ls"><div class="gs3-l on"><p class="gs3-h"></p><p class="gs3-s">The question and the answer are both images.</p></div><div class="gs3-l"><p class="gs3-h">Simple addition</p><p class="gs3-s">Can it compute the sum in a fixed font?</p></div><div class="gs3-l"><p class="gs3-h">Stylized addition</p><p class="gs3-s">Can it keep the sum correct as the style varies?</p></div><div class="gs3-l"><p class="gs3-h">Text continuation</p><p class="gs3-s">Can it choose one coherent continuation among many?</p></div><div class="gs3-l"><p class="gs3-h">Multiplication</p><p class="gs3-s">Can it combine two partial products to get the answer?</p></div><div class="gs3-l"><p class="gs3-h">Four diagnostic tasks</p><p class="gs3-s"><span class="gs3-tap">Click</span> a card for another example.</p></div></div></div>
         <div class="gs3-k" role="group" aria-label="Things in the scene"></div>
@@ -351,7 +351,7 @@
       <p class="graph-foot" id="generated-note">Three examples from the 200-sum evaluation above. Each pair shows the same question at the same magnification. OCR reports what the text reader recognized.</p>
     </figure>
     <h3 class="result-head" id="tool">Why does shift 15 struggle with stylized addition?</h3>
-    <p class="lede">The blurry 6 suggests a trade-off. High noise hides the answer, pushing DiT to compute the sum. With <strong>multimodal rendering</strong>, it also hides the strokes that tell DiT which handwriting style to follow.</p>
+    <p class="lede">The blurry 6 suggests a trade-off. High noise hides the answer, pushing DiT to compute the sum. With <strong>stochastic rendering</strong>, it also hides the strokes that tell DiT which handwriting style to follow.</p>
     <p class="lede">If DiT is learning to add, replacing a correct sum with a wrong one should change how it updates its weights. We compare the <strong>training gradients</strong> for the two answers at each noise level, keeping the question and noise fixed.</p>
     <div class="result-panel result-explain gradient-probe">
       <figure class="experiment copy-test">
@@ -398,7 +398,7 @@
       <p class="graph-foot">Mean stylized addition accuracy across three seeds in a separate experiment. The writing stage samples σ uniformly from 0.3 to 0.9. <a href="paper.pdf#page=26" target="_blank" rel="noopener">Appendix, Fig. A5 ↗</a></p>
     </figure>
     <h3 class="result-head" id="text-shift">From multiple styles to multiple answers</h3>
-    <p class="lede">In stylized addition, only the handwriting varies. For text continuation, we fix the font and let the story vary. Tom might find a puppy or fly a kite. Both fit the opening, but each choice changes which words make sense next. We call this <strong>multimodal reasoning</strong>.</p>
+    <p class="lede">In stylized addition, only the handwriting varies. In text continuation, we fix the font and <strong>the answer itself is stochastic</strong>. Tom might find a puppy or fly a kite. Both fit the opening, but each choice changes which words make sense next.</p>
     <figure class="result-panel shift-stories">
       <figcaption>Text continuation <small>TinyStories · 100k steps · PPL ↓</small></figcaption>
       <p class="story-opening">“Once upon a time, there was a little boy named Tom.”</p>
