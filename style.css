@@ -1875,3 +1875,47 @@ body::before{background:#efede8}
   #s3-base-fb .qa-sheet{font-size:clamp(12px,4.4cqw,20px);padding-inline:2.2cqw}
 }
 @media(prefers-reduced-motion:reduce){#s3-base-fb .qa-sheet,#s3-base .gs3-l{transition:none}}
+
+/* Insight 1 card: gradient similarity and the noise levels each shift samples */
+.where{display:block;width:100%;max-width:300px;margin:12px auto 0;overflow:visible}
+.where text{font-family:var(--sans);font-size:11.5px;font-weight:500;fill:var(--ink2)}
+.where .band.new{fill:#bfe0d7}
+.where .band.old{fill:none;stroke:#007565;stroke-width:1.3;stroke-dasharray:3 3}
+.where .best-t{fill:#007565;font-weight:700;font-size:12.5px}
+.where .old-t{fill:#007565}
+.where-fig .scol{padding:15px 12px}
+.where-fig .scol b{margin-top:8px}
+@container(max-width:400px){.where-fig .schedule-cols{grid-template-columns:minmax(0,1fr)}}
+/* Gradient analysis: folded 3D scene */
+.gradient-scene{margin:20px 0 0}
+.gradient-scene>summary{width:fit-content}
+/* Model outputs: one row per model, one column per sum */
+.generated-sums table.drawn,.drawn thead,.drawn tbody{display:block}
+.generated-sums table.drawn{margin-top:14px}
+.generated-sums .drawn tr{display:grid;grid-template-columns:minmax(150px,.72fr) repeat(3,minmax(0,1fr));column-gap:16px;align-items:center;padding:0 18px;border:0}
+.generated-sums .drawn thead th:nth-child(n){position:static;clip-path:none;width:auto;height:auto;padding:0 0 10px;font:500 clamp(15px,1.6vw,19px)/1.3 var(--mono);letter-spacing:-.045em;color:var(--ink2)}
+.generated-sums .drawn tbody tr{background:var(--tint);border-radius:14px;padding:18px}
+.generated-sums .drawn tbody tr+tr{margin-top:12px}
+.drawn .d1{--tint:#f7e9e0;--tone:#ae4b1e}
+.drawn .d15{--tint:#e1f0ea;--tone:#007565}
+.generated-sums .drawn tbody th{padding:0;text-align:left;white-space:normal;font:600 clamp(18px,2vw,23px)/1.2 var(--sans);letter-spacing:-.02em;color:var(--tone)}
+.drawn tbody th small{display:block;margin-top:6px;font-size:14.5px;font-weight:500;line-height:1.35;letter-spacing:0;color:var(--ink2)}
+.generated-sums .drawn td{padding:0}
+.drawn .digit-zoom{max-width:none;border-radius:10px;box-shadow:0 2px 8px #3b322c12}
+.generated-sums .drawn td .ocr-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 11px;border-radius:99px;background:#fff;font-size:14px}
+.generated-sums .drawn .ocr-chip b{margin:0;color:inherit}
+.drawn .ocr-chip i{font-style:normal;font-weight:700}
+.generated-sums .drawn .ocr-chip.ok{color:#007565}
+.generated-sums .drawn .ocr-chip.no{color:#ae4b1e}
+.digit-zoom .ring{position:absolute;left:50%;top:3%;width:37%;height:70%;border:2px dashed #ae4b1e;border-radius:50%}
+.generated-sums .drawn~.graph-foot{border-top:0;padding-top:0;margin-top:18px}
+@media(max-width:680px){
+ .generated-sums .drawn tr{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;padding:0 10px}
+ .drawn thead td{display:none}
+ .generated-sums .drawn thead th:nth-child(n){padding:0 0 8px;font-size:clamp(11px,3.15vw,15px)}
+ .generated-sums .drawn tbody tr{padding:12px 10px}
+ .generated-sums .drawn tbody th{grid-column:1/-1;padding:0 0 10px;font-size:18px;display:flex;align-items:baseline;gap:10px}
+ .drawn tbody th small{margin:0;font-size:14px}
+ .generated-sums .drawn td .ocr-chip{padding:3px 8px;font-size:12px;gap:4px;margin-top:8px}
+ .digit-zoom .ring{border-width:1.5px}
+}
