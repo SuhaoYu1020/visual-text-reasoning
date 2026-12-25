@@ -16,6 +16,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-takeaway" viewBox="0 0 16 16"><path d="M4 2h8v12l-4-3-4 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-ok" viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="#067a69" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-no" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="#d2570f" stroke-width="1.5" stroke-linecap="round"/></symbol>
 </svg>
@@ -418,7 +419,7 @@
     <p class="lede">Shift 15 lowers perplexity from 795.1 to 245.5. That’s still about <strong>27 times</strong> the perplexity of the original continuations. In the example above, Tom “loved to eat bike word frown.”</p>
     <h4 class="result-head">Why is text continuation still hard?</h4>
     <p class="lede">Here the conflict may arise within reasoning itself. <strong>The same word is both a prediction and a clue.</strong> If “puppy” is visible, DiT can restore its letters without deciding what Tom found. Hiding “puppy” also removes the context that makes “it wagged its tail” a natural next sentence.</p>
-    <aside class="objective-takeaway" aria-labelledby="objective-lesson">
+    <aside class="insight-takeaways" aria-labelledby="objective-lesson">
       <h3 id="objective-lesson">Insight 1 · Takeaways</h3>
       <ol>
         <li>When reasoning and rendering are deterministic, <strong>high noise helps DiT learn to reason faster</strong>.</li>
@@ -435,7 +436,9 @@
     <p class="eyebrow tag">Insight 2 · Representation</p>
     <a class="paper-ref" href="paper.pdf#page=8" target="_blank" rel="noopener">Paper §5.2 ↗</a>
     <h2 class="statement">Separating answers helps the model <span class="dim">generalize to new sums</span></h2>
-    <p class="lede">We now fix the noise schedule at shift 15 and change the image encoder. If the encoder responds strongly to a change in typeface, two versions of 73 can end up farther apart than 73 and 74. Can the model still recognize the same answer across styles?</p>
+    <p class="lede">We saw that DiT struggles when the same sum can appear in many styles. We now hold the training schedule at shift 15 and change how the image encoder represents each answer.</p>
+    <h3 class="result-head" id="font-pose">One sum, many appearances</h3>
+    <p class="lede">The font changes the shape of a digit. Its <strong>pose</strong> changes where it sits and how far it tilts. Both can change while the sum stays the same.</p>
     <figure class="result-panel real-variants" data-variants>
       <figcaption>Three sums, eight ways to draw each answer <button type="button" class="demo-control" data-play>Play</button></figcaption>
       <div class="variant-set">
@@ -443,27 +446,42 @@
         <div class="variant"><b>73</b><div><img src="img/results/sum-73-k0.png" alt="41 + 32 = 73, training rendering 1" class="sum-image" width="256" height="256"><img src="img/results/sum-73-k1.png" alt="41 + 32 = 73, training rendering 2" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-73-k2.png" alt="41 + 32 = 73, training rendering 3" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-73-k3.png" alt="41 + 32 = 73, training rendering 4" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-73-k4.png" alt="41 + 32 = 73, training rendering 5" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-73-k5.png" alt="41 + 32 = 73, training rendering 6" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-73-k6.png" alt="41 + 32 = 73, training rendering 7" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-73-k7.png" alt="41 + 32 = 73, training rendering 8" class="sum-image" hidden width="256" height="256"></div></div>
         <div class="variant"><b>74</b><div><img src="img/results/sum-74-k0.png" alt="41 + 33 = 74, training rendering 1" class="sum-image" width="256" height="256"><img src="img/results/sum-74-k1.png" alt="41 + 33 = 74, training rendering 2" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-74-k2.png" alt="41 + 33 = 74, training rendering 3" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-74-k3.png" alt="41 + 33 = 74, training rendering 4" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-74-k4.png" alt="41 + 33 = 74, training rendering 5" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-74-k5.png" alt="41 + 33 = 74, training rendering 6" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-74-k6.png" alt="41 + 33 = 74, training rendering 7" class="sum-image" hidden width="256" height="256"><img src="img/results/sum-74-k7.png" alt="41 + 33 = 74, training rendering 8" class="sum-image" hidden width="256" height="256"></div></div></div>
       <div class="scrub"><button type="button" class="demo-control" data-prev>Previous</button><input type="range" aria-label="Choose a training rendering" min="1" max="8" value="1"><output>Style 1 of 8</output><button type="button" class="demo-control" data-next>Next</button></div>
-      <p class="graph-foot">These are actual training images. Each sum stays fixed while the font, position and angle of the answer change.</p>
+      <p class="graph-foot">Move the slider to see the eight ways each training answer was drawn.</p>
     </figure>
-    <h3 class="result-head">Do different views of 73 stay together?</h3>
-    <p class="lede">We train the same DiT with four image encoders, using <strong>one rendering per training question</strong> and shift 15. Each dot represents one rendering of 72, 73 or 74. Select what varies to see how the answer groups change.</p>
-    <figure class="result-panel" data-repr>
-      <figcaption>How the encoders group answers <small>Test accuracy on unseen sums</small></figcaption>
-      <div class="cloud-title"><div class="mode-select" role="group" aria-label="Appearance variation"><button type="button" data-mode="f" aria-pressed="false">Font</button><button type="button" data-mode="p" aria-pressed="false">Pose</button><button type="button" data-mode="b" aria-pressed="true">Both</button></div><div class="value-key"><span>72</span><span>73</span><span>74</span></div></div>
-      <div class="repr-dots"><div><span>VAE</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="vb" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>9.3%</b></div><div><span>DINOv2-B</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="db" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>10.2%</b></div><div><span>MAE</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="mb" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>38.3%</b></div><div><span>SigLIP2</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="sb" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>85.8%</b></div></div>
-      <p class="graph-foot" data-repr-text aria-live="polite">With both font and pose varying, the VAE groups overlap. SigLIP2 keeps the three answers more distinct.</p>
-      <p class="graph-foot">Each projection has its own scale. Compare how the colors mix within each plot. Pose means position and rotation.</p>
-      <h4 class="compare-head">Test accuracy across all three settings</h4>
-      <div class="repr-top">
-        <div class="glyphs"><canvas data-strip="looks" data-frame="2" width="640" height="320" role="img" aria-label="Four variations each of 72, 73 and 74">Four variations each of 72, 73 and 74</canvas></div>
-        <table class="repr-table"><thead><tr><th scope="col">Encoder</th><th scope="col">Font</th><th scope="col">Pose</th><th scope="col">Both</th></tr></thead><tbody><tr><th scope="row">VAE</th><td style="--amount:99.7%"><span>99.7%</span></td><td style="--amount:58.6%"><span>58.6%</span></td><td style="--amount:9.3%"><span>9.3%</span></td></tr><tr><th scope="row">DINOv2-B</th><td style="--amount:57.3%"><span>57.3%</span></td><td style="--amount:26.2%"><span>26.2%</span></td><td style="--amount:10.2%"><span>10.2%</span></td></tr><tr><th scope="row">MAE</th><td style="--amount:97.3%"><span>97.3%</span></td><td style="--amount:77.8%"><span>77.8%</span></td><td style="--amount:38.3%"><span>38.3%</span></td></tr><tr><th scope="row">SigLIP2</th><td style="--amount:94%"><span>94.0%</span></td><td style="--amount:95.8%"><span>95.8%</span></td><td style="--amount:85.8%"><span>85.8%</span></td></tr></tbody></table>
-      </div>
-    </figure>
+    <h3 class="result-head" id="answer-separation">How encoders separate answers</h3>
+    <p class="lede">An encoder can place two versions of 73 farther apart than 73 and 74. We measure <strong>answer separation</strong> by comparing the distance between neighboring sums with the spread of different renderings of the same sum.</p>
+    <p class="lede">Each dot below represents one rendering. Choose which aspects of the image vary and see whether the colors still form distinct groups.</p>
+    <div data-repr>
+      <figure class="result-panel">
+        <figcaption>Four image encoders <small>Test accuracy on unseen sums</small></figcaption>
+        <div class="cloud-title"><div class="mode-select" role="group" aria-label="Appearance variation"><button type="button" data-mode="f" aria-pressed="false">Font</button><button type="button" data-mode="p" aria-pressed="false">Pose</button><button type="button" data-mode="b" aria-pressed="true">Both</button></div><div class="value-key"><span>72</span><span>73</span><span>74</span></div></div>
+        <div class="repr-dots"><div><span>VAE</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="vb" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>9.3%</b></div><div><span>DINOv2-B</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="db" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>10.2%</b></div><div><span>MAE</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="mb" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>38.3%</b></div><div><span>SigLIP2</span><svg class="dots" viewBox="-111 -111 222 222" data-cloud="sb" aria-label="Projection of answers 72, 73 and 74" role="img"></svg><b>85.8%</b></div></div>
+        <p class="graph-foot" data-repr-text aria-live="polite">With both font and pose varying, the VAE groups overlap. SigLIP2 keeps the three answers more distinct.</p>
+        <p class="graph-foot">Each projection has its own scale. For the accuracy scores, we train the same DiT with one rendering per question and shift 15.</p>
+      </figure>
+      <h3 class="result-head" id="unseen-sums">Does separation predict accuracy on new sums?</h3>
+      <p class="lede">When both font and pose vary, the VAE mixes neighboring answers and DiT gets <strong>9.3%</strong> of unseen sums right. SigLIP2 keeps the answers more distinct and reaches <strong>85.8%</strong>. All four encoders lose accuracy when we add pose variation to font variation.</p>
+      <figure class="result-panel">
+        <figcaption>Accuracy across styles <small>One rendering per training question</small></figcaption>
+        <div class="repr-top">
+          <div class="glyphs"><canvas data-strip="looks" data-frame="2" width="640" height="320" role="img" aria-label="Four variations each of 72, 73 and 74">Four variations each of 72, 73 and 74</canvas></div>
+          <table class="repr-table"><thead><tr><th scope="col">Encoder</th><th scope="col">Font</th><th scope="col">Pose</th><th scope="col">Both</th></tr></thead><tbody><tr><th scope="row">VAE</th><td style="--amount:99.7%"><span>99.7%</span></td><td style="--amount:58.6%"><span>58.6%</span></td><td style="--amount:9.3%"><span>9.3%</span></td></tr><tr><th scope="row">DINOv2-B</th><td style="--amount:57.3%"><span>57.3%</span></td><td style="--amount:26.2%"><span>26.2%</span></td><td style="--amount:10.2%"><span>10.2%</span></td></tr><tr><th scope="row">MAE</th><td style="--amount:97.3%"><span>97.3%</span></td><td style="--amount:77.8%"><span>77.8%</span></td><td style="--amount:38.3%"><span>38.3%</span></td></tr><tr><th scope="row">SigLIP2</th><td style="--amount:94%"><span>94.0%</span></td><td style="--amount:95.8%"><span>95.8%</span></td><td style="--amount:85.8%"><span>85.8%</span></td></tr></tbody></table>
+        </div>
+      </figure>
+    </div>
     <figure class="result-panel encoder-ex">
-      <figcaption>What happens on an unseen sum?<small>68 + 6 = 74</small></figcaption>
+      <figcaption>Two encoders on the same test question <small>68 + 6 = 74</small></figcaption>
       <div class="encoder-row"><div><strong>Question</strong><img src="img/results/test-input.png" alt="68 plus 6, Input image" class="sum-image" width="256" height="256"><span>Input image</span></div><div><strong>DiT with VAE</strong><img src="img/results/add-style_dit.png" alt="68 plus 6, OCR reads 67" class="sum-image" width="256" height="256"><span>OCR reads 67</span></div><div><strong>DiT with SigLIP2</strong><img src="img/results/test-siglip2.png" alt="68 plus 6, OCR reads 74" class="sum-image" width="256" height="256"><span>OCR reads 74</span></div></div>
       <p class="graph-foot">Here the VAE output is hard to read. The SigLIP2 model writes the correct sum. These are saved test outputs from a separate experiment with <strong>eight renderings per training question</strong>, shift 15 and 22,400 steps.</p>
     </figure>
+    <aside class="insight-takeaways" aria-labelledby="representation-lesson">
+      <h3 id="representation-lesson">Insight 2 · Takeaways</h3>
+      <ol>
+        <li>Varying <strong>font and pose together</strong> hurts accuracy more than varying either alone.</li>
+        <li>When both vary, <strong>SigLIP2</strong> keeps neighboring sums more distinct than the VAE.</li>
+        <li><strong>Better answer separation</strong> predicts higher accuracy on unseen sums.</li>
+      </ol>
+    </aside>
   </div>
 </section>
 
@@ -471,7 +489,9 @@
   <div class="w">
     <p class="eyebrow tag">Insight 3 · Factorization</p>
     <a class="paper-ref" href="paper.pdf#page=11" target="_blank" rel="noopener">Paper §5.3 ↗</a>
-    <h2 class="statement">DiT vs. AR DiT</h2>
+    <h2 class="statement">Generation order shapes <span class="dim">the available context</span></h2>
+    <p class="lede">An encoder determines how the model represents a digit. The model’s <strong>factorization</strong> determines whether it can rely on a completed part of that digit while drawing the rest.</p>
+    <h3 class="result-head" id="dit-vs-ar">DiT vs. AR DiT</h3>
     <p class="lede">The two models factorize generation along different axes. DiT breaks it into <strong>time steps</strong>, refining the entire image at each step. AR DiT breaks it into <strong>image patches</strong>, generating one patch at a time from left to right, row by row.</p>
     <figure class="result-panel factor-figure" data-factor>
       <figcaption>Two ways to write 53 <small>Stylized addition</small></figcaption>
@@ -503,8 +523,8 @@
         <div class="euler"><math display="block" aria-label="Euler update from step t to step t minus one"><msup><mi>z</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><msup><mi>z</mi><mi>t</mi></msup><mo>+</mo><mo stretchy="false">(</mo><msub><mi>σ</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>σ</mi><mi>t</mi></msub><mo stretchy="false">)</mo><msub><mi>v</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msup><mi>z</mi><mi>t</mi></msup><mo>,</mo><msub><mi>σ</mi><mi>t</mi></msub><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo></math></div>
       </details>
     </figure>
-    <h3 class="result-head">How much does patchwise generation help?</h3>
-    <p class="lede">We compare the best tested settings for each model. AR DiT improves both the accuracy of stylized sums and the fluency of generated sentences.</p>
+    <h3 class="result-head" id="factor-results">Addition accuracy and story fluency</h3>
+    <p class="lede">We compare the best settings we tested for each model. AR DiT gets more stylized sums right and writes more fluent sentences. Fluency measures the share of sentences a language model judges fluent.</p>
     <div id="s-gen" class="pair-grid result-grid">
       <figure class="result-panel">
         <figcaption>Stylized addition <small>Accuracy ↑ · 1,000 sums</small></figcaption>
@@ -528,8 +548,12 @@
         <p class="gain">+29.7 <span>percentage points</span></p>
       </figure>
     </div>
+    <p class="graph-foot">We evaluate addition at 22.4k steps and stories at 100k steps. Story perplexity falls from 245.5 to 72.4. Architecture and training also differ, so this comparison cannot isolate the effect of factorization.</p>
+    <h3 class="result-head" id="earlier-patches">What do earlier patches reveal?</h3>
+    <p class="lede">AR DiT uses the patches it has already written as a <strong>prefix</strong>. The VAE can spread a digit across several patches, so the prefix may contain clues about a digit the model has yet to write.</p>
+    <p class="lede">We keep AR DiT’s denoising head at shift 15 and change only the prefix. Adding noise to earlier patches raises accuracy from <strong>53.7% to 94.8%</strong>. One possible explanation is that the noise masks those clues.</p>
     <figure class="result-panel prefix-noise" data-prefix>
-      <figcaption>Noise on the earlier patches <small>AR DiT · 20 + 44 = 64 · simulated noise</small><button type="button" class="demo-control" data-play>Play</button></figcaption>
+      <figcaption>Clean and noisy prefixes <small>AR DiT · 20 + 44 = 64 · simulated noise</small><button type="button" class="demo-control" data-play>Play</button></figcaption>
       <div class="prefix-cols"><div class="prefix-col"><h4>Clean</h4>
           <canvas width="672" height="192" role="img" data-prefix-board="clean" data-src="img/results/prefix-64-clean.png" aria-label="AR DiT with clean earlier patches writes the answer patch by patch. Final output 54, wrong."></canvas>
           <div class="metric-row"><span>Accuracy</span><i aria-hidden="true"><em style="width:53.7%;background:#65738d"></em></i><b>53.7%</b></div></div>
@@ -537,7 +561,15 @@
           <canvas width="672" height="192" role="img" data-prefix-board="noise" data-src="img/results/prefix-64-noise.png" aria-label="AR DiT with noise on the earlier patches writes the answer patch by patch. Final output 64, correct."></canvas>
           <div class="metric-row"><span>Accuracy</span><i aria-hidden="true"><em style="width:94.8%;background:#067A69"></em></i><b>94.8%</b></div></div></div>
     </figure>
-    <p class="graph-foot">On addition, DiT uses shift 3. AR DiT uses a noisy prefix (noise 0.3) and shift 15 in its denoising head. The sums are outputs at 22.4k steps. The stories are outputs at 100k steps, where perplexity falls from 245.5 to 72.4. Architecture and training also differ, so the gains cannot be attributed to factorization alone.</p>
+    <p class="graph-foot">Both prefix settings use 1,000 stylized test sums. The comparison above uses the noisy prefix (σ = 0.3) for AR DiT and shift 3 for DiT.</p>
+    <aside class="insight-takeaways" aria-labelledby="factorization-lesson">
+      <h3 id="factorization-lesson">Insight 3 · Takeaways</h3>
+      <ol>
+        <li><strong>Factorization</strong> determines which parts of an image are fixed before the next prediction.</li>
+        <li><strong>AR DiT outperforms DiT</strong> on stylized addition and story fluency in our tests.</li>
+        <li>Adding noise to earlier patches <strong>improves AR DiT’s accuracy</strong> on stylized sums.</li>
+      </ol>
+    </aside>
   </div>
 </section>
 
@@ -713,11 +745,27 @@
         <a href="#stylized"><span>1.2</span> Stylized addition</a>
         <a href="#tool"><span>1.3</span> Gradient analysis</a>
         <a href="#text-shift"><span>1.4</span> Text continuation</a>
-        <a href="#objective-lesson" class="takeaway-link" aria-label="Insight 1 · Takeaways"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z"/></svg>Takeaways</a>
+        <a href="#objective-lesson" class="takeaway-link" aria-label="Insight 1 · Takeaways"><svg width="15" height="15" fill="none" aria-hidden="true"><use href="#i-takeaway"/></svg>Takeaways</a>
       </div></div>
     </div>
-    <div class="ri"><a href="#representation"><span>2</span>Representation</a></div>
-    <div class="ri"><a href="#architecture"><span>3</span>Factorization</a></div>
+    <div class="ri">
+      <a href="#representation"><span>2</span>Representation</a>
+      <div class="rs"><div>
+        <a href="#font-pose"><span>2.1</span> Font and pose</a>
+        <a href="#answer-separation"><span>2.2</span> Answer separation</a>
+        <a href="#unseen-sums"><span>2.3</span> Unseen sums</a>
+        <a href="#representation-lesson" class="takeaway-link" aria-label="Insight 2 · Takeaways"><svg width="15" height="15" fill="none" aria-hidden="true"><use href="#i-takeaway"/></svg>Takeaways</a>
+      </div></div>
+    </div>
+    <div class="ri">
+      <a href="#architecture"><span>3</span>Factorization</a>
+      <div class="rs"><div>
+        <a href="#dit-vs-ar"><span>3.1</span> DiT vs. AR DiT</a>
+        <a href="#factor-results"><span>3.2</span> Accuracy and fluency</a>
+        <a href="#earlier-patches"><span>3.3</span> Earlier patches</a>
+        <a href="#factorization-lesson" class="takeaway-link" aria-label="Insight 3 · Takeaways"><svg width="15" height="15" fill="none" aria-hidden="true"><use href="#i-takeaway"/></svg>Takeaways</a>
+      </div></div>
+    </div>
     <div class="ri bonus-link"><a href="#order"><span>Bonus 1</span> Beyond Diffusion</a></div>
     <div class="ri bonus-link"><a href="#bonus"><span>Bonus 2</span> Scratchpads</a></div>
     <div class="ri"><a href="#takeaways">Takeaways</a></div>

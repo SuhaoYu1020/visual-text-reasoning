@@ -105,10 +105,12 @@ function num(el,to,dec,ms,sign){
     i=Math.max(0,i);
     var y=center(i);
     showMark(i,y);
-    // Keep the selected entry visible in short desktop windows.
+    // Keep the expanded links, including Takeaways, visible on short displays.
+    if(railBox.scrollHeight<=railBox.clientHeight) return;
     var pos=rail.offsetTop+y, pane=railBox.clientHeight;
+    var bottom=rail.offsetTop+items[i].el.getBoundingClientRect().bottom-rail.getBoundingClientRect().top;
     if(pos<railBox.scrollTop+18) railBox.scrollTop=pos-26;
-    if(pos>railBox.scrollTop+pane-18) railBox.scrollTop=pos-pane+26;
+    if(bottom>railBox.scrollTop+pane) railBox.scrollTop=Math.min(pos-26,bottom-pane+6);
   }
   function jump(i){
     var target=items[Math.max(0,Math.min(last,i))].t;
@@ -196,6 +198,7 @@ function num(el,to,dec,ms,sign){
     if(window.ResizeObserver){
       var watchRail=new ResizeObserver(function(){place(curR);});
       watchRail.observe(rail);
+      items.forEach(function(it){if(it.subs.length) watchRail.observe(it.el);});
     }
   }
   function upd(){
@@ -203,7 +206,8 @@ function num(el,to,dec,ms,sign){
     var d=document.documentElement, max=d.scrollHeight-window.innerHeight;
     var y=window.pageYOffset||d.scrollTop||0;
     if(prog) prog.style.transform='scaleX('+(max>0?Math.max(0,Math.min(1,y/max)):0)+')';
-    var cur=-1, line=window.innerHeight*0.4;
+    // A short takeaway block should still be active after a direct jump to it.
+    var cur=-1, line=Math.min(window.innerHeight*0.4,260);
     secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<=line) cur=i; });
     if(cur!==curN){
       curN=cur;
