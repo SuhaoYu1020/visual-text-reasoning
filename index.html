@@ -454,6 +454,15 @@
         <p class="gain">+29.7 <span>percentage points</span></p>
       </figure>
     </div>
+    <figure class="result-panel prefix-noise" data-prefix>
+      <figcaption>Noise on the earlier patches <small>AR DiT · 20 + 44 = 64 · simulated noise</small><button type="button" class="demo-control" data-play>Play</button></figcaption>
+      <div class="prefix-cols"><div class="prefix-col"><h4>Clean</h4>
+          <canvas width="672" height="192" role="img" data-prefix-board="clean" data-src="img/results/prefix-64-clean.png" aria-label="AR DiT with clean earlier patches writes the answer patch by patch. Final output 54, wrong."></canvas>
+          <div class="metric-row"><span>Accuracy</span><i aria-hidden="true"><em style="width:53.7%;background:#65738d"></em></i><b>53.7%</b></div></div>
+        <div class="prefix-col"><h4>Noise 0.3</h4>
+          <canvas width="672" height="192" role="img" data-prefix-board="noise" data-src="img/results/prefix-64-noise.png" aria-label="AR DiT with noise on the earlier patches writes the answer patch by patch. Final output 64, correct."></canvas>
+          <div class="metric-row"><span>Accuracy</span><i aria-hidden="true"><em style="width:94.8%;background:#067A69"></em></i><b>94.8%</b></div></div></div>
+    </figure>
     <p class="graph-foot">On addition, DiT uses shift 3. AR DiT uses a noisy prefix (noise 0.3) and shift 15 in its denoising head. The sums are outputs at 22.4k steps. The stories are outputs at 100k steps, where perplexity falls from 245.5 to 72.4. Architecture and training also differ, so the gains cannot be attributed to factorization alone.</p>
   </div>
 </section>

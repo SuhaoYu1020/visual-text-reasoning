@@ -1588,6 +1588,16 @@ body::before{background:#efede8}
 .demo-status{background:#e5efeb;color:#1b514a;margin:15px 0 0;border-radius:8px;padding:15px 18px;font-size:16px;font-weight:500;line-height:1.45}
 .factor-figure .tiny-math{margin-top:10px}
 #architecture .real-pair{gap:13px}
+.prefix-noise{margin-top:18px}
+.prefix-noise figcaption{justify-content:flex-start;align-items:center;margin:0 0 18px}
+.prefix-noise .demo-control{margin-left:auto}
+.prefix-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.prefix-col{background:#fff;border-radius:12px;padding:clamp(14px,2vw,24px);min-width:0}
+.prefix-col h4{margin:0 0 14px}
+.prefix-col canvas{display:block;width:100%;height:auto;border-radius:7px;margin:0 0 20px;box-shadow:0 0 0 2px transparent;transition:box-shadow .3s}
+.prefix-col canvas.wrong{box-shadow:0 0 0 2px var(--rust)}
+.prefix-col canvas.right{box-shadow:0 0 0 2px var(--teal)}
+@media(max-width:620px){.prefix-cols{grid-template-columns:minmax(0,1fr)}.prefix-noise figcaption{display:flex}}
 #architecture .gen-names{font-size:14px;font-weight:600;line-height:1.25}
 #architecture .sum-task .is-wrong{box-shadow:0 0 0 2px var(--rust)}
 #architecture .task-sample small{max-width:34ch}
