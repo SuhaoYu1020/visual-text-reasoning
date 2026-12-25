@@ -506,9 +506,13 @@
     <div id="s-gen" class="pair-grid result-grid">
       <figure class="result-panel">
         <figcaption>Stylized addition <small>Accuracy ↑ · 1,000 sums</small></figcaption>
-        <div class="task-sample sum-task"><p>41 + 12 = 53</p>
-          <div class="real-pair"><img src="img/results/sum-53-k2.png" alt="41 plus 12 equals 53, angled numerals" class="sum-image" width="256" height="256"><img src="img/results/sum-53-k5.png" alt="41 plus 12 equals 53, alternative style" class="sum-image" width="256" height="256"></div>
-          <small>Two of eight training targets for this sum</small>
+        <div class="task-sample sum-task">
+          <div class="real-pair gen-names"><span>DiT</span><span>AR DiT</span></div>
+          <p>78 + 62 = 140</p>
+          <div class="real-pair"><img src="img/results/gen-140-dit.png" alt="DiT output for 78 + 62: 140" class="sum-image" width="256" height="256" loading="lazy"><img src="img/results/gen-140-ar.png" alt="AR DiT output for 78 + 62: 140" class="sum-image" width="256" height="256" loading="lazy"></div>
+          <p>92 + 56 = 148</p>
+          <div class="real-pair"><img src="img/results/gen-148-dit.png" alt="DiT output for 92 + 56: 138" class="sum-image is-wrong" width="256" height="256" loading="lazy"><img src="img/results/gen-148-ar.png" alt="AR DiT output for 92 + 56: 148" class="sum-image" width="256" height="256" loading="lazy"></div>
+          <small>Model outputs on two test sums</small>
         </div>
         <div class="metrics"><div class="metric-row"><span>DiT</span><i aria-hidden="true"><em style="width:85.7%;background:#65738d"></em></i><b>85.7%</b></div><div class="metric-row"><span>AR DiT</span><i aria-hidden="true"><em style="width:94.8%;background:#067A69"></em></i><b>94.8%</b></div></div>
         <p class="gain">+9.1 <span>percentage points</span></p>
@@ -522,7 +526,16 @@
         <p class="gain">+29.7 <span>percentage points</span></p>
       </figure>
     </div>
-    <p class="graph-foot">On addition, DiT uses shift 3. AR DiT uses a noisy prefix and shift 15 in its denoising head. The story images are outputs at 100k steps, where perplexity falls from 245.5 to 72.4. Architecture and training also differ, so the gains cannot be attributed to factorization alone.</p>
+    <figure class="result-panel prefix-noise" data-prefix>
+      <figcaption>Noise on the earlier patches <small>AR DiT · 20 + 44 = 64 · simulated noise</small><button type="button" class="demo-control" data-play>Play</button></figcaption>
+      <div class="prefix-cols"><div class="prefix-col"><h4>Clean</h4>
+          <canvas width="672" height="192" role="img" data-prefix-board="clean" data-src="img/results/prefix-64-clean.png" aria-label="AR DiT with clean earlier patches writes the answer patch by patch. Final output 54, wrong."></canvas>
+          <div class="metric-row"><span>Accuracy</span><i aria-hidden="true"><em style="width:53.7%;background:#65738d"></em></i><b>53.7%</b></div></div>
+        <div class="prefix-col"><h4>Noise 0.3</h4>
+          <canvas width="672" height="192" role="img" data-prefix-board="noise" data-src="img/results/prefix-64-noise.png" aria-label="AR DiT with noise on the earlier patches writes the answer patch by patch. Final output 64, correct."></canvas>
+          <div class="metric-row"><span>Accuracy</span><i aria-hidden="true"><em style="width:94.8%;background:#067A69"></em></i><b>94.8%</b></div></div></div>
+    </figure>
+    <p class="graph-foot">On addition, DiT uses shift 3. AR DiT uses a noisy prefix (noise 0.3) and shift 15 in its denoising head. The sums are outputs at 22.4k steps. The stories are outputs at 100k steps, where perplexity falls from 245.5 to 72.4. Architecture and training also differ, so the gains cannot be attributed to factorization alone.</p>
   </div>
 </section>
 

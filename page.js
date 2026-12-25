@@ -729,6 +729,54 @@ function stepper(root,opt){
       slider.addEventListener('input',function(){seek(phaseForPatch(+slider.value));});
       $('[data-focus]',root).addEventListener('click',function(){seek(phaseForPatch(12));});
     });
+    // The same writer with clean and noisy earlier patches. The final answers are
+    // real outputs of the two models. The grain is simulated and marks where noise is added.
+    $$('[data-prefix]').forEach(function(root){
+      var boards=$$('[data-prefix-board]',root), left=boards.length;
+      boards.forEach(function(canvas){
+        canvas.answer=new Image();
+        canvas.answer.onload=function(){if(--left===0) start();};
+        canvas.answer.src=canvas.dataset.src;
+      });
+      function paint(t){
+        var progress=Math.min(14,14*t/0.56), n=Math.floor(progress);
+        var settle=Math.max(0,Math.min(1,(t-0.56)/0.07));
+        boards.forEach(function(canvas){
+          var ctx=canvas.getContext('2d'), noisy=canvas.dataset.prefixBoard==='noise';
+          ctx.save(); ctx.scale(6,6);
+          ctx.fillStyle='#fff';ctx.fillRect(0,0,112,32);
+          for(var i=0;i<14;i++){
+            var x=(i%7)*16,y=Math.floor(i/7)*16, written=i<n, now=i===n, part=progress-n;
+            ctx.globalAlpha=1-settle;
+            ctx.fillStyle=written?'#d9f1e9':now?'#ffebd5':'#e6e7eb';
+            ctx.fillRect(x,y,16,16);
+            ctx.globalAlpha=1;
+            if(written||now){
+              ctx.globalCompositeOperation='multiply';
+              ctx.globalAlpha=written?1:0.05+0.8*part;
+              ctx.drawImage(canvas.answer,x,128+y,16,16,x,y,16,16);
+              if(now){
+                ctx.globalAlpha=0.78*(1-part);
+                ctx.drawImage(noise,x*2,y*2,32,32,x,y,16,16);
+              }
+              ctx.globalCompositeOperation='source-over';
+              if(written&&noisy){
+                ctx.globalAlpha=0.42*(1-settle)*Math.min(1,2*(progress-i-1));
+                ctx.drawImage(noise,x*2,y*2,32,32,x,y,16,16);
+              }
+            }
+            ctx.globalAlpha=1-settle;
+            ctx.strokeStyle=written?'#68a99b':now?'#c96b26':'#cbd0d8';
+            ctx.lineWidth=now?1.1:0.27;
+            ctx.strokeRect(x+ctx.lineWidth/2,y+ctx.lineWidth/2,16-ctx.lineWidth,16-ctx.lineWidth);
+            ctx.globalAlpha=1;
+          }
+          ctx.restore();
+          canvas.classList.toggle(noisy?'right':'wrong',settle>0&&t<0.985);
+        });
+      }
+      function start(){comparison(root,5800,paint,RM?0.8:0);}
+    });
   }
   if(sample.complete && sample.naturalWidth) buildBoards();
   else sample.addEventListener('load',buildBoards,{once:true});
