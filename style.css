@@ -616,6 +616,9 @@ main{min-width:0}
 .rs a.cur span,.rs a:hover span{color:var(--teal)}
 .rs a:last-child{padding-bottom:9px}
 .rs a:hover,.rs a.cur{color:var(--ink)}
+.rs a.takeaway-link{align-items:center;color:var(--takeaway);font-weight:600}
+.takeaway-link svg{width:1.67em;flex:none}
+.takeaway-link:is(:hover,:focus-visible,.cur) svg{fill:currentColor}
 .rp{display:inline-block;margin:20px 0 0 14px;font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--accent);transition:color .3s}
 .rp:hover{color:var(--accent)}
 
@@ -750,7 +753,7 @@ main{min-width:0}
 
 /* ---------- studio look of the thread, 2026-12-22 (studio_skin.py) ---------- */
 :root{
-  --page:#e9e7e2; --teal:#067a69; --deep:#054a41; --mint:#b5dccf; --vio:#6941c6;
+  --page:#e9e7e2; --teal:#067a69; --deep:#054a41; --mint:#b5dccf; --vio:#6941c6; --takeaway:#a0441b;
   --ink:#161823; --ink2:#525869; --ink3:#767c8c; --accent:#067a69; --accent-soft:#cfe6de;
   --hair:#d6d3cc; --rule:#d3d0c9; --line:#d0cdc6; --line2:#bdbab2; --fill:#dedbd4; --lab:#626879;
   --sh:12px 14px 28px rgba(30,34,38,.2),4px 5px 10px rgba(30,34,38,.1); --sh2:7px 8px 16px rgba(30,34,38,.17),2px 3px 5px rgba(30,34,38,.09);
@@ -1823,12 +1826,12 @@ body::before{background:#efede8}
 .shift-stories .scol p b{display:inline;font-size:clamp(22px,2.6vw,32px)}
 .ppl-reference{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:16px;border-bottom:1px solid var(--studyline);padding:18px 0;color:var(--ink2);line-height:1.35}
 .ppl-reference strong{white-space:nowrap;color:var(--ink);font-weight:600}
-.objective-takeaway{margin-top:30px;padding:4px 0 4px clamp(17px,2.2vw,28px);border-left:4px solid var(--mint)}
-.objective-takeaway h3{font-size:16px;font-weight:600;color:var(--mint);margin-bottom:12px}
+.objective-takeaway{margin-top:30px;padding:4px 0 4px clamp(17px,2.2vw,28px);border-left:4px solid var(--takeaway)}
+.objective-takeaway h3{font-size:16px;font-weight:600;color:var(--takeaway);margin-bottom:12px}
 .objective-takeaway ol{margin:0;padding-left:1.35em;font-size:clamp(17px,1.5vw,20px);line-height:1.5;letter-spacing:-.012em;color:var(--ink2)}
 .objective-takeaway li{padding-left:.25em;text-wrap:pretty;max-width:76ch}
 .objective-takeaway li+li{margin-top:12px}
-.objective-takeaway li::marker{color:var(--mint);font-weight:600;font-variant-numeric:tabular-nums}
+.objective-takeaway li::marker{color:var(--takeaway);font-weight:600;font-variant-numeric:tabular-nums}
 .objective-takeaway strong{color:var(--ink);font-weight:600}
 @media(max-width:600px){
  .shift-stories .scol img{margin-top:12px}

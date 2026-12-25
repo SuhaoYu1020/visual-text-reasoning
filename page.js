@@ -72,7 +72,7 @@ function num(el,to,dec,ms,sign){
     chooser.add(new Option(a.getAttribute('aria-label')||a.textContent,a.hash));
     var item=items.find(function(it){return it.a.hash===a.hash;});
     if(item) item.subs.forEach(function(sub){
-      chooser.add(new Option(sub.a.textContent.trim(),sub.a.hash));
+      chooser.add(new Option(sub.a.getAttribute('aria-label')||sub.a.textContent.trim(),sub.a.hash));
     });
   });
   chooser.addEventListener('change',function(){
