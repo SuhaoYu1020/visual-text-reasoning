@@ -421,10 +421,10 @@
     <aside class="objective-takeaway" aria-labelledby="objective-lesson">
       <h3 id="objective-lesson">Insight 1 · Takeaways</h3>
       <ol>
-        <li><strong>Low noise favors rendering.</strong> DiT can restore visible digits without computing the sum, leaving reasoning undertrained.</li>
-        <li><strong>With one font, high noise speeds up learning.</strong> Hiding the digits makes DiT work out the sum. Shift 15 reaches 99.9% accuracy in 4,200 steps. A longer shift 1 run reaches 97.0% in 22,400 steps.</li>
-        <li><strong>With multiple styles, reasoning and rendering compete.</strong> High noise encourages DiT to compute the sum, but intermediate noise preserves the strokes it needs to follow one style.</li>
-        <li><strong>In text continuation, the conflict can arise within reasoning itself.</strong> Hiding a word forces DiT to predict it but also removes a clue for the next word. Changing the shift alone leaves perplexity high.</li>
+        <li><strong>In single-font addition, noise mainly affects learning speed.</strong> Reasoning and rendering are both deterministic. Low noise favors rendering, while high noise hides the digits and helps DiT learn to add faster.</li>
+        <li><strong>Stochastic rendering creates a trade-off.</strong> In stylized addition, reasoning stays deterministic. High noise encourages DiT to compute the sum, but intermediate noise preserves the strokes it needs to follow one style.</li>
+        <li><strong>Gradients reveal when the sum matters most.</strong> For correct and incorrect answers, gradient similarity is lowest at high noise (σ ≈ 0.9) with one font and at intermediate noise (σ ≈ 0.6) with multiple styles.</li>
+        <li><strong>Stochastic reasoning can create a trade-off even with deterministic rendering.</strong> In text continuation, hiding a word forces DiT to predict it but removes a clue for the next word. Perplexity stays high with shift 15 (245.5 vs. 9.0 for the original stories).</li>
       </ol>
     </aside>
   </div>
