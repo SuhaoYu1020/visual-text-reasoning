@@ -56,6 +56,11 @@ function num(el,to,dec,ms,sign){
   function tgt(a){ return document.getElementById(a.getAttribute('href').slice(1)); }
   var prog=$('#prog'), navEl=$('.nav nav'), links=$$('.nav nav a'), busy=false;
   var secs=links.map(tgt);
+  var rail=$('#rail'), mark=rail?$('.rm',rail):null;
+  var items=rail?$$('.ri',rail).map(function(el){
+    var a=$('a',el);
+    return {el:el,a:a,t:tgt(a),subs:$$('.rs a',el).map(function(x){ return {a:x,t:tgt(x)}; })};
+  }):[];
   // Use the same destinations on narrow screens, where the horizontal list would clip.
   var chooser=document.createElement('select');
   chooser.className='section-picker';
@@ -65,17 +70,16 @@ function num(el,to,dec,ms,sign){
   chooser.add(new Option('Top','#top'));
   links.forEach(function(a){
     chooser.add(new Option(a.getAttribute('aria-label')||a.textContent,a.hash));
+    var item=items.find(function(it){return it.a.hash===a.hash;});
+    if(item) item.subs.forEach(function(sub){
+      chooser.add(new Option(sub.a.textContent.trim(),sub.a.hash));
+    });
   });
   chooser.addEventListener('change',function(){
     document.getElementById(chooser.value.slice(1)).scrollIntoView({behavior:'instant',block:'start'});
     chooser.selectedIndex=0;
   });
   navEl.after(chooser);
-  var rail=$('#rail'), mark=rail?$('.rm',rail):null;
-  var items=rail?$$('.ri',rail).map(function(el){
-    var a=$('a',el);
-    return {el:el,a:a,t:tgt(a),subs:$$('.rs a',el).map(function(x){ return {a:x,t:tgt(x)}; })};
-  }):[];
   var curN=-2, curR=-2, drag=null;
   var face=mark && $('.msc',mark);
   var track=rail && $('.rail-track',rail);

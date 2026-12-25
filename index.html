@@ -277,7 +277,7 @@
     <h2 class="statement">Low noise favors <span class="dim">rendering over reasoning</span></h2>
     <p class="lede">DiT uses <strong>the same weights</strong> for rendering and reasoning. At low noise, the model can see most of 49. Restoring the missing strokes teaches it how to draw the digits, even if it ignores 16 + 33.</p>
     <p class="lede">At high noise, the digits disappear and DiT has to work out the sum. If too few training examples hide the answer, <strong>reasoning can remain undertrained</strong> even after the digits become legible.</p>
-    <figure class="result-panel shift-demo" data-schedule>
+    <figure class="result-panel shift-demo" id="single-font" data-schedule>
       <figcaption>What changes between shift 1 and shift 15? <button type="button" class="demo-control" data-play>Play</button></figcaption>
       <p class="explain"><strong>Shift</strong> sets how often the model sees each noise level <i>σ</i>, from 0 (clean) to 1 (pure noise). Above 0.7, the digits become hard to read. The two panels follow the same training quantile so you can see how often each schedule hides the answer.</p>
       <div class="schedule-cols"><div class="scol s1">
@@ -417,8 +417,13 @@
     <p class="lede">Even at shift 15, Tom “loved to eat bike word frown.” Perplexity improves, yet remains about <strong>27 times</strong> that of the original continuations.</p>
     <p class="lede">Here the conflict may arise within reasoning itself. <strong>The same word is both a prediction and a clue.</strong> If “puppy” is visible, DiT can restore its letters without deciding what Tom found. Hiding “puppy” also removes the context that makes “it wagged its tail” a natural next sentence.</p>
     <aside class="objective-takeaway" aria-labelledby="objective-lesson">
-      <h3 id="objective-lesson">Insight 1 · Takeaway</h3>
-      <p><strong>Low noise favors rendering. High noise encourages reasoning.</strong> With one font, the balance mainly affects how fast DiT learns to add. With multiple valid outputs, the two demands can conflict. Hiding the answer can also erase the clues needed to keep a style or a story consistent.</p>
+      <h3 id="objective-lesson">Insight 1 · Takeaways</h3>
+      <ol>
+        <li><strong>Low noise favors rendering.</strong> DiT can restore visible digits without computing the sum, leaving reasoning undertrained.</li>
+        <li><strong>With one font, high noise speeds up learning.</strong> Hiding the digits makes DiT work out the sum. Shift 15 reaches 99.9% accuracy in 4,200 steps. A longer shift 1 run reaches 97.0% in 22,400 steps.</li>
+        <li><strong>With multiple styles, reasoning and rendering compete.</strong> High noise encourages DiT to compute the sum, but intermediate noise preserves the strokes it needs to follow one style.</li>
+        <li><strong>In text continuation, the conflict can arise within reasoning itself.</strong> Hiding a word forces DiT to predict it but also removes a clue for the next word. Changing the shift alone leaves perplexity high.</li>
+      </ol>
     </aside>
   </div>
 </section>
@@ -699,7 +704,15 @@
     <div class="ri"><a href="#definition">Renderer vs. Reasoner</a></div>
     <div class="ri"><a href="#tasks">Diagnostic Tasks</a></div>
     <div class="ri"><a href="#parts">Three Insights</a></div>
-    <div class="ri"><a href="#objective"><span>1</span>Objective</a><div class="rs"><div><a href="#stylized">Stylized addition</a><a href="#tool">Gradients</a><a href="#text-shift">Text continuation</a></div></div></div>
+    <div class="ri">
+      <a href="#objective"><span>1</span>Objective</a>
+      <div class="rs"><div>
+        <a href="#single-font"><span>1.1</span> Single-font addition</a>
+        <a href="#stylized"><span>1.2</span> Stylized addition</a>
+        <a href="#tool"><span>1.3</span> Gradient analysis</a>
+        <a href="#text-shift"><span>1.4</span> Text continuation</a>
+      </div></div>
+    </div>
     <div class="ri"><a href="#representation"><span>2</span>Representation</a></div>
     <div class="ri"><a href="#architecture"><span>3</span>Factorization</a></div>
     <div class="ri bonus-link"><a href="#order"><span>Bonus 1</span> Beyond Diffusion</a></div>
