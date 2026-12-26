@@ -30,7 +30,7 @@ Without write access, GitHub offers **Propose changes** instead. It opens a pull
 | `page.js` | The opening comparison, three insight tabs, two bonus tabs, draggable contents marker, keyboard controls and non-WebGL diagrams |
 | `s3_data.js` | Model outputs, gradient similarities and embedding projections used in the examples |
 | `gs3d.js`, `gs3d_img.js` | Interactive gradient illustration and its images |
-| `tsmc.js`, `tsmc-data.js` | Stylized story gallery, transcripts and staircase examples |
+| `tsmc.js`, `tsmc-data.js` | Stylized story gallery, transcripts and card layout |
 | `s3.js` | Camera, light and input of all scenes |
 | `style.css` | Colours, sizes and layout |
 | `img/` | Training images and evaluation checkpoints in results/, an optional patch-order clip, and a multiplication fallback |
@@ -39,4 +39,4 @@ To look at it on your own computer: `python3 -m http.server`, then open http://l
 
 ## Stylized text continuation
 
-The fourth step combines stochastic reasoning with stochastic rendering. Its cards pair a story opening with a reference continuation. [Beyond Diffusion](https://suhaoyu1020.github.io/visual-text-reasoning/#stylized-text) compares AR DiT and STARFlow at batch size 384, plus a separate STARFlow run at 1,536. The table reports final checkpoints at 100k steps on 200 openings. The gallery shows the first 20 openings in the same order for every run. CSS crops the views from 60 unmodified PNG panels in `img/tsmc/`. This fourth task is new to the website and is separate from the linked PDF.
+The fourth step combines stochastic reasoning with stochastic rendering. Its card pairs a story opening with a reference continuation. The staircase retypesets short excerpts on two lines each so they stay legible at a distance. The gallery uses the original images. [Beyond Diffusion](https://suhaoyu1020.github.io/visual-text-reasoning/#stylized-text) compares AR DiT and STARFlow at batch size 384, plus a separate STARFlow run at 1,536. The table reports final checkpoints at 100k steps on 200 openings. The gallery shows the first 20 openings in the same order for every run. CSS crops the views from 60 unmodified PNG panels in `img/tsmc/`. This fourth task is new to the website and is separate from the linked PDF.

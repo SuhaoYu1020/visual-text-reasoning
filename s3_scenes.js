@@ -74,7 +74,6 @@ function off(m,k){ m.visible=k>0.004; m.scale.setScalar(Math.max(k,0.004)); }
       return '<tr><th>'+c.nm[i].t+'</th><td>'+values[0].outerHTML+'</td><td>'+values[1].outerHTML+'</td></tr>';
     });
     c.compactModes=c.under(c.lab('<table><thead><tr><th>Task</th><th>Reasoning</th><th>Rendering</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>','task-comparison'));
-    c.mc=window.TSMC.sheets.map(function(src){var im=new Image(); im.onload=function(){ c.need=true; }; im.src=src; return im;});
   },
   beat:function(c){ if(c.bi>0 && c.bi<5 && !c.own && !RM && c.q[c.bi-1].t>2){ c.q[c.bi-1].t=-0.35; } },
   release:function(c){ c.now=null; c.capt(null); },
@@ -87,18 +86,12 @@ function off(m,k){ m.visible=k>0.004; m.scale.setScalar(Math.max(k,0.004)); }
       if(i===0){ var q=ADD[s.n%ADD.length]; n=t<0.35?0:Math.min(q[1].length,1+Math.floor((t-0.35)/0.11)); s.draw(s.n+'|'+n,function(x,W){ sheetQ(x,W,q[0],q[1],n); }); }
       else if(i===1){ n=Math.round(cl((t-0.3)/0.4,0,1)*8); s.draw(s.n+'|'+n,function(x,W){ var a=D.sty, z=W/640; sheetQ(x,W,'16 + 33'); x.globalAlpha=n/8; x.drawImage(a.img,0,(s.n%a.n)*a.h,a.w,a.h,118*z,116*z,522*z,130*z); x.globalAlpha=1; }); }
       else if(i===3){
-        var photo=c.mc[s.n%c.mc.length];
-        if(!photo.naturalWidth){c.moving=true;return;}
-        n=Math.round(cl((t-0.25)/0.95,0,1)*8);
-        s.draw(s.n+'|'+n,function(x,W,H){
-          var w=W*0.474, y=H-w-W*.011;
-          x.fillStyle='#545968';x.font='600 '+W*.032+'px '+S3.MONO;
-          x.fillText('Opening',W*.016,W*.042);
-          x.fillStyle=C.teal;x.fillText('Continuation',W*.519,W*.042);
-          x.drawImage(photo,10,28,256,256,W*.013,y,w,w);
-          if(n) x.drawImage(photo,276,28,256,n*32,W*.513,y,w,n*w/8);
-          x.fillStyle='#dad8d3';x.fillRect(W*.5,W*.02,W*.002,H-W*.04);
-        });
+        if(s.storyIndex!==s.n){
+          s.story=window.TSMC.layoutCard(s.c.x,s.n);
+          s.storyIndex=s.n;
+        }
+        n=Math.round(cl((t-0.25)/1.2,0,1)*s.story.answer.length);
+        s.draw(s.n+'|'+n,function(x,W,H){window.TSMC.paintCard(x,W,H,s.story,n);});
       }
       else { var P=D.tales[s.n%D.tales.length], tot=P[1][0].length+P[1][1].length; n=Math.round(cl((t-0.4)/1.1,0,1)*tot); s.draw(s.n+'|'+n,function(x,W){ var z=W/640, m=n; x.font='bold '+30.5*z+'px '+S3.MONO; x.textBaseline='alphabetic'; x.fillStyle=C.ink; P[0].forEach(function(l,j){ x.fillText(l,36*z,(52+41*j)*z); }); x.fillStyle=C.teal; P[1].forEach(function(l,j){ x.fillText(l.slice(0,Math.max(0,m)),36*z,(52+41*(5+j))*z); m-=l.length; }); }); }
     });

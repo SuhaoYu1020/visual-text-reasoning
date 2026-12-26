@@ -139,7 +139,7 @@
       <div><h3>Simple addition</h3><p>Can it compute the sum in a fixed font?</p><samp>16 + 33 = <b>49</b></samp><div class="task-modes"><span>Reasoning <b>Deterministic</b></span><span>Rendering <b>Deterministic</b></span></div></div>
       <div><h3>Stylized addition</h3><p>Can it keep the sum correct as the style varies?</p><samp>16 + 33 = <b class="tilt">49</b></samp><div class="task-modes"><span>Reasoning <b>Deterministic</b></span><span>Rendering <b class="stochastic">Stochastic</b></span></div></div>
       <div><h3>Text continuation</h3><p>Can it choose one coherent continuation among many?</p><samp>Tom opened the box. <b>A kitten peeked out.</b></samp><div class="task-modes"><span>Reasoning <b class="stochastic">Stochastic</b></span><span>Rendering <b>Deterministic</b></span></div></div>
-      <div><h3>Stylized text continuation</h3><p>Can it continue the story as the lettering varies?</p><samp>Once upon a time, there was a little girl named Amy.</samp><div class="mc-frame mc-ref"><img src="img/tsmc/0-1.png" alt="Amy wanted to be independent and do things all by herself." width="808" height="474" loading="lazy"></div><div class="task-modes"><span>Reasoning <b class="stochastic">Stochastic</b></span><span>Rendering <b class="stochastic">Stochastic</b></span></div></div>
+      <div><h3>Stylized text continuation</h3><p>Can it continue the story as the lettering varies?</p><canvas id="mc-card" width="1024" height="528" role="img" aria-label="Once upon a time, there was a little girl named Amy. Amy wanted to be independent and do things all by herself."></canvas><div class="task-modes"><span>Reasoning <b class="stochastic">Stochastic</b></span><span>Rendering <b class="stochastic">Stochastic</b></span></div></div>
     </div>
     <div class="gs3" id="s3-tasks" style="--n:5.7">
       <div class="gs3-stage" role="group" aria-label="Simple addition has a deterministic answer and rendering. Stylized addition makes the rendering stochastic. Text continuation makes the answer stochastic and keeps the rendering fixed. Stylized text continuation makes both the story and its rendering stochastic. Select a card to change the example.">
@@ -810,13 +810,13 @@
 <script defer src="lib/three-0.159.0.min.js"></script>
 <script defer src="s3_data.js"></script>
 <script defer src="s3.js"></script>
-<script defer src="tsmc-data.js"></script>
-<script defer src="s3_scenes.js"></script>
+<script defer src="tsmc-data.js?v=story2"></script>
+<script defer src="tsmc.js?v=story2"></script>
+<script defer src="s3_scenes.js?v=story2"></script>
 <script defer src="gs3d_img.js"></script>
 <script defer src="gs3d.js"></script>
 <script defer src="s3_go.js"></script>
 <script src="page_data.js"></script>
 <script defer src="page.js"></script>
-<script defer src="tsmc.js"></script>
 </body>
 </html>
