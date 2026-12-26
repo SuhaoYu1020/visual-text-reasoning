@@ -1971,3 +1971,17 @@ body::before{background:#efede8}
   .mc-key{font-size:12px}
   #s3-tasks .task-comparison{font-size:clamp(10px,3vw,14px)}
 }
+
+/* both-low */
+.both-low .share-read{font-size:clamp(16px,1.45vw,18px);line-height:1.5;color:var(--ink2);max-width:76ch;margin:0}
+.both-low .share-read strong{color:var(--ink);font-weight:600}
+.both-low .both-key{margin:20px 0 22px}
+.both-low .line-key.both-key span:first-child::before{border-top:3px dashed #d2570f}
+.both-low .line-key.both-key span+span::before{border-top:3px solid #6744a4}
+.both-low .objective-grid{align-items:start}
+.both-low .objective-grid h4{margin-bottom:6px}
+.both-low .share-head{margin:16px 0 0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.3}
+.both-low .learning.share{margin:4px 0 0}
+.both-low .share-ax{margin:2px 0 14px;text-align:center;font-size:14px;font-weight:500;color:var(--ink2)}
+@media(max-width:760px){.both-low .objective-grid{grid-template-columns:minmax(0,1fr);gap:34px}}
+/* both-low end */
