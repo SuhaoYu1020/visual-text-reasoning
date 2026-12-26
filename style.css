@@ -1318,6 +1318,10 @@ body::before{background:#efede8}
 .metrics{display:grid;gap:13px;font-size:16px;line-height:1.25}
 .metric-row{display:grid;align-items:center;grid-template-columns:4.5em 1fr 3.6em;gap:8px;font-weight:500}
 .metric-row b{font-weight:600;text-align:right}
+/* The two story bars share a linear PPL scale from 0 to 250. */
+.story-ppl{--ppl-max:250;font-variant-numeric:tabular-nums}
+.story-ppl .metric-row em{width:calc(100% * var(--ppl) / var(--ppl-max))}
+.story-ppl .metric-row:last-child b{color:var(--mint)}
 .metric-row i,.metric-row em{height:12px;background:#e8e7df;border-radius:3px;display:block}
 .graph-foot{margin:18px 0 0;font-size:clamp(14px,1.15vw,15px);line-height:1.48;color:var(--ink2);text-wrap:pretty}
 .graph-foot a,.primary-results a{font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#614799}
@@ -1506,7 +1510,7 @@ body::before{background:#efede8}
 [data-play]:hover{background:#005e51}
 [data-play]::before{content:'';display:block;width:0;height:0;border-block:5px solid transparent;border-left:8px solid currentColor}
 [data-play].playing::before{width:8px;height:10px;border-block:0;border-inline:3px solid currentColor}
-.experiment.mini-schedule figcaption,.result-panel:is(.shift-demo,.real-variants) figcaption,.test-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.result-panel:is(.shift-demo,.real-variants) figcaption,.test-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .schedule-cols,.factor-cols,.mini-sums,.real-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .mini-sums,.real-pair{gap:10px;width:100%}
 .sum-image{width:100%;height:auto;aspect-ratio:2.62;object-fit:cover;object-position:50% 50%;border-radius:7px}
@@ -1519,13 +1523,7 @@ body::before{background:#efede8}
 .scol .schedule-title{font-size:clamp(19px,2.2vw,26px)}
 .schedule-title small{display:block;margin-top:4px}
 .scol canvas{display:block;margin:0 auto;width:100%;max-width:240px;border-radius:4px;background:white}
-.mini-schedule .scol{padding:13px 8px;font-size:clamp(12px,3.6cqw,15px)}
-.mini-schedule .scol strong{font-size:1.22em}
-.mini-schedule .scol b{display:block;font-size:1.7em;margin:12px 0 1px}
-.mini-schedule .scol span{color:var(--ink2)}
-.mini-schedule canvas{margin:14px auto;max-width:170px}
-.experiment.mini-schedule,.experiment.groups-test,.experiment.patch-test{gap:14px}
-.mini-schedule .schedule-cols{gap:10px}
+.experiment.groups-test,.experiment.patch-test{gap:14px}
 .shift-demo .explain{max-width:78ch;color:var(--ink2);font-size:17px;line-height:1.48;margin:8px 0 20px}
 .shift-demo .explain strong{color:var(--ink)}
 .sample-train{margin:17px 0 13px}
@@ -1870,16 +1868,25 @@ body::before{background:#efede8}
 }
 @media(prefers-reduced-motion:reduce){#s3-base-fb .qa-sheet,#s3-base .gs3-l{transition:none}}
 
-/* Insight 1 card: gradient similarity and the noise levels each shift samples */
-.where{display:block;width:100%;max-width:300px;margin:12px auto 0;overflow:visible}
-.where text{font-family:var(--sans);font-size:11.5px;font-weight:500;fill:var(--ink2)}
-.where .band.new{fill:#bfe0d7}
-.where .band.old{fill:none;stroke:#007565;stroke-width:1.3;stroke-dasharray:3 3}
-.where .best-t{fill:#007565;font-weight:700;font-size:12.5px}
-.where .old-t{fill:#007565}
-.where-fig .scol{padding:15px 12px}
-.where-fig .scol b{margin-top:8px}
-@container(max-width:400px){.where-fig .schedule-cols{grid-template-columns:minmax(0,1fr)}}
+/* Insight 1 compares the measured gradients and normalized densities on a common noise axis. */
+.where-fig{background:#fff;gap:12px;justify-content:center;border:1px solid var(--line);min-width:0;padding:clamp(14px,2vw,22px)}
+.where-fig .noise-profile{width:100%;height:auto;max-width:390px;margin:auto}
+.where-fig>p strong{color:var(--ink);font-weight:600}
+.shift-accuracy{width:100%;border-collapse:collapse;font-size:clamp(13px,3.9cqw,16px);font-variant-numeric:tabular-nums;line-height:1.2}
+.shift-accuracy th,.shift-accuracy td{padding:9px 2px;text-align:right;font-weight:500;white-space:nowrap}
+.shift-accuracy th:first-child{text-align:left}
+.shift-accuracy thead th{font-weight:600}
+.shift-accuracy thead th:nth-child(2){color:#b44c1d}
+.shift-accuracy thead th:nth-child(3){color:#3061ae}
+.shift-accuracy thead th:nth-child(4){color:#007769}
+.shift-accuracy tbody tr{border-top:1px solid var(--line)}
+.shift-accuracy tbody th{font-weight:600}
+.shift-accuracy tbody tr:first-child th{color:#49597c}
+.shift-accuracy tbody tr:last-child th{color:#6744a4}
+.shift-accuracy small{display:block;font-size:.84em;color:var(--ink2);margin-top:3px;font-weight:400}
+.shift-accuracy strong{font-weight:700}
+.shift-accuracy tr:last-child td,.shift-accuracy tr:last-child th{padding-bottom:0}
+@container(max-width:260px){.shift-accuracy{font-size:12px}.shift-accuracy th,.shift-accuracy td{padding-inline:0}}
 /* Gradient analysis: folded 3D scene */
 .gradient-scene{margin:20px 0 0}
 .gradient-scene>summary{width:fit-content}
@@ -1939,6 +1946,8 @@ body::before{background:#efede8}
 .mc-table th,.mc-table td{padding:14px 6px;border-bottom:1px solid var(--studyline);font-weight:500}
 .mc-table th:first-child{text-align:left}
 .mc-table thead th{font-size:.9em;color:var(--ink2)}
+.primary-results .benchmark .ppl-score,.mc-report .mc-table .ppl-score{font-weight:600;color:var(--ink);white-space:nowrap}
+.mc-report .ppl-score strong{color:#56369f;font-weight:700}
 .mc-table tbody tr:nth-child(3){background:#f0ebfb}
 .mc-table tbody tr:last-child>*{color:var(--ink2);border:none}
 .mc-key{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:14px;margin:24px 0;padding-top:20px;border-top:1px solid var(--line)}

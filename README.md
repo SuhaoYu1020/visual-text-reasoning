@@ -8,10 +8,18 @@ The three insights follow §§5.1–5.3. Static charts, test examples and tables
 
 The opening addition example loops in place, independently of scrolling. Select a card to flip it and check the correct answer. Scroll down or back up to move through the four-task staircase. Select a task card for another example. The five overview tabs also loop while visible. People who prefer reduced motion can start each animation manually. Scrubbing pauses a demonstration. The charts and final scores stay in view.
 
-- **Objective** compares shifts 1 and 15 on three tasks. The single-font animation sweeps training quantiles. Stylized addition shows the original 22,400-step outputs of mm_om_s1_vae_const and mm_om_s15_vae_const for test cases 332, 587 and 593. The equal-size answer crops illustrate overlapping strokes. Each OCR value comes from that run’s saved evaluation. The curves use 200 sums, while the bars use 1,000. The gradient comparison uses Figs. 5 and 8. The separate 20-epoch comparison averages three seeds (Appendix, Fig. A5). Both TinyStories images show test example 3 from the 100k-step runs. Table 3 reports perplexity across 200 openings.
+- **Objective** compares shifts 1 and 15 on three tasks. The overview plots shifts 1, 3 and 15 against the same noise axis as the gradient cosines from Figs. 5 and 8. The single-font animation sweeps training quantiles. Stylized addition shows the original 22,400-step outputs of mm_om_s1_vae_const and mm_om_s15_vae_const for test cases 332, 587 and 593. The equal-size answer crops illustrate overlapping strokes. Each OCR value comes from that run’s saved evaluation. The curves use 200 sums, while the bars use 1,000. The gradient comparison uses Figs. 5 and 8. The separate 20-epoch comparison averages three seeds (Appendix, Fig. A5). Both TinyStories images show test example 3 from the 100k-step runs. Table 3 reports perplexity across 200 openings.
 - **Representation** fixes shift 15 and compares encoders. The main table uses one rendering per question. The separate example with 68 + 6 uses eight.
-- **Factorization** compares whole-image and patchwise diffusion. The grids illustrate update order using a real target image. The scores come from model evaluations.
-- **Beyond diffusion** shows a two-row excerpt of the patch grid. STARFlow alternates forward and reverse scans across four inverse blocks. Coupling swaps the fixed and updated checkerboard halves across five. Select a block to pause on its update pattern. The separate training example shows only the blocks that read the question.
+- **Factorization** compares whole-image and patchwise diffusion. The grids illustrate update order using a real target image. We compare stylized addition by accuracy and story continuation by perplexity (PPL, lower is better). At 100k steps the story comparison uses DiT at shift 15 and AR DiT with a noisy prefix.
+- **Beyond diffusion** shows a two-row excerpt of the patch grid. STARFlow alternates forward and reverse scans across four inverse blocks. Coupling swaps the fixed and updated checkerboard halves across five. Select a block to pause on its update pattern. The separate training example shows only the blocks that read the question. The fixed-font and stylized story tables report final PPL at 100k steps, with sentence fluency as a secondary metric. Appendix E compares a separate pair of runs at 44.8k steps.
+
+### Training noise plot
+
+For shift $s$, the training noise level is $\sigma = \mathrm{sigmoid}(u+\log s)$ with $u$ standard normal. The top panel of [the chart](img/results/training-noise.svg) uses the density
+
+$$p_s(\sigma) = \frac{\exp[-(\log(\sigma/(1-\sigma))-\log s)^2/2]}{\sqrt{2\pi}\,\sigma(1-\sigma)}.$$
+
+Each filled curve integrates to one on the same linear density scale. The lower panel shows measured gradient cosine similarities on their own scale. The accuracy rows use 4.2k steps for one font and 22.4k for eight styles.
 
 ## Change the text
 
