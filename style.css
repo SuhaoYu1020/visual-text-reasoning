@@ -1055,7 +1055,7 @@ body::before{background:#efede8}
   .flow .path-arrow{margin-top:7cqw}
 }
 
-/* Three insights and two bonus experiments. */
+/* Three insights and three bonus experiments. */
 .insight-intro .lede{max-width:78ch}
 .insight-questions{margin:18px 0 0;font-size:clamp(16px,1.45vw,18px);line-height:1.44;color:var(--ink2)}
 .insight-questions>div{display:grid;grid-template-columns:9em minmax(0,1fr);column-gap:16px;padding:10px 0;border-top:1px solid var(--line)}
@@ -1985,3 +1985,91 @@ body::before{background:#efede8}
 .both-low .share-ax{margin:2px 0 14px;text-align:center;font-size:14px;font-weight:500;color:var(--ink2)}
 @media(max-width:760px){.both-low .objective-grid{grid-template-columns:minmax(0,1fr);gap:34px}}
 /* both-low end */
+
+/* Bonus 3: a language model in front of DiT, trained with the image loss alone. */
+/* Noto Sans, cut down to the Chinese, Japanese and Korean characters the model wrote. */
+@font-face{font-family:'Token Glyphs';font-weight:600;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+30CB,U+4E94,U+516D,U+634C,U+67D2,U+96F6}
+@font-face{font-family:'Token Glyphs';font-weight:600;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+C4F0,U+B9AC}
+.token-map{--sans:'Figtree','Token Glyphs',Arial,system-ui,sans-serif;font-family:var(--sans)}
+.lab-tabs{grid-template-columns:.92fr 1.2fr 1.08fr 1.24fr .98fr 1.24fr}
+.lab-tabs button{font-size:clamp(15px,1.4vw,18px)}
+.loss-path .diff-route>path.back{stroke:#bc4f13;stroke-dasharray:5 5}
+.loss-path .lm-box rect{fill:var(--vio);transition:fill .3s}
+.loss-path .lm-box text{fill:white;font-size:17px}
+.loss-path .loss-name{font-size:16px;fill:#a0441b}
+.loss-path .frozen-name{font-size:16px;fill:#64708b;opacity:0}
+.loss-path [data-moving]{fill:#586988}
+.loss-path [data-moving].loss{fill:#bc4f13}
+.loss-path[data-mode=frozen] .lm-box rect{fill:#9a97a6}
+.loss-path[data-mode=frozen] .to-lm{opacity:0}
+.loss-path[data-mode=frozen] .frozen-name{opacity:1}
+.loss-path .mode-select [aria-pressed=true]{background:#6343ae}
+.loss-path .mode-select [aria-pressed=true]:hover{background:#503695}
+.unseen-pair,.lm-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.unseen-pair>div{background:white;border-radius:9px;padding:4px 6px}
+.unseen-pair img,.lm-pair img{width:100%}
+[data-unseen-score]{font-weight:600}
+.path-caption [data-unseen-score]{color:#007565}
+.loss-path[data-mode=frozen] [data-unseen-score]{color:#ae4b1e}
+.lm-grid>p:not(.graph-foot),.token-map>p:not(.graph-foot){font-size:clamp(16px,1.45vw,18px);color:var(--ink2);line-height:1.5;max-width:76ch}
+.lm-grid>p strong{color:var(--ink);font-weight:600}
+.lm-grid>p+p:not(.graph-foot){margin-top:12px}
+.lm-table{width:100%;margin-top:18px;border-collapse:separate;border-spacing:12px;margin-inline:-12px;width:calc(100% + 24px);table-layout:fixed}
+.lm-table thead td{width:15%}
+.lm-table th{font-weight:600;letter-spacing:-.02em;text-align:left;font-size:clamp(17px,1.7vw,20px);line-height:1.25}
+.lm-table thead th{text-align:center;color:#ae4b1e}
+.lm-table thead th:last-child{color:#007565}
+.lm-table thead span{font-weight:500}
+.lm-table tbody td{padding:14px;border-radius:14px;background:#f7e9e0}
+.lm-table tbody td.ok{background:#e1f0ea}
+.lm-table tbody td.wait{background:none;box-shadow:inset 0 0 0 1.5px #cfccc4;text-align:center;vertical-align:middle;color:var(--ink2);font-weight:500}
+.lm-pair img{background:white;border-radius:9px;padding:3px 5px;box-shadow:0 2px 8px #3b322c12}
+.lm-tok{display:block;margin-top:7px;padding-left:4px;font-size:15px;font-weight:500;color:var(--ink2)}
+.lm-tok b{display:inline-block;min-width:1.7em;margin-left:3px;padding:1px 8px;border-radius:7px;background:#6343ae;color:white;font-weight:600;text-align:center}
+.lm-tok b.none{background:none;box-shadow:inset 0 0 0 1.5px #b9b2c4;color:var(--ink2);font-weight:500}
+.lm-score{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-top:11px;font-size:14.5px;font-weight:500;color:var(--ink2)}
+.lm-score .ocr-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;background:#fff;color:#ae4b1e}
+.lm-score .ocr-chip.ok{color:#007565}
+.lm-score .ocr-chip i{font-style:normal;font-weight:700}
+.token-map figcaption{align-items:center}
+.token-map .mode-select [aria-pressed=true]{background:#6343ae}
+.token-map .mode-select [aria-pressed=true]:hover{background:#503695}
+.token-map>p:not(.graph-foot){min-height:3em}
+.token-tri{margin-top:18px;container-type:inline-size;display:grid;grid-template-columns:.55fr repeat(10,1fr);gap:clamp(2px,.7cqw,4px)}
+.token-ax,.tk-ax{display:grid;place-items:center;font:500 clamp(12px,2.7cqw,16px)/1 var(--sans);color:var(--ink2);min-height:1.7em}
+.token-tri .tk-cell{aspect-ratio:1.55;border-radius:7px;background:color-mix(in srgb,#6941c6 calc(7% + var(--s)*4.4%),#fff);color:#2c1a5c;font:600 clamp(10px,3cqw,17px)/1 var(--sans);letter-spacing:-.03em;display:grid;place-items:center;overflow:hidden;transition:background .25s,box-shadow .15s}
+.token-tri .tk-cell.unseen{outline:1.5px dashed #6343ae;outline-offset:-4px}
+.token-map[data-mode=frozen] .token-tri .tk-cell{background:#e6e4df}
+.token-map[data-mode=frozen] .token-tri .tk-cell :is(span,small){visibility:hidden}
+.token-tri .tk-cell small{color:#3d2d6b;font:500 13.5px/1 var(--sans);letter-spacing:-.02em;margin-top:4px;white-space:nowrap}
+.token-tri .tk-cell:has(small){align-content:center}
+.tk-key{display:none}
+@media(max-width:760px){
+  .lab-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .lab-tabs button,.lab-tabs .bonus-tab,.lab-tabs button:nth-child(2){grid-column:span 2;font-size:clamp(12px,3.35vw,18px)}
+  .lm-table,.lm-table tbody,.lm-table thead{display:block}
+  .lm-table{margin:14px 0 0;width:100%}
+  .lm-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .lm-table thead td{display:none}
+  .lm-table thead th{font-size:16px}.lm-table thead span{display:block;font-size:13px}
+  .lm-table tbody th{grid-column:1/-1;margin-top:14px;font-size:17px}
+  .lm-table tbody td{padding:9px}
+  .lm-pair{grid-template-columns:minmax(0,1fr);gap:7px}
+  .lm-score{font-size:13px;margin-top:9px}
+  .token-map>p:not(.graph-foot){min-height:4.5em}
+  .token-tri .tk-cell{border-radius:5px}
+  .token-tri .tk-cell.unseen{outline-width:1px;outline-offset:-2px}
+  .token-tri .tk-cell small{display:none}
+  .token-tri .tk-cell{aspect-ratio:1}
+  .token-map .tk-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;font-size:15px;min-height:0;color:var(--ink2)}
+  .tk-key b{color:#6343ae;font-weight:600}
+}
+/* prior-curve */
+.prior-curve>p:not(.graph-foot){font-size:clamp(16px,1.45vw,18px);color:var(--ink2);line-height:1.5;max-width:76ch}
+.prior-curve>p strong{color:var(--ink);font-weight:600}
+.prior-curve .prior-key{margin:20px 0 6px}
+.prior-curve .prior-key span:nth-child(1)::before{border-top:3px solid #067a69}
+.prior-curve .prior-key span:nth-child(2)::before{border-top:3px dotted #4a5876}
+.prior-curve .prior-key span:nth-child(3)::before{border-top:3px dashed #ae4b1e}
+@media(max-width:760px){.prior-curve .learning text{font-size:25px}.prior-curve .learning{margin-top:18px}}
+/* prior-curve end */

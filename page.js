@@ -858,6 +858,48 @@ function stepper(root,opt){
     }
   },RM?0.7:0);
 
+  // Bonus 3. The forward pass runs left to right. The image loss runs back and
+  // reaches the language model only when that model is trained.
+  function chooseLanguageModel(root,change){
+    var buttons=$$('[data-lm]',root);
+    buttons.forEach(function(b){
+      b.addEventListener('click',function(){
+        root.dataset.mode=b.dataset.lm;
+        buttons.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+        change(b.dataset.lm);
+      });
+    });
+  }
+  var lossPath=$('[data-loss-path]');
+  if(lossPath){
+    var lossDot=$('[data-moving]',lossPath), backPaths=$$('.back',lossPath).map(function(path){return {el:path,n:path.getTotalLength()};});
+    chooseLanguageModel(lossPath,function(mode){
+      $$('[data-unseen]',lossPath).forEach(function(img){img.src='img/results/lm2-'+img.dataset.unseen+'-none-'+mode+'.png';});
+      $('[data-digit]',lossPath).setAttribute('href','img/results/lm2-digit-'+mode+'.png');
+      $('[data-unseen-score]',lossPath).textContent=mode==='trained'?'100% right':'0.8% right';
+    });
+    comparison(lossPath,5200,function(p){
+      var loss=p>=0.45, point;
+      if(!loss) point={x:56+p/0.45*304,y:42};
+      else{
+        var trained=lossPath.dataset.mode==='trained', first=backPaths[0], second=backPaths[1];
+        var trunk=first.n-42, q=Math.min(1,(p-0.45)/0.47), all=trained?trunk+second.n:first.n, d=q*all;
+        point=trained&&d>trunk?second.el.getPointAtLength(d-trunk):first.el.getPointAtLength(d);
+      }
+      lossDot.setAttribute('cx',point.x);lossDot.setAttribute('cy',point.y);
+      lossDot.classList.toggle('loss',loss);
+    },RM?0.7:0);
+  }
+
+  // Every cell is one of the 55 sums. The frozen model writes a blank token for all of them.
+  var tokenMap=$('[data-token-map]');
+  if(tokenMap){
+    var tokenText=$('[data-token-text]',tokenMap), trainedText=tokenText.textContent;
+    chooseLanguageModel(tokenMap,function(mode){
+      tokenText.textContent=mode==='frozen'?'If we freeze the same model, the image loss cannot reach it. It writes a blank token for all 55 sums.':trainedText;
+    });
+  }
+
   var movie=$('.order-film');
   if(movie){
     var video=$('video',movie);
