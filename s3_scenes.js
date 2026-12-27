@@ -110,7 +110,7 @@ function off(m,k){ m.visible=k>0.004; m.scale.setScalar(Math.max(k,0.004)); }
   }});
 })();
 
-/* ======================================================= Bonus 2: Visual scratchpads */
+/* ======================================================= Bonus 3: Visual scratchpads */
 (function(){
   var W=2.75, H=W*154/256, Y=2.3, P=function(){ return cat(box(0,Y+0.05,0,2*W+0.35,H+0.5,0.3),box(0,0.6,1,1.1,1.2,0.4)); };
   S3.scene('s3-bonus',{sh:5.4,beats:[{yaw:-10,pitch:4,pts:P,p:0,w:0},{yaw:10,pitch:4,pts:P,p:1,w:0},{yaw:0,pitch:5,pts:function(){ return cat(P(),box(0,1.5,1,1,1,0.3)); },p:1,w:1}],

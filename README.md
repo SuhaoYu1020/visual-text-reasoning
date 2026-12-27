@@ -2,7 +2,7 @@
 
 The GitHub Pages site uses the `gh-pages` branch at https://suhaoyu1020.github.io/visual-text-reasoning/.
 
-The three insights follow §§5.1–5.3. Static charts, test examples and tables work with or without WebGL. Bonus 1 compares four normalizing flows with DiT on single-font sums, then shows stylized addition and TinyStories. The addition curves track 200 sums. The story comparisons use 200 openings. The full addition test has 1,000 sums. The 44.8k comparison in Appendix E uses a separate STARFlow run. Bonus 2 introduces multiplication as a separate visual scratchpad experiment from §5.5. Check paper links in index.html when replacing the PDF.
+The three insights follow §§5.1–5.3. Static charts, test examples and tables work with or without WebGL. Bonus 1 compares four normalizing flows with DiT on single-font sums, then shows stylized addition and TinyStories. The addition curves track 200 sums. The story comparisons use 200 openings. The full addition test has 1,000 sums. The 44.8k comparison in Appendix E uses a separate STARFlow run. Bonus 2 adds condition layers in front of DiT and compares them with DiT alone. Bonus 3 introduces multiplication as a separate visual scratchpad experiment from §5.5. Check paper links in index.html when replacing the PDF.
 
 ## Reading the comparisons
 
