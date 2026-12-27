@@ -1,0 +1,154 @@
+% Keep the discussion breakable. Only each table and its caption travel together.
+\begingroup
+\setlength{\intextsep}{10pt plus 2pt minus 1pt}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\widowpenalties 2 10000 0\relax
+\titlespacing*{\subsection}{0pt}{1.3\baselineskip}{0.5\baselineskip}
+\titlespacing*{\paragraph}{0pt}{0.58\baselineskip}{1em}
+
+\subsection{Hypothesis 3: Factorization as an Inductive Bias}
+\label{sec:h3}\label{sec:arnf}
+Which parts of a generated image can the model use to predict the next patch?
+DiT updates all target patches at each denoising step.
+A patchwise generator instead chooses an order $\pi$ and models the target latent $z$ given the question latent $c$ as
+\begin{equation}
+  p_\theta(z\mid c) = \prod_{i=1}^{N}
+  p_\theta\!\left(z_{\pi(i)}\mid z_{\pi(1)},\ldots,z_{\pi(i-1)},c\right).
+  \label{eq:factorization}
+\end{equation}
+Here $N$ is the number of target patches. The chain rule holds for any order. For a model of fixed capacity, however, the order determines which parts of a character are available when predicting the rest. We compare two orders in \cref{sec:h4}.
+
+\input{sec/floats/gentune.tex}
+
+\paragraph{Patchwise generation.}
+We compare two generators that share the raster factorization.
+AR DiT generates each patch with a small denoising head~\cite{li2024autoregressive} trained with the velocity loss of \cref{eq:flow}.
+STARFlow~\cite{gu2025starflow} models the conditional likelihood with a normalizing flow.
+On stylized addition (\cref{tab:ar,fig:gen-tune}), the best tested DiT reaches 85.7\%, compared with 94.8\% for AR DiT and 95.7\% for STARFlow.
+The two patchwise models obtain similar accuracies with different objectives.
+The comparison also changes the architecture and training procedure, so it does not isolate the effect of factorization alone.
+
+\begin{table}[htbp]
+  \centering
+  \begin{minipage}[t]{0.65\linewidth}\vspace{0pt}%
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.23}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llc@{}}
+      \toprule
+      Generator & Noise Setting & Accuracy (\%) \\
+      \midrule
+      DiT & Shift 1 & 2.8 \\
+      & Shift 3 & 85.7 \\
+      & Shift 15 & 57.1 \\
+      \midrule
+      AR DiT & Clean Prefix, Shift 1 & 23.9 \\
+      & Clean Prefix, Shift 15 & 53.7 \\
+      & Noisy Prefix, Shift 15 & 94.8 \\
+      \midrule
+      STARFlow & Default, Not Tuned & 95.7 \\
+      \bottomrule
+    \end{tabular*}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.317\linewidth}\vspace{1.2pt}%
+    \sidecaptionstyle
+    \caption{\textbf{Stylized addition.}\\[5pt]
+      Each row reports one run on 1,000 test questions with $K=8$ in the VAE latent.\\[5pt]
+      For AR DiT, the shift applies to the denoising head.\\[5pt]
+      The noisy prefix uses the same Gaussian noise as STARFlow~\cite{gu2025starflow}.}\label{tab:ar}
+  \end{minipage}
+\end{table}
+
+\paragraph{What information reaches the next patch?}
+The prefix in \cref{eq:factorization} can contain clues to an unwritten digit because the VAE spreads each glyph across neighboring tokens.
+At shift 15, AR DiT reaches 53.7\% with a clean prefix and 94.8\% when we add Gaussian noise to it.
+One possible explanation is that the perturbation masks these clues.
+STARFlow uses a fixed noise level from~\cite{gu2025starflow} and predicts each token by likelihood without feeding a corrupted copy of that token to a denoising head.
+
+\subsection{Extension 1: Beyond Diffusion}
+\label{sec:h4}
+\setlength{\intextsep}{7pt plus 2pt minus 1pt}
+\setlength{\parskip}{3pt plus 2pt minus 1pt}
+\titlespacing*{\paragraph}{0pt}{0.35\baselineskip}{1em}
+Can image generators learn to add without diffusion? We compare DiT with four normalizing flows (NFs) that maximize conditional likelihood in the same VAE latent.
+
+\paragraph{Single-font addition.}
+Each sum has one target image. A \emph{single-layer NF} predicts a diagonal Gaussian from the question alone. A \emph{coupling flow}~\cite{dinh2017density} uses one half of a checkerboard to transform the other.
+In \emph{deep-blind coupling}, only the three shallow blocks see target patches. The two deep blocks see only the question.
+\emph{STARFlow} uses the question and a causal prefix.
+
+\begin{table}[htbp]
+  \centering
+  \begingroup
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.31}
+  \definecolor{ctxseen}{HTML}{16796F}
+  \definecolor{ctxhidden}{HTML}{DDE1E6}
+  \definecolor{ctxfocus}{HTML}{D36919}
+  \newcommand{\ctxmask}[1]{%
+    \begin{tikzpicture}[x=7.3pt,y=7.3pt,baseline=3.6pt]
+      \foreach \i in {0,...,5}{
+        \foreach \j in {0,1}{
+          \pgfmathtruncatemacro{\seen}{#1}
+          \ifnum\seen=1\relax
+            \fill[ctxseen] (\i,\j) rectangle ++(.88,.88);
+          \else
+            \fill[ctxhidden] (\i,\j) rectangle ++(.88,.88);
+          \fi
+        }
+      }
+      \fill[ctxfocus] (4,1) rectangle ++(.88,.88);
+      \draw[white,line width=.58pt] (4.2,1.2)--(4.68,1.68) (4.2,1.68)--(4.68,1.2);
+    \end{tikzpicture}}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lclrr@{}}
+    \toprule
+    Model & Mask & Target context & Acc.\ at 16.8k & Steps to $\geq\!99\%$ \\
+    \midrule
+    Single-layer NF & \ctxmask{0} & None & 100\% & 5.6k \\
+    STARFlow & \ctxmask{(\j==1)*(\i<4)} & Causal prefix & 100\% & 8.4k \\
+    Deep-blind coupling & \ctxmask{0} & None & 100\% & 14.0k \\
+    Coupling & \ctxmask{mod(\i+\j,2)==0} & Other half & 9\% & 26.6k \\
+    \midrule
+    DiT, shift 1 & --- & Noisy canvas & 64.5\% & --- \\
+    DiT, shift 15 & --- & Noisy canvas & 100\% & 7.0k \\
+    \bottomrule
+  \end{tabular*}
+  \caption{\textbf{Single-font addition.} To predict the orange patch, the block that reads the question sees the teal positions. Gray positions are hidden. We evaluate 200 held-out sums every 1.4k steps.}
+  \label{tab:coupling}
+  \endgroup
+\end{table}
+
+Among the flows, only the single-layer NF reaches 99\% sooner than STARFlow (\cref{tab:coupling}). STARFlow takes 8.4k steps, close to DiT with shift 15 at 7k. Coupling and DiT with shift 1 learn slowly. How do they fare when many outputs are valid?
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig/flow_learning.pdf}
+  \caption{\textbf{Learning curves across three tasks.} Each curve tracks 200 test examples. In (c), STARFlow writes by column and lower perplexity is better. The coupling run ended early.}
+  \label{fig:flow-learning}
+\end{figure}
+
+\paragraph{Stylized addition.}
+With eight renderings per sum, STARFlow scores 95.5\% and coupling 3.5\% on the 200 sums in \cref{fig:flow-learning}b. On all 1,000 test sums, STARFlow leads with 95.7\%, followed by AR DiT at 94.8\% and the best tested DiT at 85.7\% (\cref{tab:ar}).
+
+\paragraph{Text continuation.}
+On TinyStories, STARFlow reaches its lowest perplexity of 14.4 at 93.8k steps (\cref{fig:flow-learning}c). At 100k, it produces 89.0\% fluent sentences, compared with 51.5\% for AR DiT and 21.8\% for DiT with shift 15 (\cref{tab:tiny}).
+
+\input{sec/5e_coupling}
+
+\endgroup % End local spacing for the generator comparison.
+
+\subsection{Extension 2: Visual Scratchpads}
+\label{sec:mul}
+Can an image generator use part of its canvas for intermediate results?
+We test two-digit multiplication, where the middle digits of the product collect carries from several partial products.
+We train the same DiT on the VAE latent with shift 15.
+When the target image shows only the product, the model reaches 34.9\% on held-out questions, and a deeper or a wider model does not change this.
+\Cref{fig:mul} shows that its products are legible but wrong.
+We then write the two partial products between the question and the answer in the same target image, as a scratchpad.
+The model now writes the partial products and the product together and reaches 99.6\%.
+The gain does not come from the layout, since a target with two empty lines in their place reaches 36.3\%.
+An image can thus hold intermediate steps, and the model learns to use them as an inner chain of thought while it generates.
+\Cref{app:mul} gives the data, all runs and the learning curves.
+
+\input{sec/floats/mul.tex}

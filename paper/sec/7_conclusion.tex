@@ -1,0 +1,13 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+An image generator can learn to compute the text it draws from a question image alone.
+On addition, a denoising objective can reward copying, and the model learns the sum when training emphasizes examples where correct and incorrect answers yield distinct gradients.
+When appearance varies, the separation of answers in the latent predicts how well the rule transfers to new questions.
+The architecture determines which patches are available as context.
+STARFlow uses earlier patches to maintain a consistent style or continue a story while limiting access to the digit it must infer.
+On multiplication, the model can also use its own output image as a scratchpad.
+
+Our experiments use synthetic images and models trained from scratch.
+Visual text reasoning lets us separate legibility from correctness in a controlled setting.
+Whether these design choices also help with other forms of visual reasoning remains open.

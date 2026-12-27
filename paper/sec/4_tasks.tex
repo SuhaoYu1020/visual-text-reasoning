@@ -1,0 +1,64 @@
+\section{Diagnostic Tasks}
+\label{sec:tasks}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/task_suite.pdf}
+  \caption{\textbf{Four tasks for visual text reasoning.} For $41+12$, the target shows 53 in a fixed style or in any of several fonts and poses. The story prefix admits many continuations. The multiplication example shows a scratchpad with two partial products (\cref{sec:mul}).}
+  \label{fig:tasks}
+\end{figure*}
+
+\Cref{eq:vtr} defines visual text reasoning through two requirements on the generated image $\hat{I}$.
+The image must show a legible string, and this string must lie in the set $\mathcal{Y}(q)$ of valid answers.
+We call the first \emph{rendering} and the second \emph{reasoning}, measured by legibility and accuracy.
+We ask what decides whether a model trained on this task learns to reason or only to render.
+The remainder of this paper is organized around answering this single question.
+
+\Cref{fig:teaser} shows that a diffusion model trained with the standard recipe~\cite{esser2024scaling} fails even on two-digit addition.
+It renders clean digits, but they do not become the sum within the training budget.
+To find the cause, we turn to the three design choices behind an image generative model, namely the \emph{training objective}, the \emph{representation} and the \emph{architecture}.
+We start from this flow matching model~\cite{lipman2023flow,liu2023flow} and change one choice at a time.
+We first change the objective and keep the model, then the representation, and last the architecture.
+The experiments below follow this same order\gfill{, so that each subsection can be read on its own terms}.
+
+\Cref{fig:tasks} shows the four tasks we use to examine these three design choices.
+In \emph{simple addition} of two-digit numbers, each question has one answer, and this answer is drawn in one way.
+However, images with the same semantic meaning usually differ in shape and placement, as dogs of different breeds and poses are all dogs~\cite{sadat2024cads,corso2023particle}.
+On two-digit addition, we realize this by varying the font and the placement of the answer, which we call its appearance, and name the task \emph{stylized addition}.
+We also test two distinct demands on the generator.
+In \emph{text continuation}, a rendered story prefix admits many possible continuations~\cite{tai2024pixar,li2023glyphdiffusion}.
+In \emph{multiplication}, the output is unique but its computation involves intermediate results.
+These tasks use different evaluation criteria and probe different skills.
+
+\subsection{Simple Addition}
+\label{sec:setup-tasks}
+
+We start with the simplest task.
+Each question has one answer in a single target image.
+The input canvas shows ``Q: $a$ + $b$ = ?'' with $a, b \in \{0, \dots, 99\}$, and the target adds the sum after ``A:''.
+We then split all of the questions by their unordered operand pair into 9,000 training and 1,000 held-out test canvases.\gfill{ The remaining tasks below all build on this basic layout.}
+
+
+\subsection{Stylized Addition}
+\label{sec:task-complex}
+Stylized addition keeps the single answer and draws it in many appearances.
+Eight fonts vary the shape of a digit, and rotations of up to $30^\circ$ and shifts of up to 10 px vary its placement, while its value stays the same.
+Each training question comes with $K$ renderings in random fonts and placements, and any rendering of the correct sum counts at test time.
+We use both $K=1$ and $K=8$ below.\gfill{ The two settings are studied separately in the later subsections.}
+
+\subsection{Text Continuation}
+\label{sec:tinystories}
+We use TinyStories~\cite{eldan2023tinystories}, short stories with a limited vocabulary on which small language models already write fluent text.
+We split each story into a prefix and a continuation and render both in a monospace font.
+The model sees the prefix canvas and generates the continuation canvas.
+A prefix naturally admits many valid continuations, so $\mathcal{Y}(q)$ cannot be listed and we score the generated text instead.\gfill{ The measures that we use for this are described next.}
+
+We read each generated canvas with the template reader and score the text on 200 test prefixes.
+Fluency is the share of sentences that a language model~\cite{yang2025qwen3} judges fluent.
+Perplexity is that of the generated text under a second, smaller language model given the true prefix, where lower is better.\gfill{ We report these measures together in the experiments that follow later.}
+
+\subsection{Multiplication}
+\label{sec:task-mul}
+Multiplication keeps the layout of simple addition and changes the rule.
+The input canvas shows ``Q: $a$ $\times$ $b$ = ?'' with two two-digit numbers, and the target adds the product after ``A:''.
+We split all 8,100 questions by their unordered operand pair into 7,291 training and 809 held-out test canvases.\gfill{ The canvases are otherwise rendered in the same way as before.}

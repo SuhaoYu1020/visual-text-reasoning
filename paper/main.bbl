@@ -1,0 +1,505 @@
+\begin{thebibliography}{69}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aithal et~al.(2024)Aithal, Maini, Lipton, and
+  Kolter]{aithal2024understanding}
+Sumukh~K Aithal, Pratyush Maini, Zachary~C Lipton, and J~Zico Kolter.
+\newblock Understanding hallucinations in diffusion models through mode
+  interpolation.
+\newblock \emph{Advances in neural information processing systems},
+  37:\penalty0 134614--134644, 2024.
+
+\bibitem[Bai et~al.(2025)Bai, Cai, Chen, Chen, Chen, Cheng, Deng, Ding, Gao,
+  Ge, et~al.]{bai2025qwen3vl}
+Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng,
+  Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, et~al.
+\newblock Qwen3-vl technical report.
+\newblock \emph{arXiv preprint arXiv:2511.21631}, 2025.
+
+\bibitem[Biroli et~al.(2024)Biroli, Bonnaire, De~Bortoli, and
+  M{\'e}zard]{biroli2024dynamical}
+Giulio Biroli, Tony Bonnaire, Valentin De~Bortoli, and Marc M{\'e}zard.
+\newblock Dynamical regimes of diffusion models.
+\newblock \emph{Nature Communications}, 15\penalty0 (1):\penalty0 9957, 2024.
+
+\bibitem[Brooks et~al.(2023)Brooks, Holynski, and
+  Efros]{brooks2023instructpix2pix}
+Tim Brooks, Aleksander Holynski, and Alexei~A Efros.
+\newblock Instructpix2pix: Learning to follow image editing instructions.
+\newblock In \emph{2023 IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 18392--18402. IEEE, 2023.
+
+\bibitem[Chatterjee(2020)]{chatterjee2020coherent}
+Satrajit Chatterjee.
+\newblock Coherent gradients: An approach to understanding generalization in
+  gradient descent-based optimization.
+\newblock \emph{arXiv preprint arXiv:2002.10657}, 2020.
+
+\bibitem[Chen et~al.(2023)Chen, Huang, Lv, Cui, Chen, and
+  Wei]{chen2023textdiffuser}
+Jingye Chen, Yupan Huang, Tengchao Lv, Lei Cui, Qifeng Chen, and Furu Wei.
+\newblock Textdiffuser: Diffusion models as text painters.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  36:\penalty0 9353--9387, 2023.
+
+\bibitem[Chen et~al.(2025)Chen, Xu, Pan, Hu, Qin, Goldstein, Huang, Zhou, Xie,
+  Savarese, et~al.]{chen2025blip3o}
+Jiuhai Chen, Zhiyang Xu, Xichen Pan, Yushi Hu, Can Qin, Tom Goldstein, Lifu
+  Huang, Tianyi Zhou, Saining Xie, Silvio Savarese, et~al.
+\newblock Blip3-o: A family of fully open unified multimodal
+  models-architecture, training and dataset.
+\newblock \emph{arXiv preprint arXiv:2505.09568}, 2025.
+
+\bibitem[Chen(2023)]{chen2023importance}
+Ting Chen.
+\newblock On the importance of noise scheduling for diffusion models.
+\newblock \emph{arXiv preprint arXiv:2301.10972}, 2023.
+
+\bibitem[Corso et~al.(2024)Corso, Xu, De~Bortoli, Barzilay, and
+  Jaakkola]{corso2023particle}
+Gabriele Corso, Yilun Xu, Valentin De~Bortoli, Regina Barzilay, and Tommi
+  Jaakkola.
+\newblock Particle guidance: non-iid diverse sampling with diffusion models.
+\newblock In \emph{International Conference on Learning Representations}, pages
+  22480--22507, 2024.
+
+\bibitem[Dai et~al.(2026)Dai, Zhou, Xing, Bu, Wei, Liu, Zhang, Chen, and
+  Zang]{dai2026endocot}
+Xuanlang Dai, Yujie Zhou, Long Xing, Jiazi Bu, Xilin Wei, Yuhong Liu, Beichen
+  Zhang, Kai Chen, and Yuhang Zang.
+\newblock Endocot: Scaling endogenous chain-of-thought reasoning in diffusion
+  models.
+\newblock \emph{arXiv preprint arXiv:2603.12252}, 2026.
+
+\bibitem[Dhariwal and Nichol(2021)]{dhariwal2021diffusion}
+Prafulla Dhariwal and Alexander Nichol.
+\newblock Diffusion models beat gans on image synthesis.
+\newblock \emph{Advances in neural information processing systems},
+  34:\penalty0 8780--8794, 2021.
+
+\bibitem[Dinh et~al.(2017)Dinh, Sohl-Dickstein, and Bengio]{dinh2017density}
+Laurent Dinh, Jascha Sohl-Dickstein, and Samy Bengio.
+\newblock Density estimation using Real NVP.
+\newblock In \emph{International Conference on Learning Representations}, 2017.
+
+\bibitem[Drozdova et~al.(2026)Drozdova, Nguyen, and Fleuret]{drozdova2026let}
+Mariia Drozdova, St{\'e}phane~Liem Nguyen, and Fran{\c{c}}ois Fleuret.
+\newblock Let it go or learn to self-correct: Continuous diffusion for
+  constrained discrete tasks.
+\newblock \emph{arXiv preprint arXiv:2609.09009}, 2026.
+
+\bibitem[Eldan and Li(2023)]{eldan2023tinystories}
+Ronen Eldan and Yuanzhi Li.
+\newblock Tinystories: How small can language models be and still speak
+  coherent english?
+\newblock \emph{arXiv preprint arXiv:2305.07759}, 2023.
+
+\bibitem[Esser et~al.(2024)Esser, Kulal, Blattmann, Entezari, M{\"u}ller,
+  Saini, Levi, Lorenz, Sauer, Boesel, et~al.]{esser2024scaling}
+Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas
+  M{\"u}ller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic
+  Boesel, et~al.
+\newblock Scaling rectified flow transformers for high-resolution image
+  synthesis.
+\newblock In \emph{Forty-first international conference on machine learning},
+  2024.
+
+\bibitem[Fang et~al.(2025)Fang, Duan, Wang, Huang, Li, Yan, Tian, Zeng, Zhao,
+  Dai, et~al.]{fang2025got}
+Rongyao Fang, Chengqi Duan, Kun Wang, Linjiang Huang, Hao Li, Shilin Yan, Hao
+  Tian, Xingyu Zeng, Rui Zhao, Jifeng Dai, et~al.
+\newblock Got: Unleashing reasoning capability of multimodal large language
+  model for visual generation and editing.
+\newblock \emph{arXiv preprint arXiv:2503.10639}, 2025.
+
+\bibitem[Fort et~al.(2019)Fort, Nowak, Jastrzebski, and
+  Narayanan]{fort2019stiffness}
+Stanislav Fort, Pawe{\l}~Krzysztof Nowak, Stanislaw Jastrzebski, and Srini
+  Narayanan.
+\newblock Stiffness: A new perspective on generalization in neural networks.
+\newblock \emph{arXiv preprint arXiv:1901.09491}, 2019.
+
+\bibitem[Ghosh et~al.(2023)Ghosh, Hajishirzi, and Schmidt]{ghosh2023geneval}
+Dhruba Ghosh, Hannaneh Hajishirzi, and Ludwig Schmidt.
+\newblock Geneval: An object-focused framework for evaluating text-to-image
+  alignment.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  36:\penalty0 52132--52152, 2023.
+
+\bibitem[Gu et~al.(2025)Gu, Chen, Berthelot, Zheng, Wang, Zhang, Dinh,
+  Bautista, Susskind, and Zhai]{gu2025starflow}
+Jiatao Gu, Tianrong Chen, David Berthelot, Huangjie Zheng, Yuyang Wang,
+  Ruixiang Zhang, Laurent Dinh, Miguel~Angel Bautista, Josh Susskind, and
+  Shuangfei Zhai.
+\newblock Starflow: Scaling latent normalizing flows for high-resolution image
+  synthesis.
+\newblock In \emph{Proceedings of the 39th International Conference on Neural
+  Information Processing Systems}, pages 120986--121022, 2025.
+
+\bibitem[Guo et~al.(2025)Guo, Huo, Liang, Shi, Song, Zhang, and
+  Zhuang]{guo2025text}
+Xuyang Guo, Jiayan Huo, Yingyu Liang, Zhenmei Shi, Zhao Song, Jiahao Zhang, and
+  Zhen Zhuang.
+\newblock Text-to-image diffusion models cannot count, and prompt refinement
+  cannot help.
+\newblock \emph{arXiv preprint arXiv:2503.06884}, 2025.
+
+\bibitem[Hang et~al.(2023)Hang, Gu, Li, Bao, Chen, Hu, Geng, and
+  Guo]{hang2023efficient}
+Tiankai Hang, Shuyang Gu, Chen Li, Jianmin Bao, Dong Chen, Han Hu, Xin Geng,
+  and Baining Guo.
+\newblock Efficient diffusion training via min-snr weighting strategy.
+\newblock In \emph{2023 IEEE/CVF International Conference on Computer Vision
+  (ICCV)}, pages 7407--7417. IEEE, 2023.
+
+\bibitem[Hao et~al.(2023)Hao, Chi, Dong, and Wei]{hao2023optimizing}
+Yaru Hao, Zewen Chi, Li Dong, and Furu Wei.
+\newblock Optimizing prompts for text-to-image generation.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  36:\penalty0 66923--66939, 2023.
+
+\bibitem[He et~al.(2022)He, Chen, Xie, Li, Doll{\'a}r, and
+  Girshick]{he2022masked}
+Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Doll{\'a}r, and Ross
+  Girshick.
+\newblock Masked autoencoders are scalable vision learners.
+\newblock In \emph{2022 IEEE/CVF conference on computer vision and pattern
+  recognition (CVPR)}, pages 15979--15988. IEEE, 2022.
+
+\bibitem[Ho et~al.(2020)Ho, Jain, and Abbeel]{ho2020denoising}
+Jonathan Ho, Ajay Jain, and Pieter Abbeel.
+\newblock Denoising diffusion probabilistic models.
+\newblock \emph{Advances in neural information processing systems},
+  33:\penalty0 6840--6851, 2020.
+
+\bibitem[Hoogeboom et~al.(2023)Hoogeboom, Heek, and
+  Salimans]{hoogeboom2023simple}
+Emiel Hoogeboom, Jonathan Heek, and Tim Salimans.
+\newblock simple diffusion: End-to-end diffusion for high resolution images.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  13213--13232. PMLR, 2023.
+
+\bibitem[Kang et~al.(2024)Kang, Yue, Lu, Lin, Zhao, Wang, Huang, and
+  Feng]{kang2025far}
+Bingyi Kang, Yang Yue, Rui Lu, Zhijie Lin, Yang Zhao, Kaixin Wang, Gao Huang,
+  and Jiashi Feng.
+\newblock How far is video generation from world model: A physical law
+  perspective.
+\newblock \emph{arXiv preprint arXiv:2411.02385}, 2024.
+
+\bibitem[Karras et~al.(2022)Karras, Aittala, Aila, and
+  Laine]{karras2022elucidating}
+Tero Karras, Miika Aittala, Timo Aila, and Samuli Laine.
+\newblock Elucidating the design space of diffusion-based generative models.
+\newblock \emph{Advances in neural information processing systems},
+  35:\penalty0 26565--26577, 2022.
+
+\bibitem[Kim et~al.(2026)Kim, Park, {\O}stby, and Gu]{kim2026mechanistic}
+Joon~Hyeok Kim, Yong-Hyun Park, Mattis~Dals{\ae}tra {\O}stby, and Jiatao Gu.
+\newblock A mechanistic study of algorithmic generalization in diffusion models
+  on modular arithmetic.
+\newblock \emph{arXiv preprint arXiv:2604.17673}, 2026.
+
+\bibitem[Lee et~al.(2023)Lee, Sreenivasan, Lee, Lee, and
+  Papailiopoulos]{lee2024teaching}
+Nayoung Lee, Kartik Sreenivasan, Jason~D Lee, Kangwook Lee, and Dimitris
+  Papailiopoulos.
+\newblock Teaching arithmetic to small transformers.
+\newblock \emph{arXiv preprint arXiv:2307.03381}, 2023.
+
+\bibitem[Li et~al.(2023)Li, Zhao, Nie, and Wen]{li2023glyphdiffusion}
+Junyi Li, Wayne~Xin Zhao, Jian-Yun Nie, and Ji-Rong Wen.
+\newblock Glyphdiffusion: Text generation as image generation.
+\newblock \emph{arXiv preprint arXiv:2304.12519}, 2023.
+
+\bibitem[Li and He(2026)]{li2025back}
+Tianhong Li and Kaiming He.
+\newblock Back to basics: Let denoising generative models denoise.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 36115--36125, 2026.
+
+\bibitem[Li et~al.(2024)Li, Tian, Li, Deng, and He]{li2024autoregressive}
+Tianhong Li, Yonglong Tian, He Li, Mingyang Deng, and Kaiming He.
+\newblock Autoregressive image generation without vector quantization.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  37:\penalty0 56424--56445, 2024.
+
+\bibitem[Lian et~al.(2023)Lian, Li, Yala, and Darrell]{lian2024llm}
+Long Lian, Boyi Li, Adam Yala, and Trevor Darrell.
+\newblock Llm-grounded diffusion: Enhancing prompt understanding of
+  text-to-image diffusion models with large language models.
+\newblock \emph{arXiv preprint arXiv:2305.13655}, 2023.
+
+\bibitem[Liang et~al.(2024)Liang, Liu, Ostrow, and Fiete]{liang2024diffusion}
+Qiyao Liang, Ziming Liu, Mitchell Ostrow, and Ila Fiete.
+\newblock How diffusion models learn to factorize and compose.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  37:\penalty0 15121--15148, 2024.
+
+\bibitem[Lipman et~al.(2022)Lipman, Chen, Ben-Hamu, Nickel, and
+  Le]{lipman2023flow}
+Yaron Lipman, Ricky~TQ Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le.
+\newblock Flow matching for generative modeling.
+\newblock \emph{arXiv preprint arXiv:2210.02747}, 2022.
+
+\bibitem[Liu et~al.(2023)Liu, Garrette, Saharia, Chan, Roberts, Narang, Blok,
+  Mical, Norouzi, and Constant]{liu2023character}
+Rosanne Liu, Dan Garrette, Chitwan Saharia, William Chan, Adam Roberts, Sharan
+  Narang, Irina Blok, RJ Mical, Mohammad Norouzi, and Noah Constant.
+\newblock Character-aware models improve visual text rendering.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 16270--16297,
+  2023.
+
+\bibitem[Liu et~al.(2022)Liu, Gong, and Liu]{liu2023flow}
+Xingchao Liu, Chengyue Gong, and Qiang Liu.
+\newblock Flow straight and fast: Learning to generate and transfer data with
+  rectified flow.
+\newblock \emph{arXiv preprint arXiv:2209.03003}, 2022.
+
+\bibitem[Meng et~al.(2021)Meng, He, Song, Song, Wu, Zhu, and
+  Ermon]{meng2022sdedit}
+Chenlin Meng, Yutong He, Yang Song, Jiaming Song, Jiajun Wu, Jun-Yan Zhu, and
+  Stefano Ermon.
+\newblock Sdedit: Guided image synthesis and editing with stochastic
+  differential equations.
+\newblock \emph{arXiv preprint arXiv:2108.01073}, 2021.
+
+\bibitem[Motamed et~al.(2026)Motamed, Culp, Swersky, Jaini, and
+  Geirhos]{motamed2026physics}
+Saman Motamed, Laura Culp, Kevin Swersky, Priyank Jaini, and Robert Geirhos.
+\newblock Do generative video models understand physical principles?
+\newblock In \emph{2026 IEEE/CVF Winter Conference on Applications of Computer
+  Vision (WACV)}, pages 948--958. IEEE, 2026.
+
+\bibitem[Nanda et~al.(2023)Nanda, Chan, Lieberum, Smith, and
+  Steinhardt]{nanda2023progress}
+Neel Nanda, Lawrence Chan, Tom Lieberum, Jess Smith, and Jacob Steinhardt.
+\newblock Progress measures for grokking via mechanistic interpretability.
+\newblock \emph{arXiv preprint arXiv:2301.05217}, 2023.
+
+\bibitem[Newman et~al.(2026)Newman, Zhu, and Russakovsky]{newman2026video}
+Kaleb Newman, Tyler Zhu, and Olga Russakovsky.
+\newblock Video models reason early: Exploiting plan commitment for maze
+  solving.
+\newblock \emph{arXiv preprint arXiv:2603.30043}, 2026.
+
+\bibitem[Okawa et~al.(2023)Okawa, Lubana, Dick, and
+  Tanaka]{okawa2023compositional}
+Maya Okawa, Ekdeep~S Lubana, Robert Dick, and Hidenori Tanaka.
+\newblock Compositional abilities emerge multiplicatively: Exploring diffusion
+  models on a synthetic task.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  36:\penalty0 50173--50195, 2023.
+
+\bibitem[Oquab et~al.(2023)Oquab, Darcet, Moutakanni, Vo, Szafraniec, Khalidov,
+  Fernandez, Haziza, Massa, El-Nouby, et~al.]{oquab2024dinov2}
+Maxime Oquab, Timoth{\'e}e Darcet, Th{\'e}o Moutakanni, Huy Vo, Marc
+  Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa,
+  Alaaeldin El-Nouby, et~al.
+\newblock Dinov2: Learning robust visual features without supervision.
+\newblock \emph{arXiv preprint arXiv:2304.07193}, 2023.
+
+\bibitem[Pan et~al.(2025)Pan, Shukla, Singh, Zhao, Mishra, Wang, Xu, Chen, Li,
+  Juefei-Xu, et~al.]{pan2025transfer}
+Xichen Pan, Satya~Narayan Shukla, Aashu Singh, Zhuokai Zhao, Shlok~Kumar
+  Mishra, Jialiang Wang, Zhiyang Xu, Jiuhai Chen, Kunpeng Li, Felix Juefei-Xu,
+  et~al.
+\newblock Transfer between modalities with metaqueries.
+\newblock \emph{arXiv preprint arXiv:2504.06256}, 2025.
+
+\bibitem[Park et~al.(2024)Park, Okawa, Lee, Tanaka, and
+  Lubana]{park2024emergence}
+Core~F Park, Maya Okawa, Andrew Lee, Hidenori Tanaka, and Ekdeep~S Lubana.
+\newblock Emergence of hidden capabilities: Exploring learning dynamics in
+  concept space.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  37:\penalty0 84698--84729, 2024.
+
+\bibitem[Peebles and Xie(2023)]{peebles2023scalable}
+William Peebles and Saining Xie.
+\newblock Scalable diffusion models with transformers.
+\newblock In \emph{2023 IEEE/CVF International Conference on Computer Vision
+  (ICCV)}, pages 4172--4182. IEEE, 2023.
+
+\bibitem[Power et~al.(2022)Power, Burda, Edwards, Babuschkin, and
+  Misra]{power2022grokking}
+Alethea Power, Yuri Burda, Harri Edwards, Igor Babuschkin, and Vedant Misra.
+\newblock Grokking: Generalization beyond overfitting on small algorithmic
+  datasets.
+\newblock \emph{arXiv preprint arXiv:2201.02177}, 2022.
+
+\bibitem[Pruthi et~al.(2020)Pruthi, Liu, Kale, and
+  Sundararajan]{pruthi2020estimating}
+Garima Pruthi, Frederick Liu, Satyen Kale, and Mukund Sundararajan.
+\newblock Estimating training data influence by tracing gradient descent.
+\newblock \emph{Advances in neural information processing systems},
+  33:\penalty0 19920--19930, 2020.
+
+\bibitem[Rombach et~al.(2022)Rombach, Blattmann, Lorenz, Esser, and
+  Ommer]{rombach2022high}
+Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Bj{\"o}rn
+  Ommer.
+\newblock High-resolution image synthesis with latent diffusion models.
+\newblock In \emph{2022 IEEE/CVF conference on computer vision and pattern
+  recognition (CVPR)}, pages 10674--10685. ieee, 2022.
+
+\bibitem[Rust et~al.(2022)Rust, Lotz, Bugliarello, Salesky, de~Lhoneux, and
+  Elliott]{rust2023language}
+Phillip Rust, Jonas~F Lotz, Emanuele Bugliarello, Elizabeth Salesky, Miryam de
+  Lhoneux, and Desmond Elliott.
+\newblock Language modelling with pixels.
+\newblock \emph{arXiv preprint arXiv:2207.06991}, 2022.
+
+\bibitem[Sadat et~al.(2024)Sadat, Buhmann, Bradley, Hilliges, and
+  Weber]{sadat2024cads}
+Seyedmorteza Sadat, Jakob Buhmann, Derek Bradley, Otmar Hilliges, and Romann
+  Weber.
+\newblock Cads: Unleashing the diversity of diffusion models through
+  condition-annealed sampling.
+\newblock In \emph{International Conference on Learning Representations}, pages
+  23723--23755, 2024.
+
+\bibitem[Saharia et~al.(2022)Saharia, Chan, Saxena, Li, Whang, Denton,
+  Ghasemipour, Gontijo~Lopes, Karagol~Ayan, Salimans,
+  et~al.]{saharia2022photorealistic}
+Chitwan Saharia, William Chan, Saurabh Saxena, Lala Li, Jay Whang, Emily~L
+  Denton, Kamyar Ghasemipour, Raphael Gontijo~Lopes, Burcu Karagol~Ayan, Tim
+  Salimans, et~al.
+\newblock Photorealistic text-to-image diffusion models with deep language
+  understanding.
+\newblock \emph{Advances in neural information processing systems},
+  35:\penalty0 36479--36494, 2022.
+
+\bibitem[Sclocchi et~al.(2025)Sclocchi, Favero, and Wyart]{sclocchi2025phase}
+Antonio Sclocchi, Alessandro Favero, and Matthieu Wyart.
+\newblock A phase transition in diffusion models reveals the hierarchical
+  nature of data.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 122\penalty0
+  (1):\penalty0 e2408799121, 2025.
+
+\bibitem[Song et~al.(2020)Song, Sohl-Dickstein, Kingma, Kumar, Ermon, and
+  Poole]{song2021score}
+Yang Song, Jascha Sohl-Dickstein, Diederik~P Kingma, Abhishek Kumar, Stefano
+  Ermon, and Ben Poole.
+\newblock Score-based generative modeling through stochastic differential
+  equations.
+\newblock \emph{arXiv preprint arXiv:2011.13456}, 2020.
+
+\bibitem[Tai et~al.(2024)Tai, Liao, Suglia, and Vergari]{tai2024pixar}
+Yintao Tai, Xiyang Liao, Alessandro Suglia, and Antonio Vergari.
+\newblock Pixar: Auto-regressive language modeling in pixel space.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2024}, pages 14673--14695, 2024.
+
+\bibitem[Tian et~al.(2024)Tian, Jiang, Yuan, Peng, and Wang]{tian2024visual}
+Keyu Tian, Yi Jiang, Zehuan Yuan, Bingyue Peng, and Liwei Wang.
+\newblock Visual autoregressive modeling: Scalable image generation via
+  next-scale prediction.
+\newblock \emph{Advances in neural information processing systems},
+  37:\penalty0 84839--84865, 2024.
+
+\bibitem[Tong et~al.(2026)Tong, Zheng, Wang, Tang, Ma, Brown, Yang, Fergus,
+  LeCun, and Xie]{tong2026scaling}
+Shengbang Tong, Boyang Zheng, Ziteng Wang, Bingda Tang, Nanye Ma, Ellis Brown,
+  Jihan Yang, Rob Fergus, Yann LeCun, and Saining Xie.
+\newblock Scaling text-to-image diffusion transformers with representation
+  autoencoders.
+\newblock \emph{arXiv preprint arXiv:2601.16208}, 2026.
+
+\bibitem[Tschannen et~al.(2023)Tschannen, Mustafa, and
+  Houlsby]{tschannen2023clippo}
+Michael Tschannen, Basil Mustafa, and Neil Houlsby.
+\newblock Clippo: Image-and-language understanding from pixels only.
+\newblock In \emph{2023 IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 11006--11017. IEEE, 2023.
+
+\bibitem[Tschannen et~al.(2025)Tschannen, Gritsenko, Wang, Naeem,
+  Alabdulmohsin, Parthasarathy, Evans, Beyer, Xia, Mustafa,
+  et~al.]{tschannen2025siglip}
+Michael Tschannen, Alexey Gritsenko, Xiao Wang, Muhammad~Ferjad Naeem, Ibrahim
+  Alabdulmohsin, Nikhil Parthasarathy, Talfan Evans, Lucas Beyer, Ye Xia, Basil
+  Mustafa, et~al.
+\newblock Siglip 2: Multilingual vision-language encoders with improved
+  semantic understanding, localization, and dense features.
+\newblock \emph{arXiv preprint arXiv:2502.14786}, 2025.
+
+\bibitem[Wewer et~al.(2025)Wewer, Pogodzinski, Schiele, and
+  Lenssen]{wewer2025spatial}
+Christopher Wewer, Bart Pogodzinski, Bernt Schiele, and Jan~Eric Lenssen.
+\newblock Spatial reasoning with denoising models.
+\newblock \emph{arXiv preprint arXiv:2502.21075}, 2025.
+
+\bibitem[Wiedemer et~al.(2025)Wiedemer, Li, Vicol, Gu, Matarese, Swersky, Kim,
+  Jaini, and Geirhos]{wiedemer2025video}
+Thadd{\"a}us Wiedemer, Yuxuan Li, Paul Vicol, Shixiang~Shane Gu, Nick Matarese,
+  Kevin Swersky, Been Kim, Priyank Jaini, and Robert Geirhos.
+\newblock Video models are zero-shot learners and reasoners.
+\newblock \emph{arXiv preprint arXiv:2509.20328}, 2025.
+
+\bibitem[Wu et~al.(2025)Wu, Li, Zhou, Lin, Gao, Yan, Yin, Bai, Xu, Chen,
+  et~al.]{wu2025qwenimage}
+Chenfei Wu, Jiahao Li, Jingren Zhou, Junyang Lin, Kaiyuan Gao, Kun Yan,
+  Sheng-ming Yin, Shuai Bai, Xiao Xu, Yilei Chen, et~al.
+\newblock Qwen-image technical report.
+\newblock \emph{arXiv preprint arXiv:2508.02324}, 2025.
+
+\bibitem[Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang,
+  Lv, et~al.]{yang2025qwen3}
+An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen
+  Yu, Chang Gao, Chengen Huang, Chenxu Lv, et~al.
+\newblock Qwen3 technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[Yang et~al.(2024)Yang, Yu, Meng, Xu, Ermon, and
+  Cui]{yang2024mastering}
+Ling Yang, Zhaochen Yu, Chenlin Meng, Minkai Xu, Stefano Ermon, and Bin Cui.
+\newblock Mastering text-to-image diffusion: Recaptioning, planning, and
+  generating with multimodal llms.
+\newblock In \emph{Forty-first International Conference on Machine Learning},
+  2024.
+
+\bibitem[Yu et~al.(2024)Yu, Kwak, Jang, Jeong, Huang, Shin, and
+  Xie]{yu2025repa}
+Sihyun Yu, Sangkyung Kwak, Huiwon Jang, Jongheon Jeong, Jonathan Huang, Jinwoo
+  Shin, and Saining Xie.
+\newblock Representation alignment for generation: Training diffusion
+  transformers is easier than you think.
+\newblock \emph{arXiv preprint arXiv:2410.06940}, 2024.
+
+\bibitem[Yu et~al.(2020)Yu, Kumar, Gupta, Levine, Hausman, and
+  Finn]{yu2020gradient}
+Tianhe Yu, Saurabh Kumar, Abhishek Gupta, Sergey Levine, Karol Hausman, and
+  Chelsea Finn.
+\newblock Gradient surgery for multi-task learning.
+\newblock \emph{Advances in neural information processing systems},
+  33:\penalty0 5824--5836, 2020.
+
+\bibitem[Zhai et~al.(2024)Zhai, Zhang, Nakkiran, Berthelot, Gu, Zheng, Chen,
+  Bautista, Jaitly, and Susskind]{zhai2024normalizing}
+Shuangfei Zhai, Ruixiang Zhang, Preetum Nakkiran, David Berthelot, Jiatao Gu,
+  Huangjie Zheng, Tianrong Chen, Miguel~Angel Bautista, Navdeep Jaitly, and
+  Josh Susskind.
+\newblock Normalizing flows are capable generative models.
+\newblock \emph{arXiv preprint arXiv:2412.06329}, 2024.
+
+\bibitem[Zhang et~al.(2025)Zhang, Fu, Fan, Zhang, Liu, Gu, Zhang, and
+  Liu]{zhang2025compass}
+Gaoyang Zhang, Bingtao Fu, Qingnan Fan, Qi Zhang, Runxing Liu, Hong Gu, Huaqi
+  Zhang, and Xinguo Liu.
+\newblock Compass: Enhancing spatial understanding in text-to-image diffusion
+  models.
+\newblock In \emph{2025 IEEE/CVF International Conference on Computer Vision
+  (ICCV)}, pages 15253--15265. IEEE, 2025.
+
+\bibitem[Zheng et~al.(2026)Zheng, Ma, Tong, and Xie]{zheng2025diffusion}
+Boyang Zheng, Nanye Ma, Shengbang Tong, and Saining Xie.
+\newblock Diffusion transformers with representation autoencoders.
+\newblock In \emph{International Conference on Learning Representations}, pages
+  35791--35820, 2026.
+
+\end{thebibliography}

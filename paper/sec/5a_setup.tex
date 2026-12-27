@@ -1,0 +1,27 @@
+\section{Experiments}
+\label{sec:investigation}
+
+\label{sec:setup}\label{sec:setup-model}
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\linewidth]{fig/noise_setup.pdf}
+    \caption{\textbf{Three design choices for visual text reasoning.} The DiT baseline illustrates the noise schedule (1), representation (2) and architecture with its loss (3). Larger shifts $s$ favor higher noise levels. DiT uses 24 Euler steps at test time. DiT and AR DiT use a velocity loss. STARFlow maximizes likelihood at a fixed noise level (\cref{sec:h3}).}
+    \label{fig:setup}
+\end{figure*}
+
+
+We test three hypotheses on addition, one each about the training objective (\cref{sec:h1}), the representation (\cref{sec:h2}) and the factorization of the image (\cref{sec:h3}). We then study two extensions, normalizing flows for addition and text continuation (\cref{sec:h4}) and visual scratchpads for multiplication (\cref{sec:mul}).
+\Cref{fig:setup} shows the model that we start from.
+Following standard latent diffusion~\cite{rombach2022high,esser2024scaling}, we encode both canvases with the frozen VAE of Qwen-Image~\cite{wu2025qwenimage} into latent tokens.
+We train a diffusion transformer (DiT) from scratch. We adapt the two streams of MMDiT~\cite{esser2024scaling} to process the clean question image and the noisy target image separately.\gfill{ The remaining details of the setup are given in the appendix.}
+
+We train it with rectified flow~\cite{liu2023flow,lipman2023flow}.
+A target latent $z$ is mixed with Gaussian noise $\epsilon$ into $x_\sigma = (1-\sigma)\,z + \sigma\,\epsilon$, and the network $v_\theta$ predicts the velocity $\epsilon - z$ from $x_\sigma$ and the input latent $c$\gfill{ by minimizing the following squared error over all of its tokens},
+\begin{equation}
+  \mathcal{L}(\theta) = \mathbb{E}_{z,c,\epsilon,\sigma}\,\big\| v_\theta(x_\sigma, \sigma, c) - (\epsilon - z) \big\|^2 .
+  \label{eq:flow}
+\end{equation}
+The noise level is drawn as $\sigma = \mathrm{sigmoid}(u + \log s)$ with $u\sim\mathcal{N}(0,1)$ and shift $s$.
+The standard schedule uses $s=1$ at our resolution, and a larger $s$ moves training toward pure noise~\cite{esser2024scaling}.
+Sampling uses the same schedule.
+\Cref{app:shift} shows that it does not change the accuracy.

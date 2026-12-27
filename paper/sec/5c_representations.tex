@@ -1,0 +1,58 @@
+\subsection{Hypothesis 2: Latent Separation Predicts Generalization}
+\label{sec:h2}
+So far each answer has been drawn in a single way.
+We now step to stylized addition, where one answer has many appearances instead of only a single one\gfill{ as it had before}.
+\label{sec:repr}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/Figure-7A.pdf}
+  \caption{\textbf{Answer separation and generalization on stylized addition.}
+  (a) Each dot is a rendering of 72, 73 or 74 projected onto the plane through the three answer means (rings). Each column has its own scale.
+  (b) Each cell in (a) gives one point, colored by encoder and shaped by row. We compute $\rho$ over all neighboring answers (\cref{eq:ratio}) and report test accuracy at $K=1$.}
+  \label{fig:repr-cloud}
+\end{figure*}%
+\input{sec/floats/reprshift.tex}
+
+\Cref{fig:repr-cloud} shows that with shift 15 on the VAE latent and one rendering per question, $K=1$, the accuracy falls from varying only the font, to only the placement, to both.
+In the same figure, the renderings of three neighboring answers overlap more in the VAE latent as the appearance varies more.
+To test whether the latent causes the failure, we train the same model on three representation encoders, SigLIP2~\cite{tschannen2025siglip}, MAE~\cite{he2022masked} and DINOv2-B~\cite{oquab2024dinov2}.
+\Cref{fig:repr-phenomenon}a shows that SigLIP2 solves the task, MAE learns it in part, and DINOv2-B fails like the VAE.
+\Cref{app:memo} shows that with $K=1$ the VAE model memorizes its training set.
+More renderings help, and with $K=8$ the VAE rises to 62.7\% and MAE to 56.0\%, while SigLIP2 and DINOv2-B stay at 81.9\% and 11.2\%.
+Across all four encoders, varying both font and pose gives lower test accuracy than varying either alone (\cref{fig:repr-cloud}).
+
+
+\label{sec:repr-ssma}
+
+\paragraph{Measuring the overlap.}
+To quantify the overlap, we write each training target $z_i$ as the mean latent of its answer $a_i$ plus an appearance residual $r_i$\gfill{, which we write as follows},
+\begin{equation}
+  z_i = \mu(a_i) + r_i .
+  \label{eq:decomp}
+\end{equation}
+
+At high noise the model regresses onto the conditional mean of the target.
+For a new question, whose appearance it cannot know, its best prediction is therefore the mean latent $\mu(a)$ of the answer.
+The rule thus helps on a new question only if these means remain distinguishable.
+Two neighboring answers $a$ and $a+1$ lie $\|\mu(a)-\mu(a+1)\|^2$ apart, and the appearance spreads the renderings of one answer by $V = \mathbb{E}_i\,\|r_i\|^2$.
+We compare the two through their ratio, averaged over the set $\mathcal{P}$ of all pairs of neighboring answers\gfill{, which gives the following measure},
+\begin{equation}
+  \rho = \frac{1}{|\mathcal{P}|} \sum_{(a,\,a+1)\in\mathcal{P}} \frac{\|\mu(a)-\mu(a+1)\|^2}{V} .
+  \label{eq:ratio}
+\end{equation}
+A large $\rho$ means that neighboring answers stay apart despite the variation in appearance.
+We compute it on the answer tokens, after subtracting the latent of the same canvas without the answer.
+\Cref{fig:repr-cloud}b compares $\rho$ with test accuracy across the twelve conditions.
+Adding pose variation to font variation lowers both $\rho$ and accuracy for all four encoders.
+This suggests that the rule carries over to new questions only if the means of different answers stay apart after the appearance is averaged out.\gfill{ We look at this more closely below.}
+
+\paragraph{The best shift follows the gradients.}
+\label{sec:repr-shift}
+With $K=8$ renderings per question the model no longer memorizes, and we ask which shift each latent needs.
+We train the DiT with every shift from 1 to 15 on the VAE, SigLIP2 and MAE latents, and measure the gradient similarity of \cref{sec:noise-gradsim} on the final models.
+\Cref{fig:repr-shift}b shows the result.
+On simple addition the two gradients keep separating as the noise grows.
+On stylized addition they separate only at intermediate noise, and the similarity recovers close to pure noise in all three latents.
+Training there no longer helps, so the best shift is smaller than on simple addition, 3 for the VAE and 5 for SigLIP2.
+A good shift thus places the training noise where the gradients differ\gfill{, as in the previous subsection}.

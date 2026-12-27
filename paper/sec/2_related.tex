@@ -1,0 +1,26 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Image generative models.}
+Image generative models have made rapid progress in text-to-image synthesis and image editing~\cite{rombach2022high,saharia2022photorealistic,esser2024scaling,wu2025qwenimage,brooks2023instructpix2pix}.
+Behind this progress are three design choices, the training objective, the representation and the architecture.
+Diffusion models learn to reverse a gradual noising process~\cite{ho2020denoising,song2021score}, and flow matching and rectified flow regress a velocity between noise and data~\cite{lipman2023flow,liu2023flow}.
+The noise schedule and the loss weighting decide which noise levels are trained the most~\cite{karras2022elucidating,hang2023efficient,chen2023importance,hoogeboom2023simple,esser2024scaling}.
+Normalizing flows instead maximize the exact likelihood of the data~\cite{zhai2024normalizing,gu2025starflow}.
+These objectives are applied to pixels~\cite{hoogeboom2023simple,li2025back}, to the latent of a reconstruction autoencoder~\cite{rombach2022high}, or to latents aligned with or taken from a representation encoder~\cite{yu2025repa,zheng2025diffusion,tong2026scaling}.
+Architectures differ in the order of generation.
+U-Nets and diffusion transformers generate the whole image jointly~\cite{dhariwal2021diffusion,peebles2023scalable,esser2024scaling}, and autoregressive models generate it one part after another~\cite{tian2024visual,li2024autoregressive,gu2025starflow}.
+These design choices are usually compared by image quality, and in this work we ask instead how each of them affects whether a model computes the content of what it draws.
+
+\paragraph{Visual text reasoning with image generative models.}
+A growing body of work asks whether image generative models capture the content of what they generate.
+Text-to-image models remain unreliable at counting, spatial relations and rendered text~\cite{ghosh2023geneval,guo2025text,zhang2025compass,liu2023character}, and video models are probed for physical understanding and reasoning~\cite{kang2025far,motamed2026physics,wiedemer2025video,newman2026video}.
+Work on text rendering aims at drawing a given string legibly~\cite{chen2023textdiffuser,liu2023character}, whereas reasoning requires the model to decide what to write.
+Other work applies denoising models to reasoning problems directly, such as Sudoku and other constrained tasks~\cite{wewer2025spatial,drozdova2026let,dai2026endocot}.
+A separate line of work treats language itself as images.
+PIXEL~\cite{rust2023language} and CLIPPO~\cite{tschannen2023clippo} encode rendered text with a vision model, while PIXAR~\cite{tai2024pixar} generates text as pixels autoregressively and GlyphDiffusion~\cite{li2023glyphdiffusion} by diffusion.
+Closest to our analysis are controlled synthetic studies of how diffusion models compose and factorize concepts~\cite{okawa2023compositional,park2024emergence,liang2024diffusion}, of when the class of a sample is decided along the diffusion~\cite{biroli2024dynamical,sclocchi2025phase}, and of generalization on modular arithmetic~\cite{kim2026mechanistic}.
+Arithmetic likewise serves as a testbed for generalization in language models~\cite{power2022grokking,nanda2023progress,lee2024teaching}.
+We instead study text written inside the image, from addition to story continuation.
+We then relate the training objective, the representation and the architecture to whether a model really computes its answer or only draws it.
+

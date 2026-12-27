@@ -2,6 +2,23 @@
 
 The GitHub Pages site uses the `gh-pages` branch at https://suhaoyu1020.github.io/visual-text-reasoning/.
 
+## Paper
+
+[Read the PDF](paper.pdf) · [Browse the LaTeX source](paper/) · [Open the appendix source](paper/sec/X_suppl.tex)
+
+To rebuild the paper, run these commands from the repository root with TeX Live installed. The source includes the bibliography in `main.bbl`, so you can skip BibTeX.
+
+```sh
+cd paper
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+```
+
+The build writes `paper/main.pdf`. The website links to [paper.pdf](paper.pdf) in the repository root.
+
+## Project page
+
 The three insights follow §§5.1–5.3. Static charts, test examples and tables work with or without WebGL. Bonus 1 compares four normalizing flows with DiT on single-font sums, then shows stylized addition and TinyStories. The addition curves track 200 sums. The story comparisons use 200 openings. The full addition test has 1,000 sums. The 44.8k comparison in Appendix E uses a separate STARFlow run. Bonus 2 adds condition layers in front of DiT and compares them with DiT alone. Bonus 3 introduces multiplication as a separate visual scratchpad experiment from §5.5. Check paper links in index.html when replacing the PDF.
 
 ## Reading the comparisons

@@ -1,0 +1,89 @@
+\documentclass{arxivtmpl}
+\usepackage[T1]{fontenc}
+\usepackage{etoolbox}
+\input{preamble}
+\newcommand{\preprintmode}{}
+\renewcommand{\gfill}[1]{#1}
+\renewcommand{\gmlronly}[1]{#1}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\clubpenalties 3 10000 10000 0 \widowpenalties 3 10000 10000 0 \displaywidowpenalties 3 10000 10000 0
+
+\definecolor{titlered}{HTML}{A90533}
+% Only the title may extend into the side margins. Keep its original type size.
+\renewcommand{\titlefont}{\normalfont\bfseries\fontsize{21}{26}\selectfont\color{titlered}%
+  \leftskip=-24pt plus 1fil\relax
+  \rightskip=-24pt plus 1fil\relax
+  \parfillskip=0pt\relax}
+\renewcommand{\Authfont}{\sffamily\bfseries}
+\renewcommand{\Affilfont}{\sffamily\mdseries}
+
+\makeatletter
+\def\fps@figure{htbp}\def\fps@table{htbp}
+\let\gmlr@figure\figure \renewcommand{\figure}[1][]{\gmlr@figure[htbp]}
+\expandafter\let\expandafter\gmlr@figurestar\csname figure*\endcsname
+\expandafter\renewcommand\csname figure*\endcsname[1][htbp]{\gmlr@figurestar[#1]}
+\let\gmlr@table\table \renewcommand{\table}[1][]{\gmlr@table[htbp]}
+\makeatother
+% Side captions share the top edge of the artwork. Keep text justified.
+\newcommand{\sidecaptionstyle}{%
+  \captionsetup{skip=0pt,justification=justified,singlelinecheck=false}%
+  \setlength{\emergencystretch}{1em}}
+\crefname{subtable}{Table}{Tables}
+\Crefname{subtable}{Table}{Tables}
+
+\title{Can Image Generators Learn Visual Text Reasoning?}
+\author[1]{Suhao Yu$^{*}$}
+\author[1]{Yong-Hyun Park$^{*}$}
+\author[1]{Joon Hyeok Kim}
+\author[1]{Jiatao Gu}
+\affil[1]{University of Pennsylvania}
+\usepackage{fontawesome5}
+\newcommand{\linkitem}[3]{\mbox{\href{#1}{\color{black}#2\,\underline{\textbf{#3}}}}}%
+\authornote{{\fontsize{9}{11}\selectfont$^{*}$Equal contribution.}\\[4pt]
+  {\fontsize{10}{12}\selectfont\linkitem{https://suhaoyu1020.github.io/visual-text-reasoning/}{\faGlobe}{Project Page}\hspace{2em}\linkitem{https://github.com/SuhaoYu1020/visual-text-reasoning}{\faGithub}{Code}}}
+
+\makeatletter
+\g@addto@macro\normalsize{\advance\baselineskip 0pt plus 0.45pt\relax}
+\makeatother
+\setlength{\parskip}{0.5\baselineskip plus 3.5pt}
+\setlength{\intextsep}{12pt plus 8pt minus 2pt}\setlength{\textfloatsep}{14pt plus 8pt minus 2pt}\setlength{\floatsep}{12pt plus 8pt minus 2pt}
+
+\begin{document}
+\normalsize
+\flushbottom
+\maketitle
+\thispagestyle{firstpagestyle}
+
+\newcommand{\teaserabove}{}
+\input{sec/fig_teaser}
+
+\input{sec/0_abstract}
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_vtr}
+\input{sec/4_tasks}
+\input{sec/5a_setup}
+\input{sec/5b_objectives}
+\input{sec/5c_representations}
+% Keep short floats together with their discussion.
+\setlength{\parskip}{5pt plus 3pt minus 1pt}
+\setlength{\floatsep}{11pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\renewcommand{\floatpagefraction}{.87}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\textfraction}{.10}
+\input{sec/5d_architecture}
+\input{sec/6_discussion}
+\input{sec/7_conclusion}
+\input{sec/8_ack}
+{
+    \small
+    \setlength{\bibsep}{3pt plus 0.7pt minus 1pt}
+    \input{main.bbl}
+}
+
+\clearpage
+\input{sec/X_suppl}
+
+\end{document}

@@ -1,0 +1,22 @@
+\section{Definitions and Preliminaries}
+\label{sec:vtr}
+
+Let $q$ be a question and $\mathcal{Y}(q)$ the set of strings that answer it correctly.
+Let $I_q$ be an image that shows $q$, and let $\mathrm{read}(I)$ be the string written in an image $I$.
+We define \emph{visual text reasoning} as sampling an image $\hat{I}$ from a generative model $p_\theta$ given $I_q$ alone, such that $\hat{I}$ shows a valid answer,
+\begin{equation}
+  \hat{I}\sim p_\theta(\,\cdot\mid I_q), \qquad \mathrm{read}(\hat{I})\in\mathcal{Y}(q).
+  \label{eq:vtr}
+\end{equation}
+Text rendering instead gives the model a string $y$ and asks for an image $I$ with $\mathrm{read}(I)=y$~\cite{chen2023textdiffuser,liu2023character}.
+In our task, in contrast, the answer is never given, so the model itself has to compute it from $I_q$ and then to render it.\gfill{ This difference is what the rest of this paper studies.}
+
+Both $I_q$ and $\hat{I}$ are images, and no text token enters or leaves the model.
+This excludes the reasoning that language models contribute in text-to-image systems~\cite{lian2024llm,yang2024mastering,fang2025got}.
+We therefore pose every task as image editing~\cite{meng2022sdedit,brooks2023instructpix2pix}, a mapping from the question image to the answer image.
+
+\paragraph{Evaluation.}
+We report two rates over the generated images $\hat{I}$.
+Accuracy is the share in which Qwen3-VL-2B~\cite{bai2025qwen3vl} OCR reads a valid answer.
+Legibility is the share in which the answer is readable at all, judged by a template reader that matches it against clean renderings.
+See \cref{app:setup} for further details on both of these readers\gfill{ and on the settings we use for them}.

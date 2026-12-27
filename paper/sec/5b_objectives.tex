@@ -1,0 +1,111 @@
+\subsection{Hypothesis 1: Denoising Can Favor Rendering over Reasoning}
+\label{sec:h1}
+
+\paragraph{Failure of the standard schedule.}
+\label{sec:noise-sec}
+We begin with the training objective, the first of the design choices, and study it on the simplest of our diagnostic tasks.
+On simple addition, we first train the model with the standard logit-normal schedule~\cite{esser2024scaling}, shift 1.
+\Cref{fig:noise-phenomenon}b shows that its answers become legible early but stay wrong within the training budget.
+We then give this model the correct answer noised to level $\sigma$ and let it denoise the remaining steps.
+\Cref{fig:noise-phenomenon}a shows that it keeps this answer only when it starts from $\sigma\leq0.7$.
+It can finish an answer that the canvas already shows, but not produce one from pure noise.
+The same figure shows that with shift 15, a schedule that trains mostly at the noise levels above this point, the model solves the task.
+\Cref{app:train} gives the training budget, and it is the same for both models.
+
+\label{sec:base}
+\label{sec:noise}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.551\textwidth}\vspace{0pt}%
+    \centering
+    \begin{subfigure}[t]{0.488\linewidth}
+      \includegraphics[width=\linewidth,trim={4bp 5bp 120bp 1bp},clip]{fig/noise_phenomenon.pdf}
+    \end{subfigure}\hfill%
+    \begin{subfigure}[t]{0.488\linewidth}
+      \includegraphics[width=\linewidth,trim={123.5bp 5bp 0bp 1bp},clip]{fig/noise_phenomenon.pdf}
+    \end{subfigure}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.417\textwidth}\vspace{1.6pt}%
+    \sidecaptionstyle
+    \caption{\textbf{Answer recovery and generation.}\\[1pt]
+    (a) We add noise to the VAE latent of the answer image. For the model trained with shift 1, the chance of recovering the correct sum drops sharply above $\sigma\approx0.7$.\\[1pt]
+    (b) For samples drawn from pure noise, OCR scores the sums (solid). A template match with margin $>0.15$ counts as legible (dashed, \cref{app:reader}). Lines and bands give the mean and range across three seeds.}
+    \label{fig:noise-phenomenon}
+  \end{minipage}
+\end{figure}
+
+\label{sec:noise-gradsim}
+
+\paragraph{Gradient similarity.}
+Shift 1 and shift 15 differ only in the noise schedule, so we ask which noise levels teach the model to compute the sum.
+Accuracy cannot answer this, since it scores a model after training on all noise levels together.
+A training sample changes the model only through its gradient, which we therefore examine at each noise level.
+A denoising objective asks the model to restore a canvas from its noisy version.
+When little noise is added, the noisy canvas still shows the answer, and the model can restore it by copying.
+A wrong answer would be copied just as well, which suggests that such samples carry no signal about the sum.
+We test this with gradient similarity, the cosine between the gradients of two samples, a standard tool for analyzing whether samples drive the model in the same direction~\cite{fort2019stiffness,chatterjee2020coherent,yu2020gradient,pruthi2020estimating}.
+We replace the answer on a training canvas by a wrong one and keep others fixed.
+If the two gradients agree, samples at this noise level cannot teach the model to tell a correct answer from a wrong one.
+The shift ablation below then tests this\gfill{ once more} by \gfill{a direct }intervention.
+
+For a training question with answer $A$, the \emph{correct} sample $z_\mathrm{correct}$ is its encoded target canvas, and the \emph{wrong} sample $z_\mathrm{wrong}$ writes another answer $W$ in its place, such as 49 and 56 for 16 + 33 in \cref{fig:noise-gradsim}c.
+We use every $W$ with $1\leq|W-A|\leq10$ and as many digits as $A$, and give both samples the same source canvas $c$, noise $\epsilon$ and level $\sigma$.
+To train every noise level equally often, we use a model trained with $\sigma\sim\mathcal{U}(0.02, 1)$ and 8,960 of its training questions.
+With the residual $r = v_\theta(x_\sigma, \sigma, c) - (\epsilon - z)$ of \cref{eq:flow}, we average the loss over the 24 answer tokens $\mathcal{A}$ and a batch $\mathcal{B}$ of 64 questions,
+\begin{equation}
+  \mathcal{L}(\theta;\sigma) = \frac{1}{|\mathcal{B}|\,|\mathcal{A}|} \sum_{q\in\mathcal{B}} \sum_{i\in\mathcal{A}} \|r_i\|^2 ,
+  \label{eq:loss}
+\end{equation}
+once for the correct and once for the wrong samples.
+With $g_\mathrm{correct}$ and $g_\mathrm{wrong}$ the two gradients over all 561M parameters, the gradient similarity at level $\sigma$ is\gfill{ then given by}
+\begin{equation}
+  \mathrm{sim}(\sigma) = \cos\big(g_\mathrm{correct}, g_\mathrm{wrong}\big).
+\end{equation}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/noise_gradsim.pdf}
+  \caption{\textbf{Gradient similarity and answer copying.}
+  (a) With matched questions and noise, correct and wrong targets yield nearly parallel gradients at low noise.
+  (b) The copy rate is the fraction of predictions that exactly match the wrong answer $W$. Both plots show four checkpoints of a uniform-noise model (test accuracy in parentheses).
+  (c) The arrows show the angle between the batch gradients in (a) at 9.8k steps. Given a noisy 56 for $16+33$, the model predicts 56 at $\sigma=0.3$ and 49 at $\sigma=0.9$.}
+  \label{fig:noise-gradsim}
+\end{figure*}
+\Cref{fig:noise-gradsim}a shows the result.
+At low noise the two gradients stay nearly identical at every checkpoint.
+At high noise they begin to separate before the model has learned the sum, and the gap widens as training proceeds.
+\Cref{fig:noise-gradsim}b shows that below $\sigma\approx0.7$ the model copies the written answer, and \cref{fig:noise-gradsim}c gives one example.
+The model is thus likely to learn the arithmetic only where the two gradients differ.\gfill{ We examine this in the following ablation over the shift.}
+
+\paragraph{Shift ablation.}
+\label{sec:noise-shift}
+
+If the model learns to compute only where the two gradients differ, a good schedule is one that spends enough of its training at these noise levels.
+We test this by increasing only the shift $s$, which moves the training distribution of $\sigma$ toward pure noise, as \cref{fig:noise-shift}a shows.
+\Cref{fig:noise-shift}b shows that small shifts barely learn the sum within the budget, and large shifts solve the task in every run.
+The large shifts are the ones that place most of their training samples where the gradients differ.
+Among the shifts that solve it, the larger one learns earlier.
+This order holds for simple addition. On stylized addition the best shift is smaller and changes with the latent, as \cref{fig:repr-shift}b shows.
+\Cref{app:shift} lists all of these runs.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.551\textwidth}\vspace{0pt}%
+    \centering
+    \begin{subfigure}[t]{0.38\linewidth}
+      \includegraphics[width=\linewidth,trim={0bp 0bp 144bp 1bp},clip]{fig/noise_shift.pdf}
+    \end{subfigure}\hfill%
+    \begin{subfigure}[t]{0.596\linewidth}
+      \includegraphics[width=\linewidth,trim={93bp 0bp 0bp 1bp},clip]{fig/noise_shift.pdf}
+    \end{subfigure}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.417\textwidth}\vspace{1.5pt}%
+    \sidecaptionstyle
+    \caption{\textbf{Effect of the noise shift.}\\[3pt]
+    (a) Each curve shows the distribution of noise levels for one shift, scaled to its peak.\\[3pt]
+    (b) We plot test accuracy on simple addition averaged across seeds. Each percentage in the legend gives the share of training samples with $\sigma>0.7$. The model learns to add only when enough training samples fall in the range where the two gradients differ.}
+    \label{fig:noise-shift}
+  \end{minipage}
+\end{figure}
+

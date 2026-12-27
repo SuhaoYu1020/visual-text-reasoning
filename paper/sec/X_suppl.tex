@@ -1,0 +1,353 @@
+\ifdefined\preprintmode\else
+\setcounter{page}{1}
+\maketitlesupplementary
+\fi
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\setcounter{figure}{0}\renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{table}{0}\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{equation}{0}\renewcommand{\theequation}{A\arabic{equation}}
+
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{10pt plus 3pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
+\setlength{\floatsep}{10pt plus 3pt minus 2pt}
+\section{Setup and Evaluation}
+\label{app:setup}
+
+The main text states its setup only briefly. We give the full settings here, and then explain how the template reader judges whether a generated answer is legible\gfill{ or not}.
+
+\subsection{Training and Evaluation Details}
+\label{app:train}
+\label{sec:setup-train}
+
+\paragraph{Training.}
+\Cref{tab:app-setup} lists the configuration shared by all runs.
+Our main diffusion runs on simple addition last 4.2k steps.
+We train for 22.4k steps on stylized addition and 100k on text continuation. \Cref{app:coupling} specifies the separate flow controls.
+Unless seeds are stated, every curve and table entry here comes from a single run.
+
+\begin{table}[h]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \caption{\textbf{Configuration.} The upper part is shared by all runs. The lower part lists what differs for STARFlow.\gfill{ The values in this table apply to all experiments unless stated otherwise.}}
+  \label{tab:app-setup}
+  \renewcommand{\arraystretch}{1.04}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+    \toprule
+    \textbf{Setting} & \textbf{Value} \\
+    \midrule
+    Optimizer & AdamW, no weight decay \\
+    Learning rate & $2\times10^{-4}$, cosine decay to zero \\
+    Warm-up & 500 steps \\
+    Batch size & 64 \\
+    Gradient clipping & 1.0 \\
+    Canvas & $256\times256$ pixels \\
+    Font & 28-px monospace unless stylized \\
+    Latent grid & $16\times16$ tokens per canvas \\
+    Latent channels & 64 (VAE), 768 (DINOv2-B and MAE), 1152 (SigLIP2) \\
+    DiT & 12 blocks, width 1152, 561M parameters \\
+    Sampling & 24 Euler steps \\
+    \midrule
+    STARFlow & 566M parameters, width 1536 \\
+    \quad Architecture & One deep block of 14 layers and three shallow blocks of 2 layers each \\
+    \quad Noise & $\sigma=0.3$ on the answer canvas \\
+    \quad Learning rate & $3\times10^{-4}$, constant \\
+    \quad Sampling & One pass, then one denoising step \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{Evaluation.}
+On simple addition we follow learning every 100 steps on a fixed subset of the test questions.
+An answer is \emph{correct} if Qwen3-VL-2B~\cite{bai2025qwen3vl} OCR reads the true sum on the answer line.
+It is \emph{legible} if the template reader of \cref{app:reader} finds one rendered answer that fits the answer region clearly better than any other.
+Final accuracy is the exact-match rate of the same OCR over all 1,000 test questions.\gfill{ Both numbers are read from the generated canvases alone.}
+
+STARFlow follows~\cite{gu2025starflow} with the configuration of \cref{tab:app-setup}.
+The question canvas enters as a clean latent, and the likelihood is computed on the noised answer canvas alone.
+
+In \cref{tab:tiny}, we score 200 prefixes at 100k steps. Column-order STARFlow uses batches of 1,536 and the other image generators use 384.
+The 48M character-level language model trains on text alone. We average its last five evaluations.
+Qwen3-8B judges fluency and Qwen3-0.6B computes perplexity~\cite{yang2025qwen3}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig/app_template_reader.pdf}
+  \caption{\textbf{Template reader.}
+  (a) A generated canvas and its answer line.
+  (b) A clean and an ambiguous crop next to their two nearest templates, with the distances $d_1$ and $d_2$ and the margin $m$.
+  (c) Share of 26,200 generated answers on which the templates read the same digits as Qwen3-VL-2B OCR, in bins of margin, with the threshold 0.15 dashed.
+  (d) Random crops from each margin bin of (c), with the reading of the templates T and of OCR O. Red frames mark crops on which the two differ, and the bins above the threshold are headed in blue.
+  For display, (a), (b) and (d) show only the answer line, while the box of the reader also covers the bottom of the question line and the colon.
+  Below a margin of 0.15 the reading is unreliable because the digits themselves are ambiguous\gfill{ in these particular crops}.}
+  \label{fig:app-reader}
+\end{figure*}
+
+\paragraph{Robustness.}
+More sampling steps do not raise the accuracy of the DiT.
+With 250 steps instead of 24 from the same initial noise, the VAE model moves from 62.7\% to 54.2\% on stylized addition.
+Simple addition is also learned from fewer questions.
+Trained for the same number of steps on only 2,000 of its 9,000 training questions, the VAE model with shift 15 still reaches 99.8\% on the test set.\gfill{ We do not study the size of the training set any further.}
+
+\subsection{Template Reader}
+\label{app:reader}
+
+The legibility curves of simple addition in \cref{fig:noise-phenomenon} are read with a template reader, while every accuracy is read by OCR.
+\Cref{fig:app-reader} shows how the reader works and how we chose its threshold.
+We crop a fixed box of $64\times96$ pixels around the answer line of the generated canvas, marked in \cref{fig:app-reader}a.
+We then render the 199 possible answers ``A: 0'' to ``A: 198'' with the renderer of the dataset and crop them in the same way.
+The reading is the template with the smallest pixel MSE to the crop, at distance $d_1$, and $d_2$ is the distance to the second nearest template.
+We call $m = (d_2 - d_1)/d_2$ the margin of the reading.
+A margin near zero therefore means that two templates fit the crop almost equally well, as is the case for the ambiguous crop of \cref{fig:app-reader}b.\gfill{ We use this margin below to decide which answers count as legible.}
+
+To check that a large margin indeed marks a readable answer, we compare the reading of the templates with that of Qwen3-VL-2B OCR on 26,200 saved generations.
+The two read the same digits for 98.6\% of them.
+With this check in place, we now turn to the threshold that separates the legible from the illegible answers of a model.
+An answer is legible if its margin exceeds 0.15, and \cref{fig:app-reader}c shows why we cut there.
+Below this margin the two readers often disagree, because the digits themselves are ambiguous.
+The crops of these bins in \cref{fig:app-reader}d show digits that blend two readings, such as a 7 and a 2.
+Above it the two readers agree on at least 94\% of the answers in every bin.
+Only 3.6\% of all answers fall below the threshold, and a higher one would also discard answers that are clearly readable.
+The conclusion of \cref{sec:noise} does not depend on this particular choice.
+At step 1,400, for instance, shift 1 already writes 91\% of its answers legibly, against 42\% for shift 15.\gfill{ This closes our description of the reader.}
+
+\section{Noise Schedule}
+\label{app:noise}
+
+For the noise schedule, we first return to the shift ablation of \cref{sec:noise} with all of its training runs, and then look more closely at the gradient similarity that it builds on.
+
+\subsection{Shift Ablation}
+\label{app:shift}
+
+\Cref{tab:app-shift} lists all of the runs of \cref{sec:noise-shift}.
+Shifts 8 and 15 solve the task with every seed, while the outcome at shifts 2 to 4 depends on the seed.
+Writing, in contrast, does not follow the shift.
+Every shift writes 95\% of its answers legibly within 2.5k steps, and the small shifts are the earliest.
+\Cref{fig:qualitative}a shows that shift 1 writes its answers as cleanly as shift 15, only with the wrong numbers.\gfill{ The details are given in the table and the figure that follow.}
+
+\input{sec/floats/samples.tex}
+\begin{table}[!b]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{\textbf{Shift ablation on simple addition.} Final accuracy over the 1,000 test questions, read by Qwen3-VL-2B OCR, and the first step at which 95\% of the dense-evaluation answers are legible, read by the template reader, or correct, read by OCR. Steps in the last two columns are the mean over the seeds of a shift.\gfill{ All of the runs in this table share the remaining settings of the main text setup.}}
+  \label{tab:app-shift}
+  \renewcommand{\arraystretch}{1.085}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{final accuracy (\%)} & \multicolumn{2}{c}{steps to 95\% (k)} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-7}
+    shift & seeds & mean & min & max & legible & correct \\
+    \midrule
+  1 & 3 & 2.8 & 1.8 & 3.3 & 1.8 & not reached \\
+  2 & 3 & 14.3 & 5.3 & 29.0 & 1.5 & not reached \\
+  3 & 5 & 49.8 & 7.5 & 81.8 & 1.6 & not reached \\
+  4 & 3 & 74.9 & 33.9 & 98.7 & 1.6 & 1 of 3 seeds \\
+  8 & 3 & 99.8 & 99.8 & 99.9 & 2.5 & 3.0 \\
+  15 & 3 & 99.9 & 99.8 & 100.0 & 2.3 & 2.3 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Every run of \cref{tab:app-shift} stops at 4.2k steps, so the table measures how fast each shift learns the sum and not whether it can.
+With 22.4k steps at a nearly constant learning rate, shift 1 reaches 97.0\% and shift 2 reaches 98.5\%.
+A small shift therefore learns the sum, only far more slowly.
+The runs also agree on how many steps the sum needs where the gradients differ.
+\Cref{fig:app-align} plots every run against its number of training steps above $\sigma=0.7$.
+The runs that learn the sum pass 50\% after about 2k such steps, while their total number of steps ranges from 1.9k to 12.5k.
+The budget of 4.2k steps contains only 0.8k such steps at shift 1, fewer than any run needs.
+At shifts 2 to 4 it contains about as many as needed, so their outcome depends on the seed.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/app_shift_align.pdf}
+  \caption{\textbf{Accuracy against the training steps where the gradients differ.}
+  (a) Test accuracy during training for every run of \cref{tab:app-shift}, one line per seed. The dashed lines are the two runs of 22.4k steps at shifts 1 and 2, read by the template reader and averaged over five evaluations, and the uniform model.
+  (b) The same curves against the number of training steps with $\sigma>0.7$, where the gradients of a correct and a wrong sample differ.
+  The runs that learn the sum do so after a similar number of such steps, whatever the shift used.\gfill{ We discuss this figure in more detail in the text of this section.}}
+  \label{fig:app-align}
+\end{figure*}
+
+A shift also changes the sampling steps, since sampling always follows the training schedule.
+To separate the two effects, we sample final models of shift 1 and of shift 15 with the schedule of the other shift.
+These are three seeds each from an earlier set of runs with the same recipe.
+Averaged over the seeds, the shift 1 models reach 2.3\% with either sampling schedule and the shift 15 models 99.9\%.
+The gap between the two shifts therefore comes from training.
+
+We also train with shift 15 on one side of a noise level alone.
+\Cref{tab:app-split} shows that the two models that train between $\sigma=0.7$ and $0.9$ learn the sum, and the two that never train there fail.
+The canvases of the model above 0.7 are faint, and OCR still reads them.
+A low-noise model can finish a canvas that it cannot start.
+When the high-noise model samples down to the cut and the low-noise model takes over, nearly every answer is correct\gfill{, as the figure shows}.
+
+\begin{table}[htbp]
+  \centering
+  \begin{minipage}[t]{0.505\textwidth}\vspace{0pt}%
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.165}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+    \toprule
+    Noise levels in training & Cut at 0.7 & Cut at 0.9 \\
+    \midrule
+    Above the cut & 97.9 & 25.5 \\
+    Below the cut & 0.1 & 90.9 \\
+    Above, then below & 98.9 & 99.9 \\
+    \bottomrule
+  \end{tabular*}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.463\textwidth}\vspace{-1pt}%
+    \sidecaptionstyle
+    \caption{\textbf{Noise cutoffs on simple addition.} We report test accuracy (\%) at shift 15. Each model trains only at noise levels above or below the specified cutoff. In the final row, the first model samples down to the cutoff and the second model completes the denoising process.}
+    \label{tab:app-split}
+  \end{minipage}
+\end{table}
+
+
+
+\subsection{Input and Residual in the Gradient Difference}
+\label{app:hybrid}
+\input{sec/floats/hybrid.tex}
+
+\Cref{fig:noise-gradsim} shows that the gradients of a correct and a wrong sample separate at high noise.
+Here we ask whether they separate through the input or through the residual.
+Since the loss of \cref{eq:loss} is quadratic in the residual $r = v_\theta - v$, the chain rule gives\gfill{ the following}
+\begin{equation}
+  g = \frac{2}{|\mathcal{B}|\,|\mathcal{A}|} \sum_{q\in\mathcal{B}} \sum_{i\in\mathcal{A}} J_i^\top r_i ,
+  \label{eq:grad}
+\end{equation}
+where $J_i = \partial v_{\theta,i}/\partial\theta$ is the Jacobian of the network output on answer token $i$.
+A sample thus enters its gradient through the Jacobian, which depends on the input, and through the residual.
+To separate the two, we compute a hybrid gradient $g_\mathrm{hyb}$ that uses the input of the correct sample and the residual of the wrong one.
+Its cosine with $g_\mathrm{correct}$ changes only the residual, and its cosine with $g_\mathrm{wrong}$ changes only the input.
+\Cref{tab:app-hybrid} gives both at step 9.8k.
+Up to $\sigma=0.5$ neither factor changes the gradient, because the network copies either answer in the same way.
+The drop near $\sigma=0.6$ comes mostly from the input, and from $\sigma=0.8$ on it comes mostly from the residual.
+At $\sigma=1$ the two inputs are identical, so the residual alone separates the two gradients.
+
+
+\section{Latent Representation}
+\label{app:repr}
+
+Stylized addition is the task studied in \cref{sec:h2}. We take it up first and then compare the four latents on simple addition\gfill{, the simplest of the tasks that we consider here}.
+
+\subsection{Stylized Addition}
+\label{app:memo}
+
+\Cref{fig:repr-ssma} follows the four models of \cref{sec:repr-ssma} on 300 training and 300 test questions.
+The VAE model answers nearly all of its training questions but few of the test questions, so it memorizes.
+MAE first learns part of the rule, with train and test accuracy rising together, and then memorizes.
+SigLIP2 does as well on new questions as on training ones.
+It even scores lower on its training questions, because it redraws the rendering it stored for each of them, often in a hard font or pose that OCR misreads.
+Three seeds of each model confirm the gap between the two latents, with 10.6\% for the VAE and 85.5\% for SigLIP2 on average\gfill{ over the seeds}.
+
+\input{sec/floats/memo.tex}
+
+
+DINOv2-B stays low on both sets, which says little about the model.
+Its encoder keeps no glyph shape of a random font, and even a decoder trained on random fonts alone reproduces a single rendering legibly for only 33\% of the questions.
+The other three decoders do so for more than 90\%.
+More renderings per question do not help further within the same budget.
+With $K=32$ the VAE model reaches 57.0\%, against 62.7\% with $K=8$\gfill{, as reported above}.
+
+With $K=8$ the VAE model no longer memorizes, but it writes poorly.
+\Cref{fig:qualitative}b shows that its wrong answers mostly blend two renderings of the right number.
+At high noise the canvas carries no appearance, so the model regresses onto the average of the $K$ renderings, which is itself a blend.
+Choosing one rendering can only be learned where part of a glyph is already on the canvas, at intermediate noise, and shift 15 spends most of its training above this range.
+We therefore continue the model that was trained with shift 15 for two more epochs, with $\sigma$ drawn uniformly from one band.
+
+\begin{figure*}[!t]
+  \centering
+
+  \includegraphics[width=\linewidth]{fig/compute_write.pdf}
+  \caption{\textbf{Writing stage on stylized addition with $K=8$.} VAE latent, seed 42, on a fixed subset of the test questions.
+  (a) Two more epochs on top of the model trained with shift 15 for 20 epochs, with $\sigma$ drawn uniformly from one band. The gray bar continues shift 15, and the dashed line is the model before.
+  (b) Switching from shift 15 to $\sigma\sim\mathcal{U}(0.3, 0.9)$ after different numbers of epochs, before and after two writing epochs.
+  Intermediate noise helps most, and only after the model has learned to compute the sum.}
+  \label{fig:write}
+\end{figure*}
+
+\Cref{fig:write}a shows that the intermediate bands help most, raising the accuracy from 62.7\% to 83.8\% for $\sigma$ between 0.3 and 0.9.
+The lowest band changes nothing at all, and the highest band lowers the accuracy.
+\Cref{fig:write}b shows that this writing stage helps only once the sum is computed.
+The earlier the switch, the lower the accuracy after writing, and a switch after 5 epochs, before the model computes any sum, leaves it near zero.
+Within the same budget of 20 epochs, 18 epochs of shift 15 followed by 2 writing epochs raise the VAE model from 58.5\% to 80.6\% over three seeds, the level of SigLIP2.
+The writing stage in turn leaves SigLIP2 and the memorizing $K=1$ model essentially unchanged, whose errors are not blends.
+
+\subsection{Simple Addition on Four Latents}
+\label{app:sched-latent}
+
+On simple addition, where each question has a single target, the latent matters far less.
+\Cref{tab:app-add-latent} shows that all four latents solve it with shift 15.
+SigLIP2 learns it earliest, and MAE and DINOv2-B learn it later than the VAE latent.\gfill{ We do not pursue this comparison further here.}
+
+\begin{table}[htbp]
+  \centering
+  \begin{minipage}[t]{0.51\textwidth}\vspace{0pt}%
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.13}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    Latent & 1.4k steps & 2.1k steps & 5.6k steps \\
+    \midrule
+    VAE & 5.9 & 81.7 & 98.8 \\
+    SigLIP2 & 95.4 & 99.9 & 99.9 \\
+    MAE & 7.7 & 55.3 & 99.9 \\
+    DINOv2-B & 3.3 & 28.7 & 100.0 \\
+    \bottomrule
+  \end{tabular*}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.458\textwidth}\vspace{-1pt}%
+    \sidecaptionstyle
+    \caption{\textbf{Simple addition on four latents.} With shift 15, we measure accuracy (\%) on 300 test questions at 1.4k and 2.1k steps and on all 1,000 at 5.6k. The VAE and SigLIP2 scores are averages across three random seeds. For MAE and DINOv2-B, we report the test accuracy from a single training run for each encoder.}
+    \label{tab:app-add-latent}
+  \end{minipage}
+\end{table}
+
+\gmlronly{\clearpage}
+\section{Multiplication}
+\label{app:mul}
+
+This section gives the details of the multiplication task of \cref{sec:mul}.
+Two-digit multiplication tests whether the recipe extends beyond addition.
+The middle digits of the product collect carries from several partial products, so the product is harder to compute than a sum.
+We render all 8,100 products of two two-digit numbers as in simple addition and split them by unordered operand pair into 7,291 training and 809 test questions.
+The DiT is trained on the VAE latent with the configuration of \cref{tab:app-setup}, for 11.3k steps in total\gfill{ in every run listed below}.
+
+\begin{table}[h]
+  \centering
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \caption{\textbf{Two-digit multiplication.} Test accuracy in percent of the DiT on the VAE latent, on all 809 test questions.\gfill{ The rows of this table are discussed one by one in the text below it.}}
+  \label{tab:app-mul}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    Target canvas & Blocks & Width & Shift & Accuracy (\%) \\
+    \midrule
+    Product only & 12 & 1152 & 15 & 34.9 \\
+    Product only & 24 & 1152 & 15 & 39.2 \\
+    Product only & 12 & 1536 & 15 & 38.4 \\
+    Product only & 24 & 1536 & 15 & 30.7 \\
+    Empty scratchpad & 12 & 1152 & 15 & 36.3 \\
+    Scratchpad & 12 & 1152 & 15 & 99.6 \\
+    Scratchpad & 12 & 1152 & 1 & 5.9 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+\input{sec/floats/mulcurves.tex}
+
+\Cref{tab:app-mul} shows that the model fails when it writes the product directly, and a deeper or a wider model does not change this.
+\Cref{fig:mul} shows that its answers are legible but wrong.
+The first and the last digit of the product are almost always right, and the errors sit in the middle digits, which collect carries from several partial products\gfill{, as explained in the main text}.
+
+We then add a scratchpad to the target canvas, two lines with the partial products between the question and the answer.
+The same model now writes both partial products and then the correct product for nearly every held-out question.
+The gain does not come from the layout, since a target with the same layout and two empty lines is no better than the direct one.
+\Cref{fig:app-mul-curves} shows that the scratchpad model also learns far earlier.
+The scratchpad still needs a suitable noise shift, and with shift 1 the model fails again\gfill{, as before in the main text}.
+
+\input{sec/X_coupling}

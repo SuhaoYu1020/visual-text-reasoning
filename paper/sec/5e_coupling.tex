@@ -1,0 +1,45 @@
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig/tiny_examples.pdf}
+  \caption{\textbf{Patch order in STARFlow.} After eight patches, raster order shows eight half letters and column order shows four whole letters. The three continuations share a prefix.}
+  \label{fig:tiny}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \begin{minipage}[t]{0.65\linewidth}\vspace{0pt}%
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.13}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+      \toprule
+      Model & Fluency (\%)\,$\uparrow$ & PPL\,$\downarrow$ \\
+      \midrule
+      DiT, shift 1 & 6.0 & 795.1 \\
+      DiT, shift 15 & 21.8 & 245.5 \\
+      AR DiT, noisy prefix & 51.5 & 72.4 \\
+      STARFlow, raster & 65.0 & 50.8 \\
+      STARFlow, by column & 89.0 & 15.2 \\
+      \midrule
+      Character-level LM & 90 & 18 \\
+      True Continuation & 99.5 & 9.0 \\
+      \bottomrule
+    \end{tabular*}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.317\linewidth}\vspace{1.2pt}%
+    \sidecaptionstyle
+    \caption{\textbf{Text continuation.}\\[4pt]
+      We score the image generators at 100k steps on 200 TinyStories prefixes.\\[4pt]
+      Fluency measures the share of sentences judged fluent. Perplexity (PPL) measures how predictable the continuation is given the prefix.}\label{tab:tiny}
+  \end{minipage}
+\end{table}
+
+Each line spans two patch rows (\cref{fig:tiny}). STARFlow sees half letters in raster order (65.0\% fluency) and whole letters in column order (89.0\%). In a separate comparison at 44.8k steps, STARFlow reaches 70.9\% fluency and coupling 1.6\% (\cref{tab:cf-tiny}).
+
+\paragraph{A shortcut shared with diffusion.}
+DiT can restore a visible digit before it learns to compute the sum (\cref{sec:h1}). Coupling can also exploit local clues. For $68+6=74$, seeing the bottom of the 4 may suffice to draw its top. Hiding the target from just the two blocks that read the question raises accuracy from 9\% to 100\% at 16.8k steps (\cref{tab:coupling}).
+
+At 16.8k, coupling draws legible numbers and gets all digits before the units digit right on 98\% of questions. The units digit is correct only 9\% of the time. In eight draws per question, coupling produces 5.78 distinct units digits on average. STARFlow always writes the correct one (\cref{app:coupling}).
+
+\paragraph{How STARFlow balances context and copying.}
+A single-layer NF learns a fixed image quickly, but independent patches cannot coordinate a random choice of font. Coupling can share that choice, yet a neighbor can reveal the answer. STARFlow uses earlier patches to maintain a font or continue a story. When it starts a digit, it cannot directly see the later strokes. This may explain its advantage when many outputs are valid.

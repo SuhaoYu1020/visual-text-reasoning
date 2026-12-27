@@ -1,0 +1,13 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.416\textwidth}\vspace{0pt}%
+    \includegraphics[width=\linewidth]{fig/mul_curves.pdf}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.552\textwidth}\vspace{2pt}%
+    \sidecaptionstyle
+    \caption{\textbf{Multiplication during training.}\\[6pt]
+    The curves compare four DiT models trained on the VAE latent, as listed in \cref{tab:app-mul}. All four use the network in \cref{tab:app-setup}. Each curve tracks the accuracy of the final answer over 11.3k training steps.\\[6pt]
+    With shift 15, the model that writes both partial products learns to multiply early. Leaving the scratchpad empty gives similar accuracy to writing the product alone. With shift 1, the scratchpad model rarely gets the product right.}
+    \label{fig:app-mul-curves}
+  \end{minipage}
+\end{figure}

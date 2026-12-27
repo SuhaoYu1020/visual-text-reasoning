@@ -1,0 +1,16 @@
+\begin{abstract}
+When a language model supplies the answer to a question, an image generator need only render it.
+Can the generator work out the answer itself?
+We study visual text reasoning as a proxy for broader visual reasoning tasks.
+Given only an image of a question, the model must generate an image containing a valid answer.
+With standard training, a diffusion model writes legible digits but gets only 2.8\% of two-digit sums right.
+We test three hypotheses about how an image generator learns to reason.
+First, a denoising objective can reward copying visible digits.
+Training more often where correct and incorrect answers yield different gradients raises accuracy to 99.9\%.
+Second, when fonts and positions vary, generalization tracks how well the representation separates answers.
+Accuracy on new questions rises from 9.3\% with the VAE to 86\% with SigLIP2.
+Third, the architecture determines which patches can inform each prediction.
+On stylized addition, two patchwise generators outperform a model that updates all patches at once.
+We extend the study to story continuation and multiplication. On rendered TinyStories, the autoregressive normalizing flow STARFlow reaches 65\% fluency in raster order and 89\% in column order, compared with 21.8\% for DiT.
+Finally, training the diffusion model to write partial products in the same image raises multiplication accuracy from 34.9\% to 99.6\%.
+\end{abstract}

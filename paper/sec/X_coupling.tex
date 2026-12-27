@@ -1,0 +1,57 @@
+\clearpage
+\section{Coupling Flow Controls}
+\label{app:coupling}
+\begingroup
+\setlength{\parskip}{4pt plus 1pt}
+\titlespacing*{\paragraph}{0pt}{0.55\baselineskip}{1em}
+\setlength{\intextsep}{9pt plus 2pt}
+
+\paragraph{Architecture.}
+The four flows in \cref{tab:coupling} have between 566M and 568M parameters.
+All maximize conditional log likelihood in the standardized $16\times16\times64$ VAE latent with target noise $\sigma=0.3$.
+In the coupling model, three shallow blocks of two layers each operate on the target alone.
+Two deep blocks of seven layers each also read the clean question.
+For one split $(x_A,x_B)$ of a block's input, the block leaves $x_A$ unchanged and transforms $x_B$ as
+\[
+  z_B = \bigl(x_B-\mu(x_A,c)\bigr)\oslash\sigma(x_A,c),
+\]
+where $c$ denotes the question in deep blocks and is absent in shallow blocks.
+Division is elementwise. In the deep-blind variant, the two deep blocks use $\mu(c)$ and $\sigma(c)$.
+The single-layer NF (conditional Gaussian) uses one 20-layer block to predict all means and scales from $c$.
+Sampling inverts the five coupling blocks in reverse order, followed by one denoising step.
+
+\paragraph{Matched checkpoints.}
+For the curves in \cref{fig:flow-learning}a,b, we train on batches of 64 with peak learning rates of $3\times10^{-4}$ for flows and $2\times10^{-4}$ for DiT.
+On simple addition, the conditional Gaussian reaches 97.5\% at 2.8k steps. Deep-blind coupling reaches 83.5\% at 11.2k, 96.5\% at 12.6k and 100\% at 14k.
+The original reaches 76.5\% at 25.2k and first reaches 100\% at 32.2k.
+With eight renderings per question, STARFlow scores 95.5\% on the 200-question subset and 95.7\% on all 1,000 test questions (\cref{tab:ar}).
+
+\begin{table}[htbp]
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    Model & Name consistency & Spelling & Fluency & Perplexity \\
+    \midrule
+    Coupling & 1.8\% & 62.9\% & 1.6\% & 1,696.6 \\
+    STARFlow & 58.9\% & 96.1\% & 70.9\% & 48.2 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{\textbf{TinyStories at 44.8k steps.} Both models use batches of 384. The coupling run ended at 48.3k steps. We report the 100k-step runs separately in \cref{tab:tiny}.}
+  \label{tab:cf-tiny}
+\end{table}
+
+\paragraph{Where does the coupling model fail?}
+At 16.8k, answer length is correct on 99\% of 200 test sums.
+When the input units digits sum to 9 or 10, the preceding output digits are correct 97.3\% of the time.
+On 200 training questions, only 12\% of units digits are correct. On the 40-question resampling set, 9.7\% of units digits are correct across eight draws per question. For independent uniform draws, the expected number of distinct digits is $10(1-0.9^8)\simeq5.70$.
+For a separate check on 12 questions, we render all ten possible units digits while fixing the rest of the answer.
+The true sum has the highest likelihood for one question under coupling and all twelve under STARFlow.
+
+\paragraph{Local likelihoods.}
+On 100 training images, the negative log likelihood above the noise floor at the units digit is 2.91 nats per token for coupling and 0.94 for STARFlow. At other answer digits these values are 0.79 and 0.46.
+Replacing the question with an unrelated one raises the coupling model's units-digit loss from 2.91 to 19.7 nats per token.
+The model is sensitive to the question.
+The mean log scale summed over blocks is similar for the units digit ($-1.156$) and other answer digits ($-1.183$). Why the units digit is learned last remains open.
+\endgroup
