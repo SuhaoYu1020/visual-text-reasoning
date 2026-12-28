@@ -68,11 +68,22 @@ function num(el,to,dec,ms,sign){
   chooser.add(new Option('Sections','',true,true));
   chooser.options[0].disabled=true;
   chooser.add(new Option('Top','#top'));
+  var extensions;
   links.forEach(function(a){
-    chooser.add(new Option(a.getAttribute('aria-label')||a.textContent,a.hash));
     var item=items.find(function(it){return it.a.hash===a.hash;});
+    var group=chooser, label=a.getAttribute('aria-label')||a.textContent;
+    if(item && item.el.closest('.extension-group')){
+      if(!extensions){
+        extensions=document.createElement('optgroup');
+        extensions.label=$('#extensions-title',rail).textContent;
+        chooser.appendChild(extensions);
+      }
+      group=extensions;
+      label=item.a.textContent.trim();
+    }
+    group.appendChild(new Option(label,a.hash));
     if(item) item.subs.forEach(function(sub){
-      chooser.add(new Option(sub.a.getAttribute('aria-label')||sub.a.textContent.trim(),sub.a.hash));
+      group.appendChild(new Option(sub.a.getAttribute('aria-label')||sub.a.textContent.trim(),sub.a.hash));
     });
   });
   chooser.addEventListener('change',function(){
@@ -858,7 +869,7 @@ function stepper(root,opt){
     }
   },RM?0.7:0);
 
-  // Bonus 2. The forward pass runs left to right. The image loss runs back through
+  // Extension 2. The forward pass runs left to right. The image loss runs back through
   // DiT and, when they are there, on to the condition layers.
   var lossPath=$('[data-loss-path]');
   if(lossPath){

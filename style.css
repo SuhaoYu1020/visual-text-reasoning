@@ -1055,7 +1055,7 @@ body::before{background:#efede8}
   .flow .path-arrow{margin-top:7cqw}
 }
 
-/* Three insights and three bonus experiments. */
+/* Three insights and three extensions. */
 .insight-intro .lede{max-width:78ch}
 .insight-questions{margin:18px 0 0;font-size:clamp(16px,1.45vw,18px);line-height:1.44;color:var(--ink2)}
 .insight-questions>div{display:grid;grid-template-columns:9em minmax(0,1fr);column-gap:16px;padding:10px 0;border-top:1px solid var(--line)}
@@ -1071,12 +1071,13 @@ body::before{background:#efede8}
 .lab-tabs button[aria-selected="true"]{background:var(--teal);color:white}
 .lab-tabs button:not([aria-selected="true"]):hover{background:#d4e5df;color:var(--deep)}
 .lab-tabs button:focus-visible{outline-offset:-4px;outline-color:var(--ink)}
-.lab-tabs .bonus-tab{background:#e3dff0;color:#51437c}
-.lab-tabs .bonus-tab:not([aria-selected="true"]):hover{background:#d6cdeb;color:#412a76}
-.lab-tabs .bonus-tab[aria-selected="true"],.bonus-study .eyebrow.tag{background:var(--vio);color:white}
-.bonus-panel .lab-intro a,.bonus-link>a span,.bonus-link.cur>a,.bonus-study .dim{color:#6343ae}
-.bonus-link>a{gap:5px}
-.bonus-link>a span{font:600 12px var(--sans)}
+.lab-tabs .extension-tab{background:#e3dff0;color:#51437c}
+.lab-tabs .extension-tab:not([aria-selected="true"]):hover{background:#d6cdeb;color:#412a76}
+.lab-tabs .extension-tab[aria-selected="true"],.extension-study .eyebrow.tag{background:var(--vio);color:white}
+.extension-panel .lab-intro a,.extension-link>a span,.extension-link.cur>a,.extension-study .dim{color:#6343ae}
+.extension-group{margin-block:6px}
+#extensions-title{padding:8px 4px 4px 38px;font-size:14px;line-height:1.4;font-weight:600;letter-spacing:-.01em;color:#6343ae}
+.extension-link>a span{font-weight:600}
 .lab-panel:not([hidden]){display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.15fr);padding:clamp(22px,3.3vw,44px);gap:clamp(24px,3vw,44px);align-items:center}
 .lab-intro h3{font-size:clamp(26px,2.65vw,35px);letter-spacing:-.04em;font-weight:600;line-height:1.1;text-wrap:balance}
 .lab-intro p{margin-top:16px}
@@ -1166,7 +1167,7 @@ body::before{background:#efede8}
   .vectors p{font-size:13px}
 }
 
-/* Bonus comparisons */
+/* Extension comparisons */
 .score-rows{display:grid;gap:12px}
 .score-rows>div{display:grid;gap:6px;align-items:center;grid-template-columns:1fr auto;font-size:clamp(14px,4cqw,17px);font-weight:500;line-height:1.2}
 .score-rows i{grid-column:1/-1;border-radius:3px;height:10px;background:#dcdad3;overflow:hidden}
@@ -1191,7 +1192,7 @@ body::before{background:#efede8}
   .lab-tabs{grid-template-columns:27fr 23fr 16fr 34fr;gap:1px;background:#d3d0c9}
   .lab-tabs button{font-size:clamp(12px,3.4vw,18px);background:#e7e4df;padding-block:10px}
   .lab-tabs button:nth-child(2){grid-column:2/4}
-  .lab-tabs .bonus-tab{grid-column:span 2;scroll-margin-top:calc(130px + env(safe-area-inset-top,0px))}
+  .lab-tabs .extension-tab{grid-column:span 2;scroll-margin-top:calc(130px + env(safe-area-inset-top,0px))}
   .lab-tabs button span{font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -1219,7 +1220,7 @@ body::before{background:#efede8}
   .factor-example:not([hidden]){grid-template-columns:1fr}
 }
 
-/* Bonus 1. Compare target visibility and accuracy at matched training steps. */
+/* Extension 1. Compare target visibility and accuracy at matched training steps. */
 .nf-jump,.nf-study a{color:#6242a8;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .nf-jump{display:inline-block;margin-top:14px;font-size:16px}
 .nf-study{border-top:1px solid var(--line);padding-top:clamp(30px,4vw,44px)}
@@ -1288,7 +1289,7 @@ body::before{background:#efede8}
 .rn.dragging .msc{filter:drop-shadow(0 3px 2px #07544747)}
 .rn.dragging .ri>a{transition:none;color:var(--ink2);font-weight:500}
 .rn.dragging .ri.drag-target>a{color:var(--teal);font-weight:600;background:#067a6910;border-radius:7px}
-.rn.dragging .ri.bonus-link.drag-target>a{color:#6343ae;background:#6343ae12}
+.rn.dragging .ri.extension-link.drag-target>a{color:#6343ae;background:#6343ae12}
 @media(prefers-reduced-motion:reduce){.rn .rm,.rn .rm .msc{transition:none}}
 
 #s-order{max-width:34ch}
@@ -1708,8 +1709,8 @@ body::before{background:#efede8}
 .lab-panel .experiment [data-play]{font-size:13px;padding:7px 10px;min-height:34px;min-width:76px}
 .lab-panel .experiment [data-play]::before{border-block-width:4px;border-left-width:7px}
 .lab-panel .experiment [data-play].playing::before{border-block:0;border-inline:3px solid currentColor}
-.bonus-panel .experiment [data-play],.pipeline .mode-select [aria-pressed=true]{background:#6343ae;color:white}
-.bonus-panel .experiment [data-play]:hover,.pipeline .mode-select [aria-pressed=true]:hover{background:#503695}
+.extension-panel .experiment [data-play],.pipeline .mode-select [aria-pressed=true]{background:#6343ae;color:white}
+.extension-panel .experiment [data-play]:hover,.pipeline .mode-select [aria-pressed=true]:hover{background:#503695}
 .pipeline{gap:10px;justify-content:flex-start}
 .path-caption{display:flex;justify-content:space-between;gap:3px 9px;align-items:baseline;font-size:clamp(13px,4cqw,17px);line-height:1.35;flex-wrap:wrap;color:var(--ink)}
 .path-caption strong{font-weight:600}
@@ -1972,21 +1973,29 @@ body::before{background:#efede8}
   #s3-tasks .task-comparison{font-size:clamp(10px,3vw,14px)}
 }
 
-/* both-low */
-.both-low .share-read{font-size:clamp(16px,1.45vw,18px);line-height:1.5;color:var(--ink2);max-width:76ch;margin:0}
-.both-low .share-read strong{color:var(--ink);font-weight:600}
-.both-low .both-key{margin:20px 0 22px}
+/* The two gradient probes share scales and chart layout across encoders. */
+.gradient-ref{color:#614799;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.both-low .share-read{font-size:clamp(16px,1.45vw,18px);line-height:1.5;color:var(--ink2);margin:18px 0 0}
+.both-low strong{color:var(--ink);font-weight:600}
+.both-low .both-key{margin:14px 0 8px;gap:6px 16px}
 .both-low .line-key.both-key span:first-child::before{border-top:3px dashed #d2570f}
 .both-low .line-key.both-key span+span::before{border-top:3px solid #6744a4}
-.both-low .objective-grid{align-items:start}
-.both-low .objective-grid h4{margin-bottom:6px}
-.both-low .share-head{margin:16px 0 0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.3}
-.both-low .learning.share{margin:4px 0 0}
-.both-low .share-ax{margin:2px 0 14px;text-align:center;font-size:14px;font-weight:500;color:var(--ink2)}
-@media(max-width:760px){.both-low .objective-grid{grid-template-columns:minmax(0,1fr);gap:34px}}
-/* both-low end */
+.gradient-shift{align-items:start;gap:clamp(20px,3vw,42px)}
+.gradient-shift h4{font-size:clamp(16px,1.45vw,18px);letter-spacing:-.018em}
+.gradient-shift .learning.share{margin:6px 0 0}
+.gradient-shift .share+h4{margin-top:14px}
+.gradient-shift .band-label,.gradient-shift .share-ax{text-align:center;font-size:14px;font-weight:500;color:var(--ink2)}
+.gradient-shift .share-ax{margin:3px 0 0}
+.gradient-shift .band-label{margin:14px 0 0}
+.gradient-shift .band-label strong{display:inline-block;background:#f7e6c2;border-radius:4px;padding:2px 6px;margin-left:4px}
+.both-low .graph-foot{border-top:1px solid var(--studyline);padding-top:12px;margin-top:14px}
+@media(max-width:760px){
+  .gradient-shift{grid-template-columns:minmax(0,1fr);gap:24px}
+  .gradient-shift>div{width:100%;max-width:540px;margin-inline:auto}
+  .gradient-shift .learning.share{margin-inline:auto}
+}
 
-/* Bonus 2: condition layers in front of DiT, compared with DiT alone. */
+/* Extension 2. condition layers in front of DiT, compared with DiT alone. */
 .lab-tabs{grid-template-columns:.92fr 1.2fr 1.08fr 1.24fr 1.28fr 1.38fr}
 .lab-tabs button{font-size:clamp(15px,1.4vw,18px)}
 .loss-path .diff-route>path.back{stroke:#bc4f13;stroke-dasharray:5 5}
@@ -2021,9 +2030,9 @@ body::before{background:#efede8}
 .cl-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));white-space:nowrap;margin-top:2px;text-align:center;font-size:15px;font-weight:500;color:var(--ink2)}
 @media(max-width:760px){
   .lab-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .lab-tabs button,.lab-tabs .bonus-tab,.lab-tabs button:nth-child(2){grid-column:span 2;font-size:clamp(12px,3.35vw,18px)}
+  .lab-tabs button,.lab-tabs .extension-tab,.lab-tabs button:nth-child(2){grid-column:span 2;font-size:clamp(12px,3.35vw,18px)}
   .cl-flows{grid-template-columns:minmax(0,1fr)}
   .cl-flows p{gap:6px}.cl-flows span{padding:7px 9px;font-size:15px}.cl-flows .q{padding-inline:0}
   .cl-study .learning text{font-size:32px}.cl-study .learning .end{font-size:36px}
 }
-/* Bonus 2 end */
+/* Extension 2 end */

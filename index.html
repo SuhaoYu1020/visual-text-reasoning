@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Who computes the answer in a generated image? Explore three insights about visual text reasoning and three bonus experiments with STARFlow, condition layers and visual scratchpads.">
+<meta name="description" content="Who computes the answer in a generated image? Explore three insights about visual text reasoning and three extensions with STARFlow, condition layers and visual scratchpads.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can Image Generators Learn Visual Text Reasoning?">
-<meta property="og:description" content="Who computes the answer in a generated image? Explore three insights about visual text reasoning and three bonus experiments with STARFlow, condition layers and visual scratchpads.">
+<meta property="og:description" content="Who computes the answer in a generated image? Explore three insights about visual text reasoning and three extensions with STARFlow, condition layers and visual scratchpads.">
 <meta property="og:url" content="https://suhaoyu1020.github.io/visual-text-reasoning/">
 <title>Can Image Generators Learn Visual Text Reasoning?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,9 +30,9 @@
       <a href="#objective" aria-label="Insight 1 · Objective">Objective</a>
       <a href="#representation" aria-label="Insight 2 · Representation">Representation</a>
       <a href="#architecture" aria-label="Insight 3 · Factorization">Factorization</a>
-      <a href="#order" aria-label="Bonus 1 · Beyond Diffusion">Beyond Diffusion</a>
-      <a href="#condition-layers" aria-label="Bonus 2 · Condition Layers">Condition Layers</a>
-      <a href="#bonus" aria-label="Bonus 3 · Visual Scratchpads">Visual Scratchpads</a>
+      <a href="#order" aria-label="Extension 1 · Beyond Diffusion">Beyond Diffusion</a>
+      <a href="#condition-layers" aria-label="Extension 2 · Condition Layers">Condition Layers</a>
+      <a href="#bonus" aria-label="Extension 3 · Visual Scratchpads">Visual Scratchpads</a>
       <a href="#takeaways">Takeaways</a>
     </nav>
   </div>
@@ -155,7 +155,7 @@
 
 <section class="sec cut pg" id="parts">
   <div class="w">
-    <p class="eyebrow rv">Three insights and three bonus experiments</p>
+    <p class="eyebrow rv">Three insights and three extensions</p>
     <h2 class="hx rv">What helps a generator <span class="dim">learn to reason?</span></h2>
     <div class="insight-intro rv">
       <p class="lede">These tasks reveal different ways a generator can go wrong. It can draw the wrong sum, blend two styles or write a sentence that makes no sense. Where do these errors come from?</p>
@@ -167,20 +167,20 @@
       </dl>
     </div>
     <div class="lab rv">
-      <div role="tablist" aria-label="Three insights and three bonus experiments" class="lab-tabs">
+      <div role="tablist" aria-label="Three insights and three extensions" class="lab-tabs">
         <button type="button" role="tab" id="tab-h1" aria-selected="true" aria-controls="lab-h1"><span>Insight 1</span> Objective</button>
         <button type="button" role="tab" id="tab-h2" aria-selected="false" aria-controls="lab-h2" tabindex="-1"><span>Insight 2</span> Representation</button>
         <button type="button" role="tab" id="tab-h3" aria-selected="false" aria-controls="lab-h3" tabindex="-1"><span>Insight 3</span> Factorization</button>
-        <button type="button" role="tab" id="tab-b1" class="bonus-tab" aria-selected="false" aria-controls="lab-b1" tabindex="-1"><span>Bonus 1</span> Beyond Diffusion</button>
-        <button type="button" role="tab" id="tab-b2" class="bonus-tab" aria-selected="false" aria-controls="lab-b2" tabindex="-1"><span>Bonus 2</span> Condition Layers</button>
-        <button type="button" role="tab" id="tab-b3" class="bonus-tab" aria-selected="false" aria-controls="lab-b3" tabindex="-1"><span>Bonus 3</span> Visual Scratchpads</button>
+        <button type="button" role="tab" id="tab-b1" class="extension-tab" aria-selected="false" aria-controls="lab-b1" tabindex="-1"><span>Extension 1</span> Beyond Diffusion</button>
+        <button type="button" role="tab" id="tab-b2" class="extension-tab" aria-selected="false" aria-controls="lab-b2" tabindex="-1"><span>Extension 2</span> Condition Layers</button>
+        <button type="button" role="tab" id="tab-b3" class="extension-tab" aria-selected="false" aria-controls="lab-b3" tabindex="-1"><span>Extension 3</span> Visual Scratchpads</button>
       </div>
       <div id="lab-h1" role="tabpanel" aria-labelledby="tab-h1" class="lab-panel">
         <div class="lab-intro">
           <h3>Learn where the gradients differ</h3>
           <p>Keep the question and noise fixed, then replace the correct sum with a wrong one. <strong>Lower gradient similarity</strong> means the model’s update depends more on which answer it sees.</p>
           <p><strong>One font.</strong> Shift 1 samples most densely around σ = 0.5, where the two gradients almost coincide. Shift 15 concentrates training at high noise, where they differ most.</p>
-          <p><strong>Eight styles.</strong> Near pure noise the gradients become similar again. Shift 3 gives DiT more practice at intermediate noise than shift 15 does.</p>
+          <p><strong>Eight styles.</strong> DiT must also learn the handwriting. At intermediate noise, the gradient responds to changes in both the answer and the style. Shift 3 samples this range most often.</p>
           <a href="#objective">Explore insight 1 <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="experiment where-fig">
@@ -199,7 +199,7 @@
       <div id="lab-h2" role="tabpanel" aria-labelledby="tab-h2" class="lab-panel" hidden>
         <div class="lab-intro">
           <h3>Can the model tell 73 from 74?</h3>
-          <p>The sum of 41 and 32 is always 73. Changing the font or angle can make two images of 73 look less alike than a 73 and a 74. We test which image encoder keeps the answers distinct.</p>
+          <p>The sum of 41 and 32 is always 73. Changing the font or angle can make two images of 73 look less alike than a 73 and a 74. We test which encoders keep the answers distinct and how each representation affects the choice of noise schedule.</p>
           <a href="#representation">Explore insight 2 <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="experiment groups-test">
@@ -228,7 +228,7 @@
           <div class="scrub"><button type="button" class="demo-control" data-play>Play</button><input id="patch-count" type="range" min="0" max="14" step="1" value="12" aria-label="Progress of the illustrated generation"><button type="button" class="seek" data-focus>Focus on 3</button></div>
         </figure>
       </div>
-      <div id="lab-b1" role="tabpanel" aria-labelledby="tab-b1" class="lab-panel bonus-panel" hidden>
+      <div id="lab-b1" role="tabpanel" aria-labelledby="tab-b1" class="lab-panel extension-panel" hidden>
         <div class="lab-intro">
           <h3>Diffusion vs. normalizing flows</h3>
           <p>For 41 + 12, DiT turns noise into an image of 53 by applying the same network 24 times. A normalizing flow (NF) learns to turn images into noise, then runs its blocks in reverse to draw the answer.</p>
@@ -261,7 +261,7 @@
           <div class="flow-key"><span data-flow-context></span><span>Updating</span><span data-flow-pending>Pending</span></div>
         </figure>
       </div>
-      <div id="lab-b2" role="tabpanel" aria-labelledby="tab-b2" class="lab-panel bonus-panel" hidden>
+      <div id="lab-b2" role="tabpanel" aria-labelledby="tab-b2" class="lab-panel extension-panel" hidden>
         <div class="lab-intro">
           <h3>Extra layers that read the question</h3>
           <p>Twelve transformer layers read the question first. They pass what they find to DiT, which draws the answer.</p>
@@ -292,7 +292,7 @@
           <div class="path-caption"><strong>Unseen sums, 450k steps</strong><span data-unseen-score>98.1% right</span></div>
         </figure>
       </div>
-      <div id="lab-b3" role="tabpanel" aria-labelledby="tab-b3" class="lab-panel bonus-panel" hidden>
+      <div id="lab-b3" role="tabpanel" aria-labelledby="tab-b3" class="lab-panel extension-panel" hidden>
         <div class="lab-intro">
           <h3>A scratchpad inside the image</h3>
           <p>So far, the model only draws the answer. What if we also train it to draw the steps that lead to that answer?</p>
@@ -433,28 +433,29 @@
       </div>
       <p class="graph-foot">We compare the single-font model trained with uniform noise at 9.8k steps and the stylized model trained with shift 3 at 22.4k steps. See <a href="paper.pdf#page=9" target="_blank" rel="noopener">Fig. 5</a> and <a href="paper.pdf#page=11" target="_blank" rel="noopener">Fig. 8</a>.</p>
     </figure>
-    <!-- both-low:start -->
     <h3 class="result-head" id="both-low">Which shift fits eight styles?</h3>
-    <p class="lede">In the chart above, shift 1 looks like a good choice. <strong>72% of its training samples</strong> fall between 0.3 and 0.8, where the stylized line is low. Yet it gets only 2.8% of stylized sums right. With eight styles, DiT has a second job: <strong>learn the handwriting</strong>.</p>
+    <p class="lede">With shift 1, <strong>72% of training samples</strong> fall between σ = 0.3 and 0.8, where changing the answer affects the gradient. Yet DiT gets only 2.8% of stylized sums right. The first test tells us little about how DiT learns <strong>handwriting</strong>.</p>
+    <p class="lede">We keep the VAE fixed and compare gradients twice. First we change only the answer. Then we keep the answer and change only the handwriting. Where both similarities are low, the update depends on <strong>both the sum and its style</strong>.</p>
     <figure class="result-panel both-low">
-      <figcaption>Look for noise where both lines are low <small>Stylized addition</small></figcaption>
-      <p class="share-read">We now compare gradients twice. First we change <strong>only the answer</strong>. Then we change <strong>only the handwriting</strong>. A good shift trains often where both similarities are low.</p>
-      <div class="line-key both-key"><span>Change only the handwriting</span><span>Change only the answer</span></div>
-      <div class="pair-grid objective-grid">
-        <div><h4>VAE</h4><svg class="learning" viewBox="0 0 410 220" role="img" aria-label="VAE. Gradient similarity against noise level, for changing only the answer and changing only the handwriting. Both are low between 0.7 and 0.8."><title>VAE. Gradient similarity against noise level, for changing only the answer and changing only the handwriting. Both are low between 0.7 and 0.8.</title><rect data-band x="285.6" y="15" width="34.8" height="162" fill="#f3d9a0" fill-opacity=".62"/><path d="M42,177.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="181.6" class="tick" text-anchor="end">0</text><path d="M42,96.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="100.6" class="tick" text-anchor="end">0.5</text><path d="M42,15.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="19.6" class="tick" text-anchor="end">1</text><path d="M42.0,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196" class="tick" text-anchor="middle">0</text><path d="M111.6,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="111.6" y="196" class="tick" text-anchor="middle">0.2</text><path d="M181.2,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="181.2" y="196" class="tick" text-anchor="middle">0.4</text><path d="M250.8,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="250.8" y="196" class="tick" text-anchor="middle">0.6</text><path d="M320.4,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="320.4" y="196" class="tick" text-anchor="middle">0.8</text><path d="M390.0,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196" class="tick" text-anchor="middle">1</text><text x="216" y="217" class="tick" text-anchor="middle">Noise level (σ)</text><path data-line="font" fill="none" stroke="#d2570f" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" d="M76.8,20.9 L111.6,23.6 L146.4,31.2 L181.2,34.3 L216.0,48.7 L250.8,70.9 L268.2,94.5 L285.6,106.4 L303.0,131.2 L320.4,144.3 L337.8,147.1 L355.2,147.3 L372.6,151.6 L390.0,101.5"/><path data-line="answer" fill="none" stroke="#6744a4" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" d="M76.8,19.0 L111.6,33.4 L146.4,51.2 L181.2,68.6 L216.0,103.9 L250.8,121.2 L268.2,125.1 L285.6,126.1 L303.0,118.7 L320.4,99.9 L337.8,69.0 L355.2,42.2 L372.6,25.7 L390.0,19.5"/></svg>
-          <p class="share-head">Training samples in the shaded range (%)</p><svg class="learning share" viewBox="0 0 410 100" role="img" aria-label="Training samples in the shaded range, shifts 1 to 15: 12%, 19%, 21%, 20%, 19%, 17%, 15%, 14%, 12%, 11%, 10%, 9%, 8%, 7%, 6%"><title>Training samples in the shaded range, shifts 1 to 15: 12%, 19%, 21%, 20%, 19%, 17%, 15%, 14%, 12%, 11%, 10%, 9%, 8%, 7%, 6%</title><path d="M42,78 H390" stroke="#9ea4af" stroke-width="1"/><rect x="45.4" y="64.1" width="16.5" height="13.9" rx="2.5" fill="#ac4e20"/><text x="53.6" y="58.1" class="tick" text-anchor="middle">12</text><text x="53.6" y="96" class="tick" text-anchor="middle">1</text><rect x="68.5" y="54.6" width="16.5" height="23.4" rx="2.5" fill="#7da89f"/><rect x="91.8" y="52.5" width="16.5" height="25.5" rx="2.5" fill="#7da89f"/><text x="100.0" y="46.5" class="tick" text-anchor="middle">21</text><text x="100.0" y="96" class="tick" text-anchor="middle">3</text><rect x="114.9" y="53.4" width="16.5" height="24.6" rx="2.5" fill="#7da89f"/><rect x="138.2" y="55.4" width="16.5" height="22.6" rx="2.5" fill="#7da89f"/><text x="146.4" y="96" class="tick" text-anchor="middle">5</text><rect x="161.3" y="57.6" width="16.5" height="20.4" rx="2.5" fill="#7da89f"/><rect x="184.5" y="59.8" width="16.5" height="18.2" rx="2.5" fill="#7da89f"/><text x="192.8" y="96" class="tick" text-anchor="middle">7</text><rect x="207.8" y="61.8" width="16.5" height="16.2" rx="2.5" fill="#7da89f"/><rect x="230.9" y="63.6" width="16.5" height="14.4" rx="2.5" fill="#7da89f"/><text x="239.2" y="96" class="tick" text-anchor="middle">9</text><rect x="254.1" y="65.2" width="16.5" height="12.8" rx="2.5" fill="#7da89f"/><rect x="277.4" y="66.6" width="16.5" height="11.4" rx="2.5" fill="#7da89f"/><text x="285.6" y="96" class="tick" text-anchor="middle">11</text><rect x="300.6" y="67.8" width="16.5" height="10.2" rx="2.5" fill="#7da89f"/><rect x="323.8" y="68.8" width="16.5" height="9.2" rx="2.5" fill="#7da89f"/><text x="332.0" y="96" class="tick" text-anchor="middle">13</text><rect x="346.9" y="69.8" width="16.5" height="8.3" rx="2.5" fill="#7da89f"/><rect x="370.2" y="70.6" width="16.5" height="7.4" rx="2.5" fill="#7da89f"/><text x="378.4" y="64.6" class="tick" text-anchor="middle">6</text><text x="378.4" y="96" class="tick" text-anchor="middle">15</text></svg>
-          <p class="share-head">Test accuracy (%)</p><svg class="learning share" viewBox="0 0 410 100" role="img" aria-label="Test accuracy, shifts 1 to 15: 2.8%, 75.9%, 85.7%, 81.0%, 74.9%, 79.7%, 77.8%, 72.5%, 72.2%, 65.9%, 65.0%, 64.5%, 50.8%, 63.5%, 57.1%"><title>Test accuracy, shifts 1 to 15: 2.8%, 75.9%, 85.7%, 81.0%, 74.9%, 79.7%, 77.8%, 72.5%, 72.2%, 65.9%, 65.0%, 64.5%, 50.8%, 63.5%, 57.1%</title><path d="M42,78 H390" stroke="#9ea4af" stroke-width="1"/><rect x="45.4" y="76.3" width="16.5" height="1.7" rx="2.5" fill="#ac4e20"/><text x="53.6" y="70.3" class="tick" text-anchor="middle">2.8</text><text x="53.6" y="96" class="tick" text-anchor="middle">1</text><rect x="68.5" y="32.5" width="16.5" height="45.5" rx="2.5" fill="#7da89f"/><rect x="91.8" y="26.6" width="16.5" height="51.4" rx="2.5" fill="#7da89f"/><text x="100.0" y="20.6" class="tick" text-anchor="middle">85.7</text><text x="100.0" y="96" class="tick" text-anchor="middle">3</text><rect x="114.9" y="29.4" width="16.5" height="48.6" rx="2.5" fill="#7da89f"/><rect x="138.2" y="33.1" width="16.5" height="44.9" rx="2.5" fill="#7da89f"/><text x="146.4" y="96" class="tick" text-anchor="middle">5</text><rect x="161.3" y="30.2" width="16.5" height="47.8" rx="2.5" fill="#7da89f"/><rect x="184.5" y="31.3" width="16.5" height="46.7" rx="2.5" fill="#7da89f"/><text x="192.8" y="96" class="tick" text-anchor="middle">7</text><rect x="207.8" y="34.5" width="16.5" height="43.5" rx="2.5" fill="#7da89f"/><rect x="230.9" y="34.7" width="16.5" height="43.3" rx="2.5" fill="#7da89f"/><text x="239.2" y="96" class="tick" text-anchor="middle">9</text><rect x="254.1" y="38.5" width="16.5" height="39.5" rx="2.5" fill="#7da89f"/><rect x="277.4" y="39.0" width="16.5" height="39.0" rx="2.5" fill="#7da89f"/><text x="285.6" y="96" class="tick" text-anchor="middle">11</text><rect x="300.6" y="39.3" width="16.5" height="38.7" rx="2.5" fill="#7da89f"/><rect x="323.8" y="47.5" width="16.5" height="30.5" rx="2.5" fill="#7da89f"/><text x="332.0" y="96" class="tick" text-anchor="middle">13</text><rect x="346.9" y="39.9" width="16.5" height="38.1" rx="2.5" fill="#7da89f"/><rect x="370.2" y="43.7" width="16.5" height="34.3" rx="2.5" fill="#7da89f"/><text x="378.4" y="37.7" class="tick" text-anchor="middle">57.1</text><text x="378.4" y="96" class="tick" text-anchor="middle">15</text></svg>
+      <figcaption>Answer and handwriting gradients <small>VAE · Eight styles</small></figcaption>
+      <div class="pair-grid gradient-shift">
+        <div>
+          <h4>Gradient similarity</h4>
+          <div class="line-key both-key"><span>Handwriting only</span><span>Answer only</span></div>
+          <svg class="learning" viewBox="0 0 410 220" role="img" aria-label="VAE. Gradient similarity against noise level, for changing only the answer and changing only the handwriting. Both are low between 0.7 and 0.8."><title>VAE. Gradient similarity against noise level, for changing only the answer and changing only the handwriting. Both are low between 0.7 and 0.8.</title><rect data-band x="285.6" y="15" width="34.8" height="162" fill="#f3d9a0" fill-opacity=".62"/><path d="M42,177.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="181.6" class="tick" text-anchor="end">0</text><path d="M42,96.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="100.6" class="tick" text-anchor="end">0.5</text><path d="M42,15.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="19.6" class="tick" text-anchor="end">1</text><path d="M42.0,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196" class="tick" text-anchor="middle">0</text><path d="M111.6,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="111.6" y="196" class="tick" text-anchor="middle">0.2</text><path d="M181.2,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="181.2" y="196" class="tick" text-anchor="middle">0.4</text><path d="M250.8,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="250.8" y="196" class="tick" text-anchor="middle">0.6</text><path d="M320.4,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="320.4" y="196" class="tick" text-anchor="middle">0.8</text><path d="M390.0,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196" class="tick" text-anchor="middle">1</text><text x="216" y="217" class="tick" text-anchor="middle">Noise level (σ)</text><path data-line="font" fill="none" stroke="#d2570f" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" d="M76.8,20.9 L111.6,23.6 L146.4,31.2 L181.2,34.3 L216.0,48.7 L250.8,70.9 L268.2,94.5 L285.6,106.4 L303.0,131.2 L320.4,144.3 L337.8,147.1 L355.2,147.3 L372.6,151.6 L390.0,101.5"/><path data-line="answer" fill="none" stroke="#6744a4" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" d="M76.8,19.0 L111.6,33.4 L146.4,51.2 L181.2,68.6 L216.0,103.9 L250.8,121.2 L268.2,125.1 L285.6,126.1 L303.0,118.7 L320.4,99.9 L337.8,69.0 L355.2,42.2 L372.6,25.7 L390.0,19.5"/></svg>
+          <p class="band-label">Shaded range <strong>σ = 0.70–0.80</strong></p>
+        </div>
+        <div>
+          <h4>Training samples in the shaded range (%)</h4>
+          <svg class="learning share" viewBox="0 0 410 100" role="img" aria-label="Training samples in the shaded range, shifts 1 to 15: 12%, 19%, 21%, 20%, 19%, 17%, 15%, 14%, 12%, 11%, 10%, 9%, 8%, 7%, 6%"><title>Training samples in the shaded range, shifts 1 to 15: 12%, 19%, 21%, 20%, 19%, 17%, 15%, 14%, 12%, 11%, 10%, 9%, 8%, 7%, 6%</title><path d="M42,78 H390" stroke="#9ea4af" stroke-width="1"/><rect x="45.4" y="64.1" width="16.5" height="13.9" rx="2.5" fill="#ac4e20"/><text x="53.6" y="58.1" class="tick" text-anchor="middle">12</text><text x="53.6" y="96" class="tick" text-anchor="middle">1</text><rect x="68.5" y="54.6" width="16.5" height="23.4" rx="2.5" fill="#7da89f"/><rect x="91.8" y="52.5" width="16.5" height="25.5" rx="2.5" fill="#7da89f"/><text x="100.0" y="46.5" class="tick" text-anchor="middle">21</text><text x="100.0" y="96" class="tick" text-anchor="middle">3</text><rect x="114.9" y="53.4" width="16.5" height="24.6" rx="2.5" fill="#7da89f"/><rect x="138.2" y="55.4" width="16.5" height="22.6" rx="2.5" fill="#7da89f"/><text x="146.4" y="96" class="tick" text-anchor="middle">5</text><rect x="161.3" y="57.6" width="16.5" height="20.4" rx="2.5" fill="#7da89f"/><rect x="184.5" y="59.8" width="16.5" height="18.2" rx="2.5" fill="#7da89f"/><text x="192.8" y="96" class="tick" text-anchor="middle">7</text><rect x="207.8" y="61.8" width="16.5" height="16.2" rx="2.5" fill="#7da89f"/><rect x="230.9" y="63.6" width="16.5" height="14.4" rx="2.5" fill="#7da89f"/><text x="239.2" y="96" class="tick" text-anchor="middle">9</text><rect x="254.1" y="65.2" width="16.5" height="12.8" rx="2.5" fill="#7da89f"/><rect x="277.4" y="66.6" width="16.5" height="11.4" rx="2.5" fill="#7da89f"/><text x="285.6" y="96" class="tick" text-anchor="middle">11</text><rect x="300.6" y="67.8" width="16.5" height="10.2" rx="2.5" fill="#7da89f"/><rect x="323.8" y="68.8" width="16.5" height="9.2" rx="2.5" fill="#7da89f"/><text x="332.0" y="96" class="tick" text-anchor="middle">13</text><rect x="346.9" y="69.8" width="16.5" height="8.3" rx="2.5" fill="#7da89f"/><rect x="370.2" y="70.6" width="16.5" height="7.4" rx="2.5" fill="#7da89f"/><text x="378.4" y="64.6" class="tick" text-anchor="middle">6</text><text x="378.4" y="96" class="tick" text-anchor="middle">15</text></svg>
+          <h4>Test accuracy (%)</h4>
+          <svg class="learning share" viewBox="0 0 410 100" role="img" aria-label="Test accuracy, shifts 1 to 15: 2.8%, 75.9%, 85.7%, 81.0%, 74.9%, 79.7%, 77.8%, 72.5%, 72.2%, 65.9%, 65.0%, 64.5%, 50.8%, 63.5%, 57.1%"><title>Test accuracy, shifts 1 to 15: 2.8%, 75.9%, 85.7%, 81.0%, 74.9%, 79.7%, 77.8%, 72.5%, 72.2%, 65.9%, 65.0%, 64.5%, 50.8%, 63.5%, 57.1%</title><path d="M42,78 H390" stroke="#9ea4af" stroke-width="1"/><rect x="45.4" y="76.3" width="16.5" height="1.7" rx="2.5" fill="#ac4e20"/><text x="53.6" y="70.3" class="tick" text-anchor="middle">2.8</text><text x="53.6" y="96" class="tick" text-anchor="middle">1</text><rect x="68.5" y="32.5" width="16.5" height="45.5" rx="2.5" fill="#7da89f"/><rect x="91.8" y="26.6" width="16.5" height="51.4" rx="2.5" fill="#7da89f"/><text x="100.0" y="20.6" class="tick" text-anchor="middle">85.7</text><text x="100.0" y="96" class="tick" text-anchor="middle">3</text><rect x="114.9" y="29.4" width="16.5" height="48.6" rx="2.5" fill="#7da89f"/><rect x="138.2" y="33.1" width="16.5" height="44.9" rx="2.5" fill="#7da89f"/><text x="146.4" y="96" class="tick" text-anchor="middle">5</text><rect x="161.3" y="30.2" width="16.5" height="47.8" rx="2.5" fill="#7da89f"/><rect x="184.5" y="31.3" width="16.5" height="46.7" rx="2.5" fill="#7da89f"/><text x="192.8" y="96" class="tick" text-anchor="middle">7</text><rect x="207.8" y="34.5" width="16.5" height="43.5" rx="2.5" fill="#7da89f"/><rect x="230.9" y="34.7" width="16.5" height="43.3" rx="2.5" fill="#7da89f"/><text x="239.2" y="96" class="tick" text-anchor="middle">9</text><rect x="254.1" y="38.5" width="16.5" height="39.5" rx="2.5" fill="#7da89f"/><rect x="277.4" y="39.0" width="16.5" height="39.0" rx="2.5" fill="#7da89f"/><text x="285.6" y="96" class="tick" text-anchor="middle">11</text><rect x="300.6" y="39.3" width="16.5" height="38.7" rx="2.5" fill="#7da89f"/><rect x="323.8" y="47.5" width="16.5" height="30.5" rx="2.5" fill="#7da89f"/><text x="332.0" y="96" class="tick" text-anchor="middle">13</text><rect x="346.9" y="39.9" width="16.5" height="38.1" rx="2.5" fill="#7da89f"/><rect x="370.2" y="43.7" width="16.5" height="34.3" rx="2.5" fill="#7da89f"/><text x="378.4" y="37.7" class="tick" text-anchor="middle">57.1</text><text x="378.4" y="96" class="tick" text-anchor="middle">15</text></svg>
           <p class="share-ax">Shift</p>
-          <p class="share-read">Shifts 3 and 4 train in this range most often, and they score highest. Shift 1 gets about half as much practice here.</p></div>
-        <div><h4>SigLIP2</h4><svg class="learning" viewBox="0 0 410 220" role="img" aria-label="SigLIP2. Gradient similarity against noise level, for changing only the answer and changing only the handwriting. Both are low between 0.85 and 0.95."><title>SigLIP2. Gradient similarity against noise level, for changing only the answer and changing only the handwriting. Both are low between 0.85 and 0.95.</title><rect data-band x="337.8" y="15" width="34.8" height="162" fill="#f3d9a0" fill-opacity=".62"/><path d="M42,177.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="181.6" class="tick" text-anchor="end">0</text><path d="M42,96.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="100.6" class="tick" text-anchor="end">0.5</text><path d="M42,15.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="19.6" class="tick" text-anchor="end">1</text><path d="M42.0,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196" class="tick" text-anchor="middle">0</text><path d="M111.6,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="111.6" y="196" class="tick" text-anchor="middle">0.2</text><path d="M181.2,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="181.2" y="196" class="tick" text-anchor="middle">0.4</text><path d="M250.8,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="250.8" y="196" class="tick" text-anchor="middle">0.6</text><path d="M320.4,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="320.4" y="196" class="tick" text-anchor="middle">0.8</text><path d="M390.0,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196" class="tick" text-anchor="middle">1</text><text x="216" y="217" class="tick" text-anchor="middle">Noise level (σ)</text><path data-line="font" fill="none" stroke="#d2570f" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" d="M76.8,23.5 L111.6,27.9 L146.4,33.7 L181.2,42.8 L216.0,58.1 L250.8,71.2 L268.2,77.8 L285.6,82.4 L303.0,87.6 L320.4,95.4 L337.8,105.0 L355.2,117.7 L372.6,128.0 L390.0,110.4"/><path data-line="answer" fill="none" stroke="#6744a4" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" d="M76.8,23.0 L111.6,30.7 L146.4,41.3 L181.2,56.1 L216.0,80.5 L250.8,97.2 L268.2,105.7 L285.6,113.0 L303.0,121.8 L320.4,131.5 L337.8,139.3 L355.2,134.7 L372.6,94.3 L390.0,38.8"/></svg>
-          <p class="share-head">Training samples in the shaded range (%)</p><svg class="learning share" viewBox="0 0 410 100" role="img" aria-label="Training samples in the shaded range, shifts 1 to 15: 4%, 14%, 23%, 30%, 36%, 40%, 42%, 44%, 45%, 45%, 45%, 45%, 44%, 44%, 43%"><title>Training samples in the shaded range, shifts 1 to 15: 4%, 14%, 23%, 30%, 36%, 40%, 42%, 44%, 45%, 45%, 45%, 45%, 44%, 44%, 43%</title><path d="M42,78 H390" stroke="#9ea4af" stroke-width="1"/><rect x="45.4" y="73.2" width="16.5" height="4.8" rx="2.5" fill="#ac4e20"/><text x="53.6" y="67.2" class="tick" text-anchor="middle">4</text><text x="53.6" y="96" class="tick" text-anchor="middle">1</text><rect x="68.5" y="61.6" width="16.5" height="16.4" rx="2.5" fill="#7da89f"/><rect x="91.8" y="50.4" width="16.5" height="27.6" rx="2.5" fill="#7da89f"/><text x="100.0" y="96" class="tick" text-anchor="middle">3</text><rect x="114.9" y="41.5" width="16.5" height="36.5" rx="2.5" fill="#7da89f"/><rect x="138.2" y="34.9" width="16.5" height="43.1" rx="2.5" fill="#7da89f"/><text x="146.4" y="28.9" class="tick" text-anchor="middle">36</text><text x="146.4" y="96" class="tick" text-anchor="middle">5</text><rect x="161.3" y="30.2" width="16.5" height="47.8" rx="2.5" fill="#7da89f"/><rect x="184.5" y="27.0" width="16.5" height="51.0" rx="2.5" fill="#7da89f"/><text x="192.8" y="96" class="tick" text-anchor="middle">7</text><rect x="207.8" y="25.0" width="16.5" height="53.0" rx="2.5" fill="#7da89f"/><rect x="230.9" y="23.9" width="16.5" height="54.1" rx="2.5" fill="#7da89f"/><text x="239.2" y="96" class="tick" text-anchor="middle">9</text><rect x="254.1" y="23.5" width="16.5" height="54.5" rx="2.5" fill="#7da89f"/><text x="262.4" y="17.5" class="tick" text-anchor="middle">45</text><rect x="277.4" y="23.5" width="16.5" height="54.5" rx="2.5" fill="#7da89f"/><text x="285.6" y="96" class="tick" text-anchor="middle">11</text><rect x="300.6" y="23.9" width="16.5" height="54.1" rx="2.5" fill="#7da89f"/><rect x="323.8" y="24.7" width="16.5" height="53.3" rx="2.5" fill="#7da89f"/><text x="332.0" y="96" class="tick" text-anchor="middle">13</text><rect x="346.9" y="25.6" width="16.5" height="52.4" rx="2.5" fill="#7da89f"/><rect x="370.2" y="26.6" width="16.5" height="51.4" rx="2.5" fill="#7da89f"/><text x="378.4" y="20.6" class="tick" text-anchor="middle">43</text><text x="378.4" y="96" class="tick" text-anchor="middle">15</text></svg>
-          <p class="share-head">Test accuracy (%)</p><svg class="learning share" viewBox="0 0 410 100" role="img" aria-label="Test accuracy, shifts 1 to 15: 1.9%, 48.5%, 78.2%, 84.6%, 85.5%, 83.8%, 79.7%, 82.6%, 79.3%, 81.3%, 83.2%, 80.5%, 80.1%, 55.8%, 81.8%"><title>Test accuracy, shifts 1 to 15: 1.9%, 48.5%, 78.2%, 84.6%, 85.5%, 83.8%, 79.7%, 82.6%, 79.3%, 81.3%, 83.2%, 80.5%, 80.1%, 55.8%, 81.8%</title><path d="M42,78 H390" stroke="#9ea4af" stroke-width="1"/><rect x="45.4" y="76.9" width="16.5" height="1.1" rx="2.5" fill="#ac4e20"/><text x="53.6" y="70.9" class="tick" text-anchor="middle">1.9</text><text x="53.6" y="96" class="tick" text-anchor="middle">1</text><rect x="68.5" y="48.9" width="16.5" height="29.1" rx="2.5" fill="#7da89f"/><rect x="91.8" y="31.1" width="16.5" height="46.9" rx="2.5" fill="#7da89f"/><text x="100.0" y="96" class="tick" text-anchor="middle">3</text><rect x="114.9" y="27.2" width="16.5" height="50.8" rx="2.5" fill="#7da89f"/><rect x="138.2" y="26.7" width="16.5" height="51.3" rx="2.5" fill="#7da89f"/><text x="146.4" y="20.7" class="tick" text-anchor="middle">85.5</text><text x="146.4" y="96" class="tick" text-anchor="middle">5</text><rect x="161.3" y="27.7" width="16.5" height="50.3" rx="2.5" fill="#7da89f"/><rect x="184.5" y="30.2" width="16.5" height="47.8" rx="2.5" fill="#7da89f"/><text x="192.8" y="96" class="tick" text-anchor="middle">7</text><rect x="207.8" y="28.4" width="16.5" height="49.6" rx="2.5" fill="#7da89f"/><rect x="230.9" y="30.4" width="16.5" height="47.6" rx="2.5" fill="#7da89f"/><text x="239.2" y="96" class="tick" text-anchor="middle">9</text><rect x="254.1" y="29.2" width="16.5" height="48.8" rx="2.5" fill="#7da89f"/><text x="262.4" y="23.2" class="tick" text-anchor="middle">81.3</text><rect x="277.4" y="28.1" width="16.5" height="49.9" rx="2.5" fill="#7da89f"/><text x="285.6" y="96" class="tick" text-anchor="middle">11</text><rect x="300.6" y="29.7" width="16.5" height="48.3" rx="2.5" fill="#7da89f"/><rect x="323.8" y="29.9" width="16.5" height="48.1" rx="2.5" fill="#7da89f"/><text x="332.0" y="96" class="tick" text-anchor="middle">13</text><rect x="346.9" y="44.5" width="16.5" height="33.5" rx="2.5" fill="#7da89f"/><rect x="370.2" y="28.9" width="16.5" height="49.1" rx="2.5" fill="#7da89f"/><text x="378.4" y="22.9" class="tick" text-anchor="middle">81.8</text><text x="378.4" y="96" class="tick" text-anchor="middle">15</text></svg>
-          <p class="share-ax">Shift</p>
-          <p class="share-read">The range moves to <strong>higher noise</strong>, so small shifts rarely reach it. From shift 4 up, 11 of 12 shifts score between 79% and 86%.</p></div>
+        </div>
       </div>
-      <p class="graph-foot">Each line averages 15 models, one per shift. We compare all pairs of eight fonts, and 16 wrong answers for each of 128 questions. The shaded range is centered where the higher line is lowest. Accuracy bars show one run per shift. Over three seeds with the VAE, shifts 3 and 4 average 80.4% and 80.0%.</p>
+      <p class="share-read">Shift 3 puts <strong>21%</strong> of training samples in this range, compared with 12% for shift 1 and 6% for shift 15. Shifts 3 and 4 give the highest test accuracies.</p>
+      <p class="graph-foot">Each line averages 15 models, one per shift. For each of 128 questions, we compare all pairs of eight fonts and test 16 wrong answers. We center the shaded range where the higher of the two curves reaches its minimum. Each accuracy bar shows one run. Across three seeds, shifts 3 and 4 average 80.4% and 80.0% accuracy.</p>
     </figure>
-    <!-- both-low:end -->
     <figure class="result-panel writing-test">
       <figcaption>Finishing training at intermediate noise</figcaption>
       <p>The gradient comparison suggests that shift 15 gives DiT too little practice at intermediate noise. We keep the budget at <strong>20 epochs</strong> and switch the last two to that range. Accuracy rises from <strong>58.5% to 80.6%</strong>.</p>
@@ -502,7 +503,7 @@
     <p class="eyebrow tag">Insight 2 · Representation</p>
     <a class="paper-ref" href="paper.pdf#page=8" target="_blank" rel="noopener">Paper §5.2 ↗</a>
     <h2 class="statement">Separating answers helps the model <span class="dim">generalize to new sums</span></h2>
-    <p class="lede">We saw that DiT struggles when the same sum can appear in many styles. We now hold the training schedule at shift 15 and change how the image encoder represents each answer.</p>
+    <p class="lede">We saw that DiT struggles when the same sum can appear in many styles. We first fix the schedule at shift 15 and compare four image encoders. Then we test how the choice of encoder affects which noise levels help DiT learn.</p>
     <h3 class="result-head" id="font-pose">One sum, many appearances</h3>
     <p class="lede">The font changes the shape of a digit. Its <strong>pose</strong> changes where it sits and how far it tilts. Both can change while the sum stays the same.</p>
     <figure class="result-panel real-variants" data-variants>
@@ -535,10 +536,33 @@
         </div>
       </figure>
     </div>
+    <h3 class="result-head" id="encoder-gradients">The same noise schedule with two encoders</h3>
+    <p class="lede">We return to the <strong>eight renderings per question</strong> from Insight 1. At shift 15, switching from the VAE to SigLIP2 raises accuracy from <strong>57.1% to 81.8%</strong> on unseen sums.</p>
     <figure class="result-panel encoder-ex">
       <figcaption>Two encoders on the same test question <small>68 + 6 = 74</small></figcaption>
       <div class="encoder-row"><div><strong>Question</strong><img src="img/results/test-input.png" alt="68 plus 6, Input image" class="sum-image" width="256" height="256"><span>Input image</span></div><div><strong>DiT with VAE</strong><img src="img/results/add-style_dit.png" alt="68 plus 6, OCR reads 67" class="sum-image" width="256" height="256"><span>OCR reads 67</span></div><div><strong>DiT with SigLIP2</strong><img src="img/results/test-siglip2.png" alt="68 plus 6, OCR reads 74" class="sum-image" width="256" height="256"><span>OCR reads 74</span></div></div>
-      <p class="graph-foot">Here the VAE output is hard to read. The SigLIP2 model writes the correct sum. These are saved test outputs from a separate experiment with <strong>eight renderings per training question</strong>, shift 15 and 22,400 steps.</p>
+      <p class="graph-foot">After 22,400 steps at shift 15, the VAE output is hard to read. The model trained with SigLIP2 writes the correct sum.</p>
+    </figure>
+    <p class="lede">We repeat the <a class="gradient-ref" href="#both-low">two gradient tests from Insight 1</a> with SigLIP2. The range where both similarities are low moves from <strong>σ = 0.70–0.80</strong> with the VAE to <strong>σ = 0.85–0.95</strong> with SigLIP2.</p>
+    <figure class="result-panel both-low">
+      <figcaption>Answer and handwriting gradients <small>SigLIP2 · Eight styles</small></figcaption>
+      <div class="pair-grid gradient-shift">
+        <div>
+          <h4>Gradient similarity</h4>
+          <div class="line-key both-key"><span>Handwriting only</span><span>Answer only</span></div>
+          <svg class="learning" viewBox="0 0 410 220" role="img" aria-label="SigLIP2. Gradient similarity against noise level, for changing only the answer and changing only the handwriting. Both are low between 0.85 and 0.95."><title>SigLIP2. Gradient similarity against noise level, for changing only the answer and changing only the handwriting. Both are low between 0.85 and 0.95.</title><rect data-band x="337.8" y="15" width="34.8" height="162" fill="#f3d9a0" fill-opacity=".62"/><path d="M42,177.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="181.6" class="tick" text-anchor="end">0</text><path d="M42,96.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="100.6" class="tick" text-anchor="end">0.5</text><path d="M42,15.0 H390" stroke="#d9dcd9" stroke-width="1"/><text x="35" y="19.6" class="tick" text-anchor="end">1</text><path d="M42.0,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="42.0" y="196" class="tick" text-anchor="middle">0</text><path d="M111.6,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="111.6" y="196" class="tick" text-anchor="middle">0.2</text><path d="M181.2,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="181.2" y="196" class="tick" text-anchor="middle">0.4</text><path d="M250.8,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="250.8" y="196" class="tick" text-anchor="middle">0.6</text><path d="M320.4,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="320.4" y="196" class="tick" text-anchor="middle">0.8</text><path d="M390.0,177 v4" stroke="#9ea4af" stroke-width="1"/><text x="390.0" y="196" class="tick" text-anchor="middle">1</text><text x="216" y="217" class="tick" text-anchor="middle">Noise level (σ)</text><path data-line="font" fill="none" stroke="#d2570f" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" d="M76.8,23.5 L111.6,27.9 L146.4,33.7 L181.2,42.8 L216.0,58.1 L250.8,71.2 L268.2,77.8 L285.6,82.4 L303.0,87.6 L320.4,95.4 L337.8,105.0 L355.2,117.7 L372.6,128.0 L390.0,110.4"/><path data-line="answer" fill="none" stroke="#6744a4" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" d="M76.8,23.0 L111.6,30.7 L146.4,41.3 L181.2,56.1 L216.0,80.5 L250.8,97.2 L268.2,105.7 L285.6,113.0 L303.0,121.8 L320.4,131.5 L337.8,139.3 L355.2,134.7 L372.6,94.3 L390.0,38.8"/></svg>
+          <p class="band-label">Shaded range <strong>σ = 0.85–0.95</strong></p>
+        </div>
+        <div>
+          <h4>Training samples in the shaded range (%)</h4>
+          <svg class="learning share" viewBox="0 0 410 100" role="img" aria-label="Training samples in the shaded range, shifts 1 to 15: 4%, 14%, 23%, 30%, 36%, 40%, 42%, 44%, 45%, 45%, 45%, 45%, 44%, 44%, 43%"><title>Training samples in the shaded range, shifts 1 to 15: 4%, 14%, 23%, 30%, 36%, 40%, 42%, 44%, 45%, 45%, 45%, 45%, 44%, 44%, 43%</title><path d="M42,78 H390" stroke="#9ea4af" stroke-width="1"/><rect x="45.4" y="73.2" width="16.5" height="4.8" rx="2.5" fill="#ac4e20"/><text x="53.6" y="67.2" class="tick" text-anchor="middle">4</text><text x="53.6" y="96" class="tick" text-anchor="middle">1</text><rect x="68.5" y="61.6" width="16.5" height="16.4" rx="2.5" fill="#7da89f"/><rect x="91.8" y="50.4" width="16.5" height="27.6" rx="2.5" fill="#7da89f"/><text x="100.0" y="96" class="tick" text-anchor="middle">3</text><rect x="114.9" y="41.5" width="16.5" height="36.5" rx="2.5" fill="#7da89f"/><rect x="138.2" y="34.9" width="16.5" height="43.1" rx="2.5" fill="#7da89f"/><text x="146.4" y="28.9" class="tick" text-anchor="middle">36</text><text x="146.4" y="96" class="tick" text-anchor="middle">5</text><rect x="161.3" y="30.2" width="16.5" height="47.8" rx="2.5" fill="#7da89f"/><rect x="184.5" y="27.0" width="16.5" height="51.0" rx="2.5" fill="#7da89f"/><text x="192.8" y="96" class="tick" text-anchor="middle">7</text><rect x="207.8" y="25.0" width="16.5" height="53.0" rx="2.5" fill="#7da89f"/><rect x="230.9" y="23.9" width="16.5" height="54.1" rx="2.5" fill="#7da89f"/><text x="239.2" y="96" class="tick" text-anchor="middle">9</text><rect x="254.1" y="23.5" width="16.5" height="54.5" rx="2.5" fill="#7da89f"/><text x="262.4" y="17.5" class="tick" text-anchor="middle">45</text><rect x="277.4" y="23.5" width="16.5" height="54.5" rx="2.5" fill="#7da89f"/><text x="285.6" y="96" class="tick" text-anchor="middle">11</text><rect x="300.6" y="23.9" width="16.5" height="54.1" rx="2.5" fill="#7da89f"/><rect x="323.8" y="24.7" width="16.5" height="53.3" rx="2.5" fill="#7da89f"/><text x="332.0" y="96" class="tick" text-anchor="middle">13</text><rect x="346.9" y="25.6" width="16.5" height="52.4" rx="2.5" fill="#7da89f"/><rect x="370.2" y="26.6" width="16.5" height="51.4" rx="2.5" fill="#7da89f"/><text x="378.4" y="20.6" class="tick" text-anchor="middle">43</text><text x="378.4" y="96" class="tick" text-anchor="middle">15</text></svg>
+          <h4>Test accuracy (%)</h4>
+          <svg class="learning share" viewBox="0 0 410 100" role="img" aria-label="Test accuracy, shifts 1 to 15: 1.9%, 48.5%, 78.2%, 84.6%, 85.5%, 83.8%, 79.7%, 82.6%, 79.3%, 81.3%, 83.2%, 80.5%, 80.1%, 55.8%, 81.8%"><title>Test accuracy, shifts 1 to 15: 1.9%, 48.5%, 78.2%, 84.6%, 85.5%, 83.8%, 79.7%, 82.6%, 79.3%, 81.3%, 83.2%, 80.5%, 80.1%, 55.8%, 81.8%</title><path d="M42,78 H390" stroke="#9ea4af" stroke-width="1"/><rect x="45.4" y="76.9" width="16.5" height="1.1" rx="2.5" fill="#ac4e20"/><text x="53.6" y="70.9" class="tick" text-anchor="middle">1.9</text><text x="53.6" y="96" class="tick" text-anchor="middle">1</text><rect x="68.5" y="48.9" width="16.5" height="29.1" rx="2.5" fill="#7da89f"/><rect x="91.8" y="31.1" width="16.5" height="46.9" rx="2.5" fill="#7da89f"/><text x="100.0" y="96" class="tick" text-anchor="middle">3</text><rect x="114.9" y="27.2" width="16.5" height="50.8" rx="2.5" fill="#7da89f"/><rect x="138.2" y="26.7" width="16.5" height="51.3" rx="2.5" fill="#7da89f"/><text x="146.4" y="20.7" class="tick" text-anchor="middle">85.5</text><text x="146.4" y="96" class="tick" text-anchor="middle">5</text><rect x="161.3" y="27.7" width="16.5" height="50.3" rx="2.5" fill="#7da89f"/><rect x="184.5" y="30.2" width="16.5" height="47.8" rx="2.5" fill="#7da89f"/><text x="192.8" y="96" class="tick" text-anchor="middle">7</text><rect x="207.8" y="28.4" width="16.5" height="49.6" rx="2.5" fill="#7da89f"/><rect x="230.9" y="30.4" width="16.5" height="47.6" rx="2.5" fill="#7da89f"/><text x="239.2" y="96" class="tick" text-anchor="middle">9</text><rect x="254.1" y="29.2" width="16.5" height="48.8" rx="2.5" fill="#7da89f"/><text x="262.4" y="23.2" class="tick" text-anchor="middle">81.3</text><rect x="277.4" y="28.1" width="16.5" height="49.9" rx="2.5" fill="#7da89f"/><text x="285.6" y="96" class="tick" text-anchor="middle">11</text><rect x="300.6" y="29.7" width="16.5" height="48.3" rx="2.5" fill="#7da89f"/><rect x="323.8" y="29.9" width="16.5" height="48.1" rx="2.5" fill="#7da89f"/><text x="332.0" y="96" class="tick" text-anchor="middle">13</text><rect x="346.9" y="44.5" width="16.5" height="33.5" rx="2.5" fill="#7da89f"/><rect x="370.2" y="28.9" width="16.5" height="49.1" rx="2.5" fill="#7da89f"/><text x="378.4" y="22.9" class="tick" text-anchor="middle">81.8</text><text x="378.4" y="96" class="tick" text-anchor="middle">15</text></svg>
+          <p class="share-ax">Shift</p>
+        </div>
+      </div>
+      <p class="share-read">Shift 15 draws <strong>43%</strong> of its samples in the shaded range for SigLIP2, compared with <strong>6%</strong> in the VAE range. This helps explain why the same schedule works better with SigLIP2.</p>
+      <p class="graph-foot">As in Insight 1, we average each curve over 15 models and center the shaded range where the higher curve reaches its minimum. Each accuracy bar shows one run. From shift 4 through shift 15, 11 of 12 runs score between 79% and 86%.</p>
     </figure>
     <aside class="insight-takeaways" aria-labelledby="representation-lesson">
       <h3 id="representation-lesson">Insight 2 · Takeaways</h3>
@@ -546,6 +570,7 @@
         <li>Varying <strong>font and pose together</strong> hurts accuracy more than varying either alone.</li>
         <li>When both vary, <strong>SigLIP2</strong> keeps neighboring sums more distinct than the VAE.</li>
         <li><strong>Better answer separation</strong> predicts higher accuracy on unseen sums.</li>
+        <li>The <strong>encoder</strong> changes which noise levels help DiT learn both the answer and its style.</li>
       </ol>
     </aside>
   </div>
@@ -642,9 +667,9 @@
   </div>
 </section>
 
-<section class="sec finding bonus-study result-section" id="order">
+<section class="sec finding extension-study result-section" id="order">
   <div class="w">
-    <p class="eyebrow tag">Bonus 1 · Beyond Diffusion</p>
+    <p class="eyebrow tag">Extension 1 · Beyond Diffusion</p>
     <a class="paper-ref" href="paper.pdf#page=13" target="_blank" rel="noopener">Paper §5.4 ↗</a>
     <h2 class="statement" id="s-order">Can image generators learn <span class="dim">without diffusion?</span></h2>
     <p class="lede">We start with a single font, so each question has just one correct image. Four normalizing flows (NFs) learn by maximizing the likelihood of that image. We compare them with DiT under the <a href="#objective">standard and high-noise schedules</a> (shifts 1 and 15).</p>
@@ -776,9 +801,9 @@
   </div>
 </section>
 
-<section class="sec finding bonus-study result-section" id="condition-layers">
+<section class="sec finding extension-study result-section" id="condition-layers">
   <div class="w">
-    <p class="eyebrow tag rv">Bonus 2 · Condition Layers</p>
+    <p class="eyebrow tag rv">Extension 2 · Condition Layers</p>
     <h2 class="statement rv">Do extra condition layers <span class="dim">help visual text reasoning?</span></h2>
     <p class="lede rv">So far, DiT reads the question while it draws. Here we add <strong>12 transformer layers</strong> that only read the question. They pass what they find to DiT, which draws the answer.</p>
     <p class="lede rv">The question is the <strong>condition</strong> for the drawing, so we call them <strong>condition layers</strong>. They start from random weights, just like DiT, and both learn together from the <strong>image loss alone</strong>. No one gives them the answer as text.</p>
@@ -796,9 +821,9 @@
   </div>
 </section>
 
-<section class="sec finding bonus-study" id="bonus">
+<section class="sec finding extension-study" id="bonus">
   <div class="w">
-    <p class="eyebrow tag rv">Bonus 3 · Visual Scratchpads</p>
+    <p class="eyebrow tag rv">Extension 3 · Visual Scratchpads</p>
     <a class="paper-ref" href="paper.pdf#page=15" target="_blank" rel="noopener">Paper §5.5 ↗</a>
     <h2 class="statement rv">A new experiment in <span class="dim">multiplication</span></h2>
     <p class="lede rv">The four tasks varied what to write and how to draw it. Now we fix both and ask whether drawing intermediate steps helps the model solve a harder problem. For <strong>83 × 16</strong>, the model can write two partial products, 498 and 830, on the same canvas as the final answer, 1328.</p>
@@ -882,6 +907,7 @@
         <a href="#font-pose"><span>2.1</span> Font and pose</a>
         <a href="#answer-separation"><span>2.2</span> Answer separation</a>
         <a href="#unseen-sums"><span>2.3</span> Unseen sums</a>
+        <a href="#encoder-gradients"><span>2.4</span> SigLIP2 gradients</a>
         <a href="#representation-lesson" class="takeaway-link" aria-label="Insight 2 · Takeaways"><svg width="15" height="15" fill="none" aria-hidden="true"><use href="#i-takeaway"/></svg>Takeaways</a>
       </div></div>
     </div>
@@ -894,9 +920,12 @@
         <a href="#factorization-lesson" class="takeaway-link" aria-label="Insight 3 · Takeaways"><svg width="15" height="15" fill="none" aria-hidden="true"><use href="#i-takeaway"/></svg>Takeaways</a>
       </div></div>
     </div>
-    <div class="ri bonus-link"><a href="#order"><span>Bonus 1</span> Beyond Diffusion</a><div class="rs"><div><a href="#stylized-text">Stylized stories</a><a href="#coupling">Flow comparison</a></div></div></div>
-    <div class="ri bonus-link"><a href="#condition-layers"><span>Bonus 2</span> Condition Layers</a></div>
-    <div class="ri bonus-link"><a href="#bonus"><span>Bonus 3</span> Visual Scratchpads</a></div>
+    <div class="extension-group" role="group" aria-labelledby="extensions-title">
+      <p id="extensions-title">Extensions</p>
+      <div class="ri extension-link"><a href="#order"><span>1</span> Beyond Diffusion</a><div class="rs"><div><a href="#stylized-text">Stylized stories</a><a href="#coupling">Flow comparison</a></div></div></div>
+      <div class="ri extension-link"><a href="#condition-layers"><span>2</span> Condition Layers</a></div>
+      <div class="ri extension-link"><a href="#bonus"><span>3</span> Visual Scratchpads</a></div>
+    </div>
     <div class="ri"><a href="#takeaways">Takeaways</a></div>
   </nav>
   <a class="rp" href="#cite">BibTeX</a>
