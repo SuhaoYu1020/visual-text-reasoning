@@ -36,7 +36,7 @@ For shift $s$, the training noise level is $\sigma = \mathrm{sigmoid}(u+\log s)$
 
 $$p_s(\sigma) = \frac{\exp[-(\log(\sigma/(1-\sigma))-\log s)^2/2]}{\sqrt{2\pi}\,\sigma(1-\sigma)}.$$
 
-Each filled curve integrates to one on the same linear density scale. The lower panel shows measured gradient cosine similarities on their own scale. The accuracy rows use 4.2k steps for one font and 22.4k for eight styles.
+Each filled curve integrates to one on the same linear density scale. The two lower panels show measured gradient cosine similarities on their own scale: one font when only the answer changes, and eight styles when only the answer or only the handwriting changes (the two VAE lines of section 1.3). The shaded range in each panel marks where its lines are lowest. The accuracy rows use 4.2k steps for one font and 22.4k for eight styles.
 
 ## Change the text
 

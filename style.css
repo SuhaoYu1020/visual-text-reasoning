@@ -1882,8 +1882,6 @@ body::before{background:#efede8}
 .shift-accuracy thead th:nth-child(4){color:#007769}
 .shift-accuracy tbody tr{border-top:1px solid var(--line)}
 .shift-accuracy tbody th{font-weight:600}
-.shift-accuracy tbody tr:first-child th{color:#49597c}
-.shift-accuracy tbody tr:last-child th{color:#6744a4}
 .shift-accuracy small{display:block;font-size:.84em;color:var(--ink2);margin-top:3px;font-weight:400}
 .shift-accuracy strong{font-weight:700}
 .shift-accuracy tr:last-child td,.shift-accuracy tr:last-child th{padding-bottom:0}

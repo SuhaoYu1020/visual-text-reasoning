@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="750" viewBox="0 0 360 375" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1002" viewBox="0 0 360 501" role="img" aria-labelledby="title desc">
 <title id="title">Training noise and gradient similarity for addition</title>
-<desc id="desc">Each density has area one. Shifts 1, 3 and 15 peak near noise levels 0.50, 0.86 and 0.975. Gradients for correct and incorrect sums differ most near 0.9 with one font and 0.6 with eight styles.</desc>
-<!-- X = 32 + 314 sigma. Density y = 157 - 11.5 p. Under shift s, logit(sigma) is normal with mean ln(s) and standard deviation 1. The paths use a common linear scale and unit trapezoidal area. Gradient y = 315 - 98 cosine, using the measured points in Figs. 5 and 8. -->
-<rect width="360" height="375" fill="#fff"/>
+<desc id="desc">Each density has area one. Shifts 1, 3 and 15 peak near noise levels 0.50, 0.86 and 0.975. With one font, changing the answer changes the gradient most between 0.8 and 1. With eight styles, changing only the answer and changing only the handwriting both change the gradient between 0.7 and 0.8.</desc>
+<!-- X = 32 + 314 sigma. Density y = 157 - 11.5 p. Under shift s, logit(sigma) is normal with mean ln(s) and standard deviation 1. The paths use a common linear scale and unit trapezoidal area. Gradient panels: y = 321 - 80 cosine (one font, points of Fig. 5) and y = 449 - 80 cosine (eight styles, the two VAE lines of section 1.3). -->
+<rect width="360" height="501" fill="#fff"/>
 <g font-family="Arial, sans-serif" font-size="13" fill="#545b70">
 <text x="3" y="18" font-size="16" font-weight="bold" fill="#1c2030">Training noise density</text>
 <path d="M32 31V157" stroke="#e6e7ea" stroke-dasharray="3 4"/>
@@ -25,22 +25,32 @@
 </g>
 <text x="32" y="175" text-anchor="middle">0</text><text x="110.5" y="175" text-anchor="middle">0.25</text><text x="189" y="175" text-anchor="middle">0.5</text><text x="267.5" y="175" text-anchor="middle">0.75</text><text x="346" y="175" text-anchor="middle">1</text>
 <text x="3" y="204" font-size="16" font-weight="bold" fill="#1c2030">Gradient similarity</text>
-<path d="M32 216V326" stroke="#e6e7ea" stroke-dasharray="3 4"/>
-<path d="M110.5 216V326" stroke="#e6e7ea" stroke-dasharray="3 4"/>
-<path d="M189 216V326" stroke="#e6e7ea" stroke-dasharray="3 4"/>
-<path d="M267.5 216V326" stroke="#e6e7ea" stroke-dasharray="3 4"/>
-<path d="M346 216V326" stroke="#e6e7ea" stroke-dasharray="3 4"/>
-<path d="M32 315H346" stroke="#afb5c0"/><text x="23" y="319" text-anchor="end">0</text>
-<path d="M32 266H346" stroke="#e2e4e7"/><text x="23" y="270" text-anchor="end">0.5</text>
-<path d="M32 217H346" stroke="#e2e4e7"/><text x="23" y="221" text-anchor="end">1</text>
-<polyline id="one-font" points="63.4,220.43 126.2,219.352 189,219.352 220.4,248.654 251.8,297.36 283.2,316.862 314.6,321.468 346,312.06" stroke="#49597c" stroke-width="2.9" stroke-dasharray="6 4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline id="eight-styles" points="63.4,238.9226 94.8,275.7118 126.2,293.7144 157.6,302.7402 189,304.416 220.4,304.6316 251.8,303.4556 283.2,293.7242 298.9,275.3002 314.6,258.7578 330.3,248.85 346,239.5694" stroke="#6744a4" stroke-width="2.9"  fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<g font-size="14" font-weight="bold">
-  <rect x="108" y="226" width="66" height="16" fill="white"/>
-  <rect x="135" y="276" width="88" height="17" fill="white"/>
-  <text x="112" y="238" fill="#49597c">One font</text>
-  <text x="139" y="289" fill="#6744a4">Eight styles</text>
-</g>
-<text x="32" y="344" text-anchor="middle">0</text><text x="110.5" y="344" text-anchor="middle">0.25</text><text x="189" y="344" text-anchor="middle">0.5</text><text x="267.5" y="344" text-anchor="middle">0.75</text><text x="346" y="344" text-anchor="middle">1</text>
-<text x="189" y="368" font-size="14" fill="#2c3243" text-anchor="middle">Noise level (σ)</text>
+<text x="3" y="231" font-size="14" font-weight="bold" fill="#1c2030">One font</text>
+<rect id="one-font-band" x="283.2" y="241" width="62.8" height="87" fill="#f3d9a0" fill-opacity=".62"/>
+<path d="M32 241V328" stroke="#e6e7ea" stroke-dasharray="3 4"/>
+<path d="M110.5 241V328" stroke="#e6e7ea" stroke-dasharray="3 4"/>
+<path d="M189 241V328" stroke="#e6e7ea" stroke-dasharray="3 4"/>
+<path d="M267.5 241V328" stroke="#e6e7ea" stroke-dasharray="3 4"/>
+<path d="M346 241V328" stroke="#e6e7ea" stroke-dasharray="3 4"/>
+<path d="M32 321H346" stroke="#afb5c0"/><text x="23" y="325" text-anchor="end">0</text>
+<path d="M32 281H346" stroke="#e2e4e7"/><text x="23" y="285" text-anchor="end">0.5</text>
+<path d="M32 241H346" stroke="#e2e4e7"/><text x="23" y="245" text-anchor="end">1</text>
+<polyline id="one-font-answer" points="63.4,243.8 126.2,242.9 189.0,242.9 220.4,266.8 251.8,306.6 283.2,322.5 314.6,326.3 346.0,318.6" stroke="#6744a4" stroke-width="2.9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="346" y="230" fill="#6744a4" font-weight="bold" text-anchor="end">Answer only</text><path d="M241 225.5h20" stroke="#6744a4" stroke-width="2.9" stroke-linecap="round"/>
+<text x="3" y="359" font-size="14" font-weight="bold" fill="#1c2030">Eight styles</text>
+<rect id="both-low-band" x="251.8" y="369" width="31.4" height="87" fill="#f3d9a0" fill-opacity=".62"/>
+<path d="M32 369V456" stroke="#e6e7ea" stroke-dasharray="3 4"/>
+<path d="M110.5 369V456" stroke="#e6e7ea" stroke-dasharray="3 4"/>
+<path d="M189 369V456" stroke="#e6e7ea" stroke-dasharray="3 4"/>
+<path d="M267.5 369V456" stroke="#e6e7ea" stroke-dasharray="3 4"/>
+<path d="M346 369V456" stroke="#e6e7ea" stroke-dasharray="3 4"/>
+<path d="M32 449H346" stroke="#afb5c0"/><text x="23" y="453" text-anchor="end">0</text>
+<path d="M32 409H346" stroke="#e2e4e7"/><text x="23" y="413" text-anchor="end">0.5</text>
+<path d="M32 369H346" stroke="#e2e4e7"/><text x="23" y="373" text-anchor="end">1</text>
+<polyline id="eight-styles-handwriting" points="63.4,371.9 94.8,373.2 126.2,377.0 157.6,378.5 189.0,385.6 220.4,396.6 236.1,408.3 251.8,414.1 267.5,426.4 283.2,432.9 298.9,434.2 314.6,434.3 330.3,436.5 346.0,411.7" stroke="#3d4656" stroke-width="2.9" stroke-dasharray="6 4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="eight-styles-answer" points="63.4,371.0 94.8,378.1 126.2,386.9 157.6,395.5 189.0,412.9 220.4,421.4 236.1,423.4 251.8,423.9 267.5,420.2 283.2,410.9 298.9,395.7 314.6,382.4 330.3,374.3 346.0,371.2" stroke="#6744a4" stroke-width="2.9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="346" y="358" fill="#3d4656" font-weight="bold" text-anchor="end">Handwriting only</text><path d="M218 353.5h16" stroke="#3d4656" stroke-width="2.9" stroke-dasharray="6 4" stroke-linecap="round"/>
+<text x="200" y="358" fill="#6744a4" font-weight="bold" text-anchor="end">Answer only</text><path d="M95 353.5h20" stroke="#6744a4" stroke-width="2.9" stroke-linecap="round"/>
+<text x="32" y="471" text-anchor="middle">0</text><text x="110.5" y="471" text-anchor="middle">0.25</text><text x="189" y="471" text-anchor="middle">0.5</text><text x="267.5" y="471" text-anchor="middle">0.75</text><text x="346" y="471" text-anchor="middle">1</text>
+<text x="189" y="494" font-size="14" fill="#2c3243" text-anchor="middle">Noise level (σ)</text>
 </g></svg>
