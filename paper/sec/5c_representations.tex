@@ -19,7 +19,8 @@ In the same figure, the renderings of three neighboring answers overlap more in 
 To test whether the latent causes the failure, we train the same model on three representation encoders, SigLIP2~\cite{tschannen2025siglip}, MAE~\cite{he2022masked} and DINOv2-B~\cite{oquab2024dinov2}.
 \Cref{fig:repr-phenomenon}a shows that SigLIP2 solves the task, MAE learns it in part, and DINOv2-B fails like the VAE.
 \Cref{app:memo} shows that with $K=1$ the VAE model memorizes its training set.
-More renderings help, and with $K=8$ the VAE rises to 62.7\% and MAE to 56.0\%, while SigLIP2 and DINOv2-B stay at 81.9\% and 11.2\%.
+At shift 15 with $K=8$, accuracy rises to 57.1\% for the VAE and 56.0\% for MAE, while SigLIP2 scores 81.8\% (\cref{fig:repr-shift}b).
+DINOv2-B scores 11.2\%.
 Across all four encoders, varying both font and pose gives lower test accuracy than varying either alone (\cref{fig:repr-cloud}).
 
 

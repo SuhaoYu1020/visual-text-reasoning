@@ -33,7 +33,7 @@ The opening addition example loops in place, independently of scrolling. Select 
 ### Matching results to the paper
 
 - **Single-font addition.** Table A2 compares training schedules at 4.2k steps. Insight 1 also shows a follow-up run at shift 1 that spans 46.2k steps. Extension 1 uses the run in Table 2 and Fig. 10a, which ends at 64.5% after 16.8k steps.
-- **Stylized addition.** The shift sweep follows Fig. 8b for all 15 shifts. At shift 15 and K = 8, the figure gives 57.1% for the VAE and 81.8% for SigLIP2. The text in §5.2 reports 62.7% and 81.9%. The paper does not fully explain the difference. STARFlow scores 95.5% on the 200 sums tracked in Fig. 10b and 95.7% on all 1,000 sums in Table 1.
+- **Stylized addition.** The shift sweep follows Fig. 8b for all 15 shifts. At shift 15 and K = 8, §5.2 and Fig. 8b report 57.1% for the VAE and 81.8% for SigLIP2. STARFlow scores 95.5% on the 200 sums tracked in Fig. 10b and 95.7% on all 1,000 sums in Table 1.
 - **Fixed-font stories.** Column-order STARFlow reaches 14.4 PPL at 93.8k steps. Table 3 compares the final scores at 100k steps, including 15.2 for this run. Its batch size is 1,536, compared with 384 for the other image generators.
 - **Visual scratchpads.** The three target layouts use shift 15. Table A6 also reports the same scratchpad layout at shift 1, with 5.9% accuracy compared with 99.6% at shift 15.
 

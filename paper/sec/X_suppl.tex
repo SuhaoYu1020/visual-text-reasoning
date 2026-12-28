@@ -251,7 +251,7 @@ DINOv2-B stays low on both sets, which says little about the model.
 Its encoder keeps no glyph shape of a random font, and even a decoder trained on random fonts alone reproduces a single rendering legibly for only 33\% of the questions.
 The other three decoders do so for more than 90\%.
 More renderings per question do not help further within the same budget.
-With $K=32$ the VAE model reaches 57.0\%, against 62.7\% with $K=8$\gfill{, as reported above}.
+In this comparison, the VAE model scores 57.0\% with $K=32$ and 62.7\% with $K=8$.
 
 With $K=8$ the VAE model no longer memorizes, but it writes poorly.
 \Cref{fig:qualitative}b shows that its wrong answers mostly blend two renderings of the right number.
