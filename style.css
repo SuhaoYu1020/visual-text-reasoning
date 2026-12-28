@@ -1987,7 +1987,7 @@ body::before{background:#efede8}
 /* both-low end */
 
 /* Bonus 2: condition layers in front of DiT, compared with DiT alone. */
-.lab-tabs{grid-template-columns:.92fr 1.2fr 1.08fr 1.24fr 1.28fr .98fr}
+.lab-tabs{grid-template-columns:.92fr 1.2fr 1.08fr 1.24fr 1.28fr 1.38fr}
 .lab-tabs button{font-size:clamp(15px,1.4vw,18px)}
 .loss-path .diff-route>path.back{stroke:#bc4f13;stroke-dasharray:5 5}
 .loss-path .layers-box rect{fill:var(--vio)}
