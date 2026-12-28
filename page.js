@@ -869,34 +869,6 @@ function stepper(root,opt){
     }
   },RM?0.7:0);
 
-  // Extension 2. The forward pass runs left to right. The image loss runs back through
-  // DiT and, when they are there, on to the condition layers.
-  var lossPath=$('[data-loss-path]');
-  if(lossPath){
-    var lossDot=$('[data-moving]',lossPath), backPaths=$$('.back',lossPath).map(function(path){return {el:path,n:path.getTotalLength()};});
-    var modelButtons=$$('[data-model]',lossPath);
-    modelButtons.forEach(function(b){
-      b.addEventListener('click',function(){
-        var mode=lossPath.dataset.mode=b.dataset.model;
-        modelButtons.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
-        $$('[data-unseen]',lossPath).forEach(function(img){img.src='img/results/cl-'+mode+'-'+img.dataset.unseen+'.png';});
-        $('[data-digit]',lossPath).setAttribute('href','img/results/cl-'+mode+'-e100.png');
-        $('[data-unseen-score]',lossPath).textContent=mode==='layers'?'98.1% right':'20.8% right';
-      });
-    });
-    comparison(lossPath,5200,function(p){
-      var loss=p>=0.45, point;
-      if(!loss) point={x:54+p/0.45*299,y:42};
-      else{
-        var both=lossPath.dataset.mode==='layers', first=backPaths[0], second=backPaths[1];
-        var trunk=first.n-42, q=Math.min(1,(p-0.45)/0.47), all=both?trunk+second.n:first.n, d=q*all;
-        point=both&&d>trunk?second.el.getPointAtLength(d-trunk):first.el.getPointAtLength(d);
-      }
-      lossDot.setAttribute('cx',point.x);lossDot.setAttribute('cy',point.y);
-      lossDot.classList.toggle('loss',loss);
-    },RM?0.7:0);
-  }
-
   var movie=$('.order-film');
   if(movie){
     var video=$('video',movie);

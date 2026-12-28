@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Who computes the answer in a generated image? Explore three insights about visual text reasoning and three extensions with STARFlow, condition layers and visual scratchpads.">
+<meta name="description" content="Who computes the answer in a generated image? Explore three insights about visual text reasoning and two extensions with STARFlow and visual scratchpads.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can Image Generators Learn Visual Text Reasoning?">
-<meta property="og:description" content="Who computes the answer in a generated image? Explore three insights about visual text reasoning and three extensions with STARFlow, condition layers and visual scratchpads.">
+<meta property="og:description" content="Who computes the answer in a generated image? Explore three insights about visual text reasoning and two extensions with STARFlow and visual scratchpads.">
 <meta property="og:url" content="https://suhaoyu1020.github.io/visual-text-reasoning/">
 <title>Can Image Generators Learn Visual Text Reasoning?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +31,7 @@
       <a href="#representation" aria-label="Insight 2 · Representation">Representation</a>
       <a href="#architecture" aria-label="Insight 3 · Factorization">Factorization</a>
       <a href="#order" aria-label="Extension 1 · Beyond Diffusion">Beyond Diffusion</a>
-      <a href="#condition-layers" aria-label="Extension 2 · Condition Layers">Condition Layers</a>
-      <a href="#bonus" aria-label="Extension 3 · Visual Scratchpads">Visual Scratchpads</a>
+      <a href="#bonus" aria-label="Extension 2 · Visual Scratchpads">Visual Scratchpads</a>
       <a href="#takeaways">Takeaways</a>
     </nav>
   </div>
@@ -155,7 +154,7 @@
 
 <section class="sec cut pg" id="parts">
   <div class="w">
-    <p class="eyebrow rv">Three insights and three extensions</p>
+    <p class="eyebrow rv">Three insights and two extensions</p>
     <h2 class="hx rv">What helps a generator <span class="dim">learn to reason?</span></h2>
     <div class="insight-intro rv">
       <p class="lede">These tasks reveal different ways a generator can go wrong. It can draw the wrong sum, blend two styles or write a sentence that makes no sense. Where do these errors come from?</p>
@@ -167,13 +166,12 @@
       </dl>
     </div>
     <div class="lab rv">
-      <div role="tablist" aria-label="Three insights and three extensions" class="lab-tabs">
+      <div role="tablist" aria-label="Three insights and two extensions" class="lab-tabs">
         <button type="button" role="tab" id="tab-h1" aria-selected="true" aria-controls="lab-h1"><span>Insight 1</span> Objective</button>
         <button type="button" role="tab" id="tab-h2" aria-selected="false" aria-controls="lab-h2" tabindex="-1"><span>Insight 2</span> Representation</button>
         <button type="button" role="tab" id="tab-h3" aria-selected="false" aria-controls="lab-h3" tabindex="-1"><span>Insight 3</span> Factorization</button>
         <button type="button" role="tab" id="tab-b1" class="extension-tab" aria-selected="false" aria-controls="lab-b1" tabindex="-1"><span>Extension 1</span> Beyond Diffusion</button>
-        <button type="button" role="tab" id="tab-b2" class="extension-tab" aria-selected="false" aria-controls="lab-b2" tabindex="-1"><span>Extension 2</span> Condition Layers</button>
-        <button type="button" role="tab" id="tab-b3" class="extension-tab" aria-selected="false" aria-controls="lab-b3" tabindex="-1"><span>Extension 3</span> Visual Scratchpads</button>
+        <button type="button" role="tab" id="tab-b2" class="extension-tab" aria-selected="false" aria-controls="lab-b2" tabindex="-1"><span>Extension 2</span> Visual Scratchpads</button>
       </div>
       <div id="lab-h1" role="tabpanel" aria-labelledby="tab-h1" class="lab-panel">
         <div class="lab-intro">
@@ -262,37 +260,6 @@
         </figure>
       </div>
       <div id="lab-b2" role="tabpanel" aria-labelledby="tab-b2" class="lab-panel extension-panel" hidden>
-        <div class="lab-intro">
-          <h3>Extra layers that read the question</h3>
-          <p>Twelve transformer layers read the question first. They pass what they find to DiT, which draws the answer.</p>
-          <p>These <strong>condition layers</strong> start from random weights, like DiT, and both learn from the <strong>image loss alone</strong>. After 450k steps, <strong>98.1%</strong> of unseen sums come out right. DiT alone gets <strong>20.8%</strong>.</p>
-          <a href="#condition-layers">See how they learn <span aria-hidden="true">↓</span></a>
-        </div>
-        <figure class="experiment pipeline loss-path" data-loss-path data-mode="layers">
-          <figcaption>Where does the image loss go? <button type="button" class="demo-control" data-play>Play</button></figcaption>
-          <svg class="diff-route" viewBox="0 0 400 150" role="img" aria-label="The question goes to DiT, which draws an image. With condition layers in between, the image loss flows back to DiT and on to the condition layers.">
-            <defs>
-              <marker id="l-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64708b"/></marker>
-              <marker id="b-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#bc4f13"/></marker>
-            </defs>
-            <path class="with-layers" marker-end="url(#l-arr)" d="M54 42H78"/><path class="with-layers" marker-end="url(#l-arr)" d="M184 42H208"/><path class="no-layers" marker-end="url(#l-arr)" d="M54 42H208"/><path marker-end="url(#l-arr)" d="M283 42H307"/>
-            <path class="back" marker-end="url(#b-arr)" d="M353 72V106Q353 114 345 114H255Q247 114 247 106V72"/>
-            <path class="back with-layers" marker-end="url(#b-arr)" d="M247 114H141Q133 114 133 106V72"/>
-            <circle data-moving r="5.5"/><text x="27" y="38" fill="#171925">16</text><text x="27" y="59" fill="#171925">+ 33</text>
-            <g class="layers-box with-layers"><rect x="82" y="16" width="101" height="52" rx="9"/><text x="132.500" y="38">Condition</text><text x="132.500" y="58">layers</text></g>
-            <rect x="212" y="16" width="70" height="52" rx="9" fill="#067a69"/><text x="247" y="49" fill="white">DiT</text>
-            <rect x="311" y="13" width="85" height="58" rx="7" fill="white"/><image data-digit x="316" y="21" width="75" height="41.7" href="img/results/cl-layers-e100.png"/>
-            <text x="300" y="138" class="loss-name">image loss</text>
-          </svg>
-          <div class="mode-select" role="group" aria-label="Model"><button type="button" data-model="dit" aria-pressed="false">DiT alone</button><button type="button" data-model="layers" aria-pressed="true">With condition layers</button></div>
-          <div class="unseen-pair" aria-live="polite">
-            <div><img data-unseen="16-33" src="img/results/cl-layers-16-33.png" width="720" height="212" alt="Drawn answer for 16 + 33" loading="lazy"></div>
-            <div><img data-unseen="88-67" src="img/results/cl-layers-88-67.png" width="720" height="212" alt="Drawn answer for 88 + 67" loading="lazy"></div>
-          </div>
-          <div class="path-caption"><strong>Unseen sums, 450k steps</strong><span data-unseen-score>98.1% right</span></div>
-        </figure>
-      </div>
-      <div id="lab-b3" role="tabpanel" aria-labelledby="tab-b3" class="lab-panel extension-panel" hidden>
         <div class="lab-intro">
           <h3>A scratchpad inside the image</h3>
           <p>So far, the model only draws the answer. What if we also train it to draw the steps that lead to that answer?</p>
@@ -801,29 +768,9 @@
   </div>
 </section>
 
-<section class="sec finding extension-study result-section" id="condition-layers">
-  <div class="w">
-    <p class="eyebrow tag rv">Extension 2 · Condition Layers</p>
-    <h2 class="statement rv">Do extra condition layers <span class="dim">help visual text reasoning?</span></h2>
-    <p class="lede rv">So far, DiT reads the question while it draws. Here we add <strong>12 transformer layers</strong> that only read the question. They pass what they find to DiT, which draws the answer.</p>
-    <p class="lede rv">The question is the <strong>condition</strong> for the drawing, so we call them <strong>condition layers</strong>. They start from random weights, just like DiT, and both learn together from the <strong>image loss alone</strong>. No one gives them the answer as text.</p>
-    <h3 class="result-head" id="layers-result">With them, DiT learns to add</h3>
-    <figure class="result-panel cl-study">
-      <figcaption>Two-digit addition <small>Accuracy ↑ · 1,000 unseen sums</small></figcaption>
-      <p>Both models train with shift 1 on the same images for <strong>450k steps</strong>. DiT alone gets <strong>20.8%</strong> of unseen sums right. With the condition layers, <strong>98.1%</strong> come out right.</p>
-      <div class="cl-flows">
-        <div><h4 class="on">With condition layers</h4><p><span class="q">Question</span><i aria-hidden="true">→</i><span class="tr v">Condition layers</span><i aria-hidden="true">→</i><span class="tr">DiT</span></p></div>
-        <div><h4 class="dit">DiT alone</h4><p><span class="q">Question</span><i aria-hidden="true">→</i><span class="tr">DiT</span></p></div>
-      </div>
-      <svg class="learning" viewBox="0 0 820 246" role="img" aria-label="Accuracy every 45k steps up to 450k. With condition layers: 1.8%, 2.6%, 13.8%, 32.8%, 82.5%, 86.9%, 97.8%, 98.5%, 98.1%, 98.1%. DiT alone: 0.7%, 1.4%, 2.9%, 6.2%, 9.2%, 14.5%, 19.0%, 20.2%, 20.9%, 20.8%."><title>Accuracy every 45k steps up to 450k. With condition layers: 1.8%, 2.6%, 13.8%, 32.8%, 82.5%, 86.9%, 97.8%, 98.5%, 98.1%, 98.1%. DiT alone: 0.7%, 1.4%, 2.9%, 6.2%, 9.2%, 14.5%, 19.0%, 20.2%, 20.9%, 20.8%.</title><path d="M0,218.0 H820" stroke="#d9dcd9" stroke-width="1"/><text x="0" y="242.0" class="tick">0%</text><path d="M0,130.0 H820" stroke="#d9dcd9" stroke-width="1"/><text x="0" y="123.0" class="tick">50%</text><path d="M0,42.0 H820" stroke="#d9dcd9" stroke-width="1"/><text x="0" y="35.0" class="tick">100%</text><path d="M0.0,216.8 L82.0,215.5 L164.0,212.9 L246.0,207.1 L328.0,201.8 L410.0,192.5 L492.0,184.6 L574.0,182.4 L656.0,181.2 L738.0,181.4" fill="none" stroke="#ae4b1e" stroke-width="3" stroke-dasharray="8 6"/><path d="M0.0,214.8 L82.0,213.4 L164.0,193.7 L246.0,160.3 L328.0,72.8 L410.0,65.1 L492.0,45.9 L574.0,44.6 L656.0,45.3 L738.0,45.3" fill="none" stroke="#067a69" stroke-width="3.5" stroke-linejoin="round"/><circle cx="82.0" cy="215.5" r="5" fill="#ae4b1e" stroke="#fbfaf7" stroke-width="2"/><circle cx="246.0" cy="207.1" r="5" fill="#ae4b1e" stroke="#fbfaf7" stroke-width="2"/><circle cx="410.0" cy="192.5" r="5" fill="#ae4b1e" stroke="#fbfaf7" stroke-width="2"/><circle cx="574.0" cy="182.4" r="5" fill="#ae4b1e" stroke="#fbfaf7" stroke-width="2"/><circle cx="738.0" cy="181.4" r="5" fill="#ae4b1e" stroke="#fbfaf7" stroke-width="2"/><circle cx="82.0" cy="213.4" r="5" fill="#067a69" stroke="#fbfaf7" stroke-width="2"/><circle cx="246.0" cy="160.3" r="5" fill="#067a69" stroke="#fbfaf7" stroke-width="2"/><circle cx="410.0" cy="65.1" r="5" fill="#067a69" stroke="#fbfaf7" stroke-width="2"/><circle cx="574.0" cy="44.6" r="5" fill="#067a69" stroke="#fbfaf7" stroke-width="2"/><circle cx="738.0" cy="45.3" r="5" fill="#067a69" stroke="#fbfaf7" stroke-width="2"/><text x="738.0" y="30.3" text-anchor="middle" class="end on">98.1%</text><text x="738.0" y="166.4" text-anchor="middle" class="end dit">20.8%</text></svg>
-      <div class="cl-steps"><span>90k steps</span><span>180k</span><span>270k</span><span>360k</span><span>450k</span></div>
-    </figure>
-  </div>
-</section>
-
 <section class="sec finding extension-study" id="bonus">
   <div class="w">
-    <p class="eyebrow tag rv">Extension 3 · Visual Scratchpads</p>
+    <p class="eyebrow tag rv">Extension 2 · Visual Scratchpads</p>
     <a class="paper-ref" href="paper.pdf#page=15" target="_blank" rel="noopener">Paper §5.5 ↗</a>
     <h2 class="statement rv">A new experiment in <span class="dim">multiplication</span></h2>
     <p class="lede rv">The four tasks varied what to write and how to draw it. Now we fix both and ask whether drawing intermediate steps helps the model solve a harder problem. For <strong>83 × 16</strong>, the model can write two partial products, 498 and 830, on the same canvas as the final answer, 1328.</p>
@@ -923,8 +870,7 @@
     <div class="extension-group" role="group" aria-labelledby="extensions-title">
       <p id="extensions-title">Extensions</p>
       <div class="ri extension-link"><a href="#order"><span>1</span> Beyond Diffusion</a><div class="rs"><div><a href="#stylized-text">Stylized stories</a><a href="#coupling">Flow comparison</a></div></div></div>
-      <div class="ri extension-link"><a href="#condition-layers"><span>2</span> Condition Layers</a></div>
-      <div class="ri extension-link"><a href="#bonus"><span>3</span> Visual Scratchpads</a></div>
+      <div class="ri extension-link"><a href="#bonus"><span>2</span> Visual Scratchpads</a></div>
     </div>
     <div class="ri"><a href="#takeaways">Takeaways</a></div>
   </nav>

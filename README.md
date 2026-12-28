@@ -19,11 +19,11 @@ The build writes `paper/main.pdf`. The website links to [paper.pdf](paper.pdf) i
 
 ## Project page
 
-The three insights follow §§5.1–5.3. Static charts, test examples and tables work with or without WebGL. Extension 1 compares four normalizing flows with DiT on single-font sums, then shows stylized addition and TinyStories. The addition curves track 200 sums. The story comparisons use 200 openings. The full addition test has 1,000 sums. The 44.8k comparison in Appendix E uses a separate STARFlow run. Extension 2 adds condition layers in front of DiT and compares them with DiT alone. Extension 3 introduces multiplication as a separate visual scratchpad experiment from §5.5. Check paper links in index.html when replacing the PDF.
+The three insights follow §§5.1–5.3. Static charts, test examples and tables work with or without WebGL. Extension 1 compares four normalizing flows with DiT on single-font sums, then shows stylized addition and TinyStories. The addition curves track 200 sums. The story comparisons use 200 openings. The full addition test has 1,000 sums. The 44.8k comparison in Appendix E uses a separate STARFlow run. Extension 2 introduces multiplication as a separate visual scratchpad experiment from §5.5. Check paper links in index.html when replacing the PDF.
 
 ## Reading the comparisons
 
-The opening addition example loops in place, independently of scrolling. Select a card to flip it and check the correct answer. Scroll down or back up to move through the four-task staircase. Select a task card for another example. The overview has three insights and three extensions. Its animations loop while visible. People who prefer reduced motion can start each animation manually. Scrubbing pauses a demonstration. The charts and final scores stay in view.
+The opening addition example loops in place, independently of scrolling. Select a card to flip it and check the correct answer. Scroll down or back up to move through the four-task staircase. Select a task card for another example. The overview has three insights and two extensions. Its animations loop while visible. People who prefer reduced motion can start each animation manually. Scrubbing pauses a demonstration. The charts and final scores stay in view.
 
 - **Objective** compares shifts 1 and 15 on three tasks. The overview plots shifts 1, 3 and 15 against the same noise axis as the gradient cosines from Figs. 5 and 8. The single-font animation sweeps training quantiles. Stylized addition shows the original 22,400-step outputs of mm_om_s1_vae_const and mm_om_s15_vae_const for test cases 332, 587 and 593. The equal-size answer crops illustrate overlapping strokes. Each OCR value comes from that run’s saved evaluation. The curves use 200 sums, while the bars use 1,000. The eight-style gradient analysis holds the VAE fixed and compares changes to the answer and to the handwriting. The separate 20-epoch comparison averages three seeds (Appendix, Fig. A5). Both TinyStories images show test example 3 from the 100k-step runs. Table 3 reports perplexity across 200 openings.
 - **Representation** first compares encoders at shift 15 with one rendering per question. Section 2.4 returns to eight renderings per question, compares the outputs for 68 + 6 and repeats the gradient analysis with SigLIP2 across shifts 1–15.
@@ -52,7 +52,7 @@ Without write access, GitHub offers **Propose changes** instead. It opens a pull
 | `paper.pdf` | Paper linked from the homepage |
 | `index.html` | All text of the page, and most captions of the 3D scenes (`gs3-h` is a headline, `gs3-s` the line below it) |
 | `s3_scenes.js` | The 3D scenes, and captions that change with a slider or a click |
-| `page.js` | The opening comparison, three insight tabs, three extension tabs, draggable contents marker, keyboard controls and non-WebGL diagrams |
+| `page.js` | The opening comparison, three insight tabs, two extension tabs, draggable contents marker, keyboard controls and non-WebGL diagrams |
 | `s3_data.js` | Model outputs, gradient similarities and embedding projections used in the examples |
 | `gs3d.js`, `gs3d_img.js` | Interactive gradient illustration and its images |
 | `tsmc.js`, `tsmc-data.js` | Stylized story gallery, transcripts and card layout |
