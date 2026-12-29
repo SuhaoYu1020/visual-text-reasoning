@@ -253,7 +253,7 @@ DINOv2-B stays low on both sets, which says little about the model.
 Its encoder keeps no glyph shape of a random font, and even a decoder trained on random fonts alone reproduces a single rendering legibly for only 33\% of the questions.
 The other three decoders do so for more than 90\%.
 More renderings per question do not help further within the same budget.
-In this comparison, the VAE model scores 57.0\% with $K=32$ and 62.7\% with $K=8$ renderings.
+In this comparison, the VAE model with seed 42 scores 57.0\% with $K=32$ and 62.7\% with $K=8$ renderings.
 
 With $K=8$ the VAE model no longer memorizes, but it writes poorly.
 \Cref{fig:qualitative}b shows that its wrong answers mostly blend two renderings of the right number.
@@ -265,14 +265,15 @@ We therefore continue the model that was trained with shift 15 for two more epoc
   \centering
 
   \includegraphics[width=\linewidth]{fig/compute_write.pdf}
-  \caption{\textbf{Writing stage on stylized addition with $K=8$.} VAE latent, seed 42, on a fixed subset of the test questions.
+  \caption{\textbf{Writing stage on stylized addition with $K=8$.} VAE latent, seed 42, with final scores on the full test set.
   (a) Two more epochs on top of the model trained with shift 15 for 20 epochs, with $\sigma$ drawn uniformly from one band. The gray bar continues shift 15, and the dashed line is the model before.
   (b) Switching from shift 15 to $\sigma\sim\mathcal{U}(0.3, 0.9)$ after different numbers of epochs, before and after two writing epochs.
   Intermediate noise helps most, and only after the model has learned to compute the sum.}
   \label{fig:write}
 \end{figure*}
 
-\Cref{fig:write}a shows that the intermediate bands help most, raising the accuracy from 62.7\% to 83.8\% for $\sigma$ between 0.3 and 0.9.
+\Cref{fig:write}a shows that the intermediate bands help most, raising the accuracy of this run from 62.7\% to 83.8\% for $\sigma$ between 0.3 and 0.9.
+The shift sweep of \cref{fig:repr-shift}b uses a separate run of this setting, which scores 57.1\%.
 The lowest band changes nothing at all, and the highest band lowers the accuracy.
 \Cref{fig:write}b shows that this writing stage helps only once the sum is computed.
 The earlier the switch, the lower the accuracy after writing, and a switch after 5 epochs, before the model computes any sum, leaves it near zero.
