@@ -33,7 +33,7 @@ Here’s what we found 👇
 
 What we reward, how the model tells digits apart, and what it draws first all matter.
 
-• 𝗪𝗵𝘆 𝗱𝗶𝗳𝗳𝘂𝘀𝗶𝗼𝗻, 𝗮𝗻𝘆𝘄𝗮𝘆? We found that autoregressive normalizing flows like 𝗦𝗧𝗔𝗥𝗙𝗹𝗼𝘄 can be a much better choice for stylized addition and story continuation.
+• 𝗪𝗵𝘆 𝗱𝗶𝗳𝗳𝘂𝘀𝗶𝗼𝗻, 𝗮𝗻𝘆𝘄𝗮𝘆? We found that autoregressive normalizing flows like 𝗦𝗧𝗔𝗥𝗙𝗹𝗼𝘄 can be a better choice for stylized addition and story continuation.
 
 🌐 Page: https://suhaoyu1020.github.io/visual-text-reasoning/
 📄 Paper: https://suhaoyu1020.github.io/visual-text-reasoning/paper.pdf
