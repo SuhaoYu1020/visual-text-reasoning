@@ -7,25 +7,38 @@ Text and media of the X/Twitter thread for *Can Image Generators Learn Visual Te
 Video: [01_overview.mp4](videos/01_overview.mp4)
 
 ```text
-People say image generators are just renderers. After all, GPT-Ada can now write code to render videos, games and 3D worlds. So LLMs rule them all!
+These days, you’ve probably heard it all.
 
-But we wanna ask: 𝗖𝗮𝗻 𝗮𝗻 𝗶𝗺𝗮𝗴𝗲 𝗴𝗲𝗻𝗲𝗿𝗮𝘁𝗼𝗿 𝗿𝗲𝗮𝘀𝗼𝗻 𝗯𝘆 𝗶𝘁𝘀𝗲𝗹𝗳?
+“Diffusion is just a renderer.”
+“There’s no intelligence in vision.”
+“Diffusion is dying. LLMs can write code to render anything.”
 
-To find out, we take the LLM away and move text reasoning into images. We call it 𝘃𝗶𝘀𝘂𝗮𝗹 𝘁𝗲𝘅𝘁 𝗿𝗲𝗮𝘀𝗼𝗻𝗶𝗻𝗴: the generator sees only an image of the question, and it has to work out the answer and draw it.
+But WHY, exactly?
 
-🌐 https://suhaoyu1020.github.io/visual-text-reasoning/
+When an LLM solves 16 + 33 and tells an image generator to “draw 49,” the reasoning is already done.
 
-We look at reasoning and rendering, both deterministic and stochastic. This gives four tasks: (1) simple addition, (2) stylized addition, (3) text continuation, and (4) stylized text continuation.
+So we took the LLM out of the loop and gave the generator just an image of “16 + 33 = ?” with a blank answer line.
 
-We start from standard diffusion and ask why it fails. In principle, we analyze three aspects:
+𝗖𝗮𝗻 𝗮𝗻 𝗶𝗺𝗮𝗴𝗲 𝗴𝗲𝗻𝗲𝗿𝗮𝘁𝗼𝗿 𝗹𝗲𝗮𝗿𝗻 𝘁𝗼 𝗿𝗲𝗮𝘀𝗼𝗻 𝗼𝗻 𝗶𝘁𝘀 𝗼𝘄𝗻? What gets in the way?
 
-1. 𝗢𝗯𝗷𝗲𝗰𝘁𝗶𝘃𝗲: What does denoising teach the model?
-2. 𝗥𝗲𝗽𝗿𝗲𝘀𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻: How should images be encoded?
-3. 𝗙𝗮𝗰𝘁𝗼𝗿𝗶𝘇𝗮𝘁𝗶𝗼𝗻: Should images be generated all at once, or patch by patch (autoregressively)?
+We call this 𝗩𝗶𝘀𝘂𝗮𝗹 𝗧𝗲𝘅𝘁 𝗥𝗲𝗮𝘀𝗼𝗻𝗶𝗻𝗴. The model reads text in an image, figures out what to write, and generates an image of its answer.
 
-Beyond diffusion, we also try normalizing flows. And we let the model work step by step, with the steps drawn in the image.
+We use four tasks, from simple addition to story continuation, as a proxy for broader visual reasoning.
 
-Here is what we learned 🧵 (1/n)
+Here’s what we found 👇
+
+• 𝗔𝘁 𝗳𝗶𝗿𝘀𝘁, 𝗱𝗶𝗳𝗳𝘂𝘀𝗶𝗼𝗻 𝗱𝗶𝗱 𝗹𝗼𝗼𝗸 𝗹𝗶𝗸𝗲 𝗷𝘂𝘀𝘁 𝗮 𝗿𝗲𝗻𝗱𝗲𝗿𝗲𝗿. It drew the wrong answer beautifully.
+
+• 𝗔𝗰𝘁𝘂𝗮𝗹𝗹𝘆, 𝘁𝗵𝗮𝘁’𝘀 𝗻𝗼𝘁 𝘁𝗿𝘂𝗲. We’d made it too easy to copy. During training, the model could often see enough of the answer to fill in the missing strokes. When we hid those clues more often, the same model learned to add.
+
+What we reward, how the model tells digits apart, and what it draws first all matter.
+
+• 𝗪𝗵𝘆 𝗱𝗶𝗳𝗳𝘂𝘀𝗶𝗼𝗻, 𝗮𝗻𝘆𝘄𝗮𝘆? We found that autoregressive normalizing flows like 𝗦𝗧𝗔𝗥𝗙𝗹𝗼𝘄 can be a much better choice for stylized addition and story continuation.
+
+🌐 Page: https://suhaoyu1020.github.io/visual-text-reasoning/
+📄 Paper: https://suhaoyu1020.github.io/visual-text-reasoning/paper.pdf
+
+🧵 (1/n)
 ```
 
 ## 2/12
@@ -35,14 +48,14 @@ Video: [02_tasks.mp4](videos/02_tasks.mp4)
 ```text
 How do we test reasoning in an image generator?
 
-Our testbed: 𝘃𝗶𝘀𝘂𝗮𝗹 𝘁𝗲𝘅𝘁 𝗿𝗲𝗮𝘀𝗼𝗻𝗶𝗻𝗴.
-
-Text reasoning has long been a testbed for language models. We turn it into images and use it as a proxy for broader visual reasoning tasks.
-
-In text, an answer is just symbols. An image can draw it in many ways. So we test two skills:
+We design four tasks to test two skills.
 
 🧠 𝗥𝗲𝗮𝘀𝗼𝗻𝗶𝗻𝗴: what to write
-🎨 𝗥𝗲𝗻𝗱𝗲𝗿𝗶𝗻𝗴: how it looks (2/n)
+🎨 𝗥𝗲𝗻𝗱𝗲𝗿𝗶𝗻𝗴: how it looks
+
+We use addition (one answer) and text continuation (many answers), each in one font and in many styles.
+
+(2/n)
 ```
 
 ## 3/12
@@ -50,11 +63,13 @@ In text, an answer is just symbols. An image can draw it in many ways. So we tes
 Video: [03_baseline.mp4](videos/03_baseline.mp4)
 
 ```text
-First, we try a simple task: two-digit addition. We start from diffusion models, trained the usual way.
+First, we try two-digit addition with diffusion models trained the usual way.
 
-They soon draw clean digits, but the sums are wrong: only 2.8% of their answers are right.
+They soon draw clean digits, but the sums are wrong. Only 2.8% of their answers are right.
 
-Looks like diffusion models cannot reason, even on simple addition... (3/n)
+Looks like diffusion models cannot reason, even on simple addition…
+
+(3/n)
 ```
 
 ## 4/12
@@ -64,13 +79,15 @@ Video: [04_three_parts.mp4](videos/04_three_parts.mp4)
 ```text
 But is that really the case?
 
-In principle, we look at three parts:
+We look at three parts.
 
-𝗢𝗯𝗷𝗲𝗰𝘁𝗶𝘃𝗲: When does denoising teach the model to draw, and when does it teach the model to reason?
+𝗢𝗯𝗷𝗲𝗰𝘁𝗶𝘃𝗲: When does denoising teach reasoning?
 
-𝗥𝗲𝗽𝗿𝗲𝘀𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻: Does changing the font affect the image encoding more than changing the answer?
+𝗥𝗲𝗽𝗿𝗲𝘀𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻: Does the encoding depend more on the font or the answer?
 
-𝗙𝗮𝗰𝘁𝗼𝗿𝗶𝘇𝗮𝘁𝗶𝗼𝗻: Does autoregressive (AR) generation, one patch at a time, help the model reason? (4/n)
+𝗙𝗮𝗰𝘁𝗼𝗿𝗶𝘇𝗮𝘁𝗶𝗼𝗻: Does writing one patch at a time help?
+
+(4/n)
 ```
 
 ## 5/12
@@ -78,11 +95,13 @@ In principle, we look at three parts:
 Video: [05_gradient_similarity.mp4](videos/05_gradient_similarity.mp4)
 
 ```text
-How can we tell what a model learns? Our tool: 𝗚𝗿𝗮𝗱𝗶𝗲𝗻𝘁 𝗦𝗶𝗺𝗶𝗹𝗮𝗿𝗶𝘁𝘆.
+How can we tell what a model learns? We use 𝗴𝗿𝗮𝗱𝗶𝗲𝗻𝘁 𝘀𝗶𝗺𝗶𝗹𝗮𝗿𝗶𝘁𝘆.
 
-Each image pulls the model in some direction. Two dogs should pull the same way. A dog and an apple should not.
+Each image pulls the model in some direction. Two dogs should pull the same way. A dog and a cat should not.
 
-If right and wrong answers pull the same way, the model confuses them. (5/n)
+If right and wrong answers pull the same way, how can the model learn to add?
+
+(5/n)
 ```
 
 ## 6/12
@@ -90,11 +109,13 @@ If right and wrong answers pull the same way, the model confuses them. (5/n)
 Video: [06_objective.mp4](videos/06_objective.mp4)
 
 ```text
-𝗜𝗻𝘀𝗶𝗴𝗵𝘁 𝟭: The standard diffusion objective favors rendering over reasoning.
+𝗜𝗻𝘀𝗶𝗴𝗵𝘁 𝟭 · The standard diffusion objective favors rendering over reasoning.
 
-One font: at low noise, right and wrong answers have similar gradients. High noise fixes it.
+With one font, right and wrong answers have similar gradients at low noise. High noise helps.
 
-Many fonts: the middle works best, where gradient similarity is low for both digits and fonts. (6/n)
+With many fonts, intermediate noise works best for learning both digits and styles.
+
+(6/n)
 ```
 
 ## 7/12
@@ -102,11 +123,13 @@ Many fonts: the middle works best, where gradient similarity is low for both dig
 Video: [07_representation.mp4](videos/07_representation.mp4)
 
 ```text
-𝗜𝗻𝘀𝗶𝗴𝗵𝘁 𝟮: Separating answers helps the model generalize to new sums.
+𝗜𝗻𝘀𝗶𝗴𝗵𝘁 𝟮 · Separating answers helps the model generalize to new sums.
 
 When both font and pose vary, the VAE mixes neighboring answers, and the model gets most new sums wrong.
 
-SigLIP2 keeps the answers more distinct, and the model gets most new sums right. (7/n)
+SigLIP2 keeps the answers more distinct, and the model gets most new sums right.
+
+(7/n)
 ```
 
 ## 8/12
@@ -114,11 +137,13 @@ SigLIP2 keeps the answers more distinct, and the model gets most new sums right.
 Video: [08_factorization.mp4](videos/08_factorization.mp4)
 
 ```text
-𝗜𝗻𝘀𝗶𝗴𝗵𝘁 𝟯: Generation order shapes the available context.
+𝗜𝗻𝘀𝗶𝗴𝗵𝘁 𝟯 · Generation order shapes the available context.
 
-A diffusion transformer (DiT) refines the whole image at once. AR DiT writes patch by patch and can look back at finished patches.
+A diffusion transformer (DiT) refines the whole image at once. Autoregressive DiT (AR DiT) writes patch by patch and builds on finished patches.
 
-It gets more sums right, and its stories are more fluent. (8/n)
+It gets more sums right and lowers story perplexity.
+
+(8/n)
 ```
 
 ## 9/12
@@ -126,13 +151,15 @@ It gets more sums right, and its stories are more fluent. (8/n)
 Video: [09_beyond_diffusion.mp4](videos/09_beyond_diffusion.mp4)
 
 ```text
-𝗘𝘅𝘁𝗲𝗻𝘀𝗶𝗼𝗻 𝟭: Can image generators learn without diffusion?
+𝗘𝘅𝘁𝗲𝗻𝘀𝗶𝗼𝗻 𝟭 · Can image generators learn without diffusion?
 
 Yes! We tried STARFlow, a normalizing flow.
 
-It adds as well as our best diffusion model. Its stories read better.
+It beats our best diffusion model on stylized addition. Its stories read better.
 
-Heads up: just like low noise, if a flow sees the answer, it copies and learns slowly. (9/n)
+If a flow sees the answer, it can copy it too, just like DiT at low noise.
+
+(9/n)
 ```
 
 ## 10/12
@@ -140,45 +167,53 @@ Heads up: just like low noise, if a flow sees the answer, it copies and learns s
 Video: [10_visual_scratchpads.mp4](videos/10_visual_scratchpads.mp4)
 
 ```text
-𝗘𝘅𝘁𝗲𝗻𝘀𝗶𝗼𝗻 𝟮: A new experiment in multiplication
+𝗘𝘅𝘁𝗲𝗻𝘀𝗶𝗼𝗻 𝟮 · A new experiment in multiplication
 
 Multiplication is harder. Even trained at high noise, the model mostly fails if it draws only the answer.
 
-When it also draws the partial products, the task is solved.
+When it also draws the partial products, it gets 99.6% right.
 
-The image itself serves as a scratchpad. (10/n)
+The image itself serves as a scratchpad.
+
+(10/n)
 ```
 
 ## 11/12
 
-Image: [11_takeaways.jpg](images/11_takeaways.jpg)
+Video: [11_pixel_tax.mp4](videos/11_pixel_tax.mp4)
 
 ```text
-Can the generator compute what it draws? Yes!
+𝗖𝗮𝘃𝗲𝗮𝘁 · The pixel tax
 
-Three insights:
+At the end of the day, even our best STARFlow run cost ~22.8× the training FLOPs of a character-level LM trained on text to break 18 PPL on TinyStories, assuming equal model size.
 
-1. 𝗢𝗯𝗷𝗲𝗰𝘁𝗶𝘃𝗲: Train at noise levels where DiT can learn both the answer and how to draw it.
+And DiT? Its best PPL in 100k steps was 215.7.
 
-2. 𝗥𝗲𝗽𝗿𝗲𝘀𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻: Keep different answers distinct as their appearance varies.
+All scored by the same LLM.
 
-3. 𝗙𝗮𝗰𝘁𝗼𝗿𝗶𝘇𝗮𝘁𝗶𝗼𝗻: Generate autoregressively (AR), so each patch can use what the model has already written.
-
-Two extensions:
-
-1. 𝗕𝗲𝘆𝗼𝗻𝗱 𝗱𝗶𝗳𝗳𝘂𝘀𝗶𝗼𝗻: Normalizing flows can learn to reason, too. They learn faster when they cannot see the answer in training.
-
-2. 𝗩𝗶𝘀𝘂𝗮𝗹 𝘀𝗰𝗿𝗮𝘁𝗰𝗵𝗽𝗮𝗱𝘀: Drawing the intermediate steps in the image helps the model solve harder problems. (11/n)
+(11/n)
 ```
 
 ## 12/12
 
+Text only.
+
 ```text
-Paper, project page and code:
+So why pay the pixel tax?
 
-📄 [paper link]
-🌐 https://suhaoyu1020.github.io/visual-text-reasoning/
-💻 [code link]
+For physical reasoning, we may not have a cleaned-up abstraction like text to start from.
 
-Thanks to my co-authors Yong-Hyun Park, Joon Hyeok Kim and Jiatao Gu, and to Yuchen Zhou and Jiayuan Mao for helpful discussions! (12/n)
+We believe learning to reason directly from pixels is the more fundamental problem. The key is combining the right inductive biases with end-to-end learning.
+
+(12/n)
+```
+
+## Closing post
+
+Text only.
+
+```text
+Thanks to my incredible students at Penn — @SuhaoYu1020, @hagsaeng_bag, and @hozy5333!
+
+This work was inspired by an earlier study @hozy5333 led on how diffusion models learn modular addition. https://arxiv.org/abs/2604.17673
 ```
