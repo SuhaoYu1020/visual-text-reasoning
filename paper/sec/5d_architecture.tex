@@ -8,15 +8,13 @@
 
 \subsection{Hypothesis 3: Factorization as an Inductive Bias}
 \label{sec:h3}\label{sec:arnf}
-Which parts of a generated image can the model use to predict the next patch?
-DiT updates all target patches at each denoising step.
-A patchwise generator instead chooses an order $\pi$ and models the target latent $z$ given the question latent $c$ as
+So far, DiT has refined the whole image across noise levels. A spatial factorization can make visual dependencies easier to learn by conditioning each patch on completed ones. For an order $\pi$, we model the target latent $z$ given the question latent $c$ as
 \begin{equation}
   p_\theta(z\mid c) = \prod_{i=1}^{N}
   p_\theta\!\left(z_{\pi(i)}\mid z_{\pi(1)},\ldots,z_{\pi(i-1)},c\right).
   \label{eq:factorization}
 \end{equation}
-Here $N$ is the number of target patches. The chain rule holds for any order. For a model of fixed capacity, however, the order determines which parts of a character are available when predicting the rest. We compare two such generation orders in the extension of \cref{sec:h4}.
+Here $N$ is the number of patches. The chain rule holds for any order, but the order determines which parts of a character the model can use to predict the rest. We compare two orders in \cref{sec:h4}.
 
 \input{sec/floats/gentune.tex}
 
