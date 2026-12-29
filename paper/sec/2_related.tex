@@ -10,7 +10,7 @@ Normalizing flows instead maximize the exact likelihood of the data~\cite{zhai20
 These objectives are applied to pixels~\cite{hoogeboom2023simple,li2025back}, to the latent of a reconstruction autoencoder~\cite{rombach2022high}, or to latents aligned with or taken from a representation encoder~\cite{yu2025repa,zheng2025diffusion,tong2026scaling}.
 Architectures differ in the order of generation.
 U-Nets and diffusion transformers generate the whole image jointly~\cite{dhariwal2021diffusion,peebles2023scalable,esser2024scaling}, and autoregressive models generate it one part after another~\cite{tian2024visual,li2024autoregressive,gu2025starflow}.
-These design choices are usually compared by image quality, and in this work we ask instead how each of them affects whether a model computes the content of what it draws.
+These design choices are usually compared by image quality, and in this work we ask instead how each of them affects whether a model computes the content of what it draws. This question guides the experiments in the rest of the paper.
 
 \paragraph{Visual text reasoning with image generative models.}
 A growing body of work asks whether image generative models capture the content of what they generate.

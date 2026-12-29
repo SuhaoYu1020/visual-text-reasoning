@@ -16,17 +16,16 @@ A patchwise generator instead chooses an order $\pi$ and models the target laten
   p_\theta\!\left(z_{\pi(i)}\mid z_{\pi(1)},\ldots,z_{\pi(i-1)},c\right).
   \label{eq:factorization}
 \end{equation}
-Here $N$ is the number of target patches. The chain rule holds for any order. For a model of fixed capacity, however, the order determines which parts of a character are available when predicting the rest. We compare two orders in \cref{sec:h4}.
+Here $N$ is the number of target patches. The chain rule holds for any order. For a model of fixed capacity, however, the order determines which parts of a character are available when predicting the rest. We compare two such generation orders in the extension of \cref{sec:h4}.
 
 \input{sec/floats/gentune.tex}
 
 \paragraph{Patchwise generation.}
-We compare two generators that share the raster factorization.
-AR DiT generates each patch with a small denoising head~\cite{li2024autoregressive} trained with the velocity loss of \cref{eq:flow}.
-STARFlow~\cite{gu2025starflow} models the conditional likelihood with a normalizing flow.
-On stylized addition (\cref{tab:ar,fig:gen-tune}), the best tested DiT reaches 85.7\%, compared with 94.8\% for AR DiT and 95.7\% for STARFlow.
-The two patchwise models obtain similar accuracies with different objectives.
-The comparison also changes the architecture and training procedure, so it does not isolate the effect of factorization alone.
+AR DiT follows the raster order.
+It generates each patch with a small denoising head~\cite{li2024autoregressive} trained with the velocity loss of \cref{eq:flow}.
+On stylized addition (\cref{tab:ar,fig:gen-tune}), the best tested DiT reaches 85.7\% and AR DiT reaches 94.8\%.
+The order is the same on text continuation, where AR DiT lowers the perplexity of DiT from 245.5 to 72.4 (\cref{tab:tiny}).
+The comparison also changes the architecture and training procedure, so it does not isolate the effect of factorization alone. We therefore look at the prefix more closely next.
 
 \begin{table}[htbp]
   \centering
@@ -45,8 +44,6 @@ The comparison also changes the architecture and training procedure, so it does 
       AR DiT & Clean Prefix, Shift 1 & 23.9 \\
       & Clean Prefix, Shift 15 & 53.7 \\
       & Noisy Prefix, Shift 15 & 94.8 \\
-      \midrule
-      STARFlow & Default, Not Tuned & 95.7 \\
       \bottomrule
     \end{tabular*}
   \end{minipage}\hfill%
@@ -55,15 +52,14 @@ The comparison also changes the architecture and training procedure, so it does 
     \caption{\textbf{Stylized addition.}\\[5pt]
       Each row reports one run on 1,000 test questions with $K=8$ in the VAE latent.\\[5pt]
       For AR DiT, the shift applies to the denoising head.\\[5pt]
-      The noisy prefix uses the same Gaussian noise as STARFlow~\cite{gu2025starflow}.}\label{tab:ar}
+      The noisy prefix adds Gaussian noise at the fixed level of~\cite{gu2025starflow}.}\label{tab:ar}
   \end{minipage}
 \end{table}
 
 \paragraph{What information reaches the next patch?}
 The prefix in \cref{eq:factorization} can contain clues to an unwritten digit because the VAE spreads each glyph across neighboring tokens.
 At shift 15, AR DiT reaches 53.7\% with a clean prefix and 94.8\% when we add Gaussian noise to it.
-One possible explanation is that the perturbation masks these clues.
-STARFlow uses a fixed noise level from~\cite{gu2025starflow} and predicts each token by likelihood without feeding a corrupted copy of that token to a denoising head.
+One possible explanation is that the perturbation masks these clues to the unwritten digit.
 
 \subsection{Extension 1: Beyond Diffusion}
 \label{sec:h4}
@@ -119,29 +115,35 @@ In \emph{deep-blind coupling}, only the three shallow blocks see target patches.
   \endgroup
 \end{table}
 
-Among the flows, only the single-layer NF reaches 99\% sooner than STARFlow (\cref{tab:coupling}). STARFlow takes 8.4k steps, close to DiT with shift 15 at 7k. Coupling and DiT with shift 1 learn slowly. How do they fare when many outputs are valid?
+Among the flows, only the single-layer NF reaches 99\% sooner than STARFlow (\cref{tab:coupling}). STARFlow takes 8.4k steps, close to DiT with shift 15 at 7k. Coupling and DiT with shift 1 learn slowly. How do they fare when many outputs are valid at once?
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{fig/flow_learning.pdf}
+  \includegraphics[width=0.92\linewidth]{fig/flow_learning.pdf}
   \caption{\textbf{Learning curves across three tasks.} Each curve tracks 200 test examples. In (c), STARFlow writes by column and lower perplexity is better. The coupling run ended early.}
   \label{fig:flow-learning}
 \end{figure}
 
 \paragraph{Stylized addition.}
-With eight renderings per sum, STARFlow scores 95.5\% and coupling 3.5\% on the 200 sums in \cref{fig:flow-learning}b. On all 1,000 test sums, STARFlow leads with 95.7\%, followed by AR DiT at 94.8\% and the best tested DiT at 85.7\% (\cref{tab:ar}).
+With eight renderings per sum, STARFlow scores 95.5\% and coupling 3.5\% on the 200 sums in \cref{fig:flow-learning}b. On all 1,000 test sums, STARFlow leads with 95.7\%, followed by AR DiT at 94.8\% and the best tested DiT at 85.7\%.
+STARFlow~\cite{gu2025starflow} follows the same raster order as AR DiT and models each patch by conditional likelihood.
+It uses a fixed noise level from~\cite{gu2025starflow} and predicts each token by likelihood without feeding a corrupted copy of that token to a denoising head.
+We run it with this default setting and tune neither a shift nor a prefix noise, and \cref{fig:gen-tune} shows its training curve beside those of DiT and AR DiT.
 
 \paragraph{Text continuation.}
-On TinyStories, STARFlow reaches its lowest perplexity of 14.4 at 93.8k steps (\cref{fig:flow-learning}c). At 100k, it produces 89.0\% fluent sentences, compared with 51.5\% for AR DiT and 21.8\% for DiT with shift 15 (\cref{tab:tiny}).
+On TinyStories, STARFlow reaches its lowest perplexity of 14.4 at 93.8k steps (\cref{fig:flow-learning}c). At 100k, it produces 89.0\% fluent sentences, compared with 51.5\% for AR DiT and 21.8\% for DiT with shift 15 (\cref{tab:tiny}). We next look at the order in which it writes.
 
 \input{sec/5e_coupling}
 
 \endgroup % End local spacing for the generator comparison.
 
 \subsection{Extension 2: Visual Scratchpads}
-\label{sec:mul}
+\label{sec:mul}\label{sec:task-mul}
 Can an image generator use part of its canvas for intermediate results?
 We test two-digit multiplication, where the middle digits of the product collect carries from several partial products.
+The task keeps the layout of simple addition and changes the rule.
+The input canvas shows ``Q: $a$ $\times$ $b$ = ?'' with two two-digit numbers, and the target adds the product after ``A:''.
+We split the questions by their unordered operand pair and hold out one tenth of them for testing.
 We train the same DiT on the VAE latent with shift 15.
 When the target image shows only the product, the model reaches 34.9\% on held-out questions, and a deeper or a wider model does not change this.
 \Cref{fig:mul} shows that its products are legible but wrong.

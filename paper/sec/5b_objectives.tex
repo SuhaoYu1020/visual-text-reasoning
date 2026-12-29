@@ -37,6 +37,16 @@ The same figure shows that with shift 15, a schedule that trains mostly at the n
 
 \label{sec:noise-gradsim}
 
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.97\linewidth]{fig/noise_gradsim.pdf}
+  \caption{\textbf{Gradient similarity and answer copying.}
+  (a) With matched questions and noise, correct and wrong targets yield nearly parallel gradients at low noise.
+  (b) We give the model the same noisy image once with the correct and once with a wrong answer $W$. The copy rate is the share of the difference between the two answers that reappears in its two predictions. It is 1 when the model copies $W$ and 0 when it ignores it. Both plots show four checkpoints of a uniform-noise model (test accuracy in parentheses).
+  (c) The arrows show the angle between the batch gradients in (a) at 9.8k steps. Given a noisy 56 for $16+33$, the model predicts 56 at $\sigma=0.3$ and 49 at $\sigma=0.9$. Panels (a) and (b) share the noise axis.}
+  \label{fig:noise-gradsim}
+\end{figure*}
+
 \paragraph{Gradient similarity.}
 Shift 1 and shift 15 differ only in the noise schedule, so we ask which noise levels teach the model to compute the sum.
 Accuracy cannot answer this, since it scores a model after training on all noise levels together.
@@ -63,31 +73,11 @@ With $g_\mathrm{correct}$ and $g_\mathrm{wrong}$ the two gradients over all 561M
   \mathrm{sim}(\sigma) = \cos\big(g_\mathrm{correct}, g_\mathrm{wrong}\big).
 \end{equation}
 
-\begin{figure*}[!t]
-  \centering
-  \includegraphics[width=\linewidth]{fig/noise_gradsim.pdf}
-  \caption{\textbf{Gradient similarity and answer copying.}
-  (a) With matched questions and noise, correct and wrong targets yield nearly parallel gradients at low noise.
-  (b) The copy rate is the fraction of predictions that exactly match the wrong answer $W$. Both plots show four checkpoints of a uniform-noise model (test accuracy in parentheses).
-  (c) The arrows show the angle between the batch gradients in (a) at 9.8k steps. Given a noisy 56 for $16+33$, the model predicts 56 at $\sigma=0.3$ and 49 at $\sigma=0.9$.}
-  \label{fig:noise-gradsim}
-\end{figure*}
 \Cref{fig:noise-gradsim}a shows the result.
 At low noise the two gradients stay nearly identical at every checkpoint.
 At high noise they begin to separate before the model has learned the sum, and the gap widens as training proceeds.
 \Cref{fig:noise-gradsim}b shows that below $\sigma\approx0.7$ the model copies the written answer, and \cref{fig:noise-gradsim}c gives one example.
 The model is thus likely to learn the arithmetic only where the two gradients differ.\gfill{ We examine this in the following ablation over the shift.}
-
-\paragraph{Shift ablation.}
-\label{sec:noise-shift}
-
-If the model learns to compute only where the two gradients differ, a good schedule is one that spends enough of its training at these noise levels.
-We test this by increasing only the shift $s$, which moves the training distribution of $\sigma$ toward pure noise, as \cref{fig:noise-shift}a shows.
-\Cref{fig:noise-shift}b shows that small shifts barely learn the sum within the budget, and large shifts solve the task in every run.
-The large shifts are the ones that place most of their training samples where the gradients differ.
-Among the shifts that solve it, the larger one learns earlier.
-This order holds for simple addition. On stylized addition the best shift is smaller and changes with the latent, as \cref{fig:repr-shift}b shows.
-\Cref{app:shift} lists all of these runs.
 
 \begin{figure}[htbp]
   \centering
@@ -109,3 +99,53 @@ This order holds for simple addition. On stylized addition the best shift is sma
   \end{minipage}
 \end{figure}
 
+\paragraph{Shift ablation.}
+\label{sec:noise-shift}
+
+If the model learns to compute only where the two gradients differ, a good schedule is one that spends enough of its training at these noise levels.
+We test this by increasing only the shift $s$, which moves the training distribution of $\sigma$ toward pure noise, as \cref{fig:noise-shift}a shows.
+\Cref{fig:noise-shift}b shows that small shifts barely learn the sum within the budget, and large shifts solve the task in every run.
+The large shifts are the ones that place most of their training samples where the gradients differ.
+Among the shifts that solve it, the larger one learns earlier.
+A small shift is slower rather than unable to learn the sum.
+\Cref{app:shift} shows that a much longer run with shift 1 also reaches 99.9\%.
+This order holds for simple addition, and stylized addition needs a different schedule, as we show next.
+\Cref{app:shift} lists all of these runs.
+
+
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/both_low.pdf}
+  \caption{\textbf{Two gradient similarities on stylized addition ($K=8$).}
+  (a, c) Similarity between two samples that differ only in the answer, solid, or only in the font, dashed, averaged over the 15 final models of the shift sweep. The band marks where the higher curve is lowest.
+  (b, d) Share of training samples in the band and final test accuracy for each shift, one run each.
+  On the VAE latent, shifts 3 and 4 train in the band most often. On SigLIP2 the band moves to higher noise. Panels (c, d) repeat (a, b) on SigLIP2.}
+  \label{fig:both-low}
+\end{figure*}
+
+\paragraph{Which shift fits stylized addition?}
+\label{sec:both-low}
+On stylized addition with $K=8$ renderings per question, the largest shift is no longer the best.
+On the VAE latent, shift 3 reaches 85.7\% and shift 15 only 57.1\%, while shift 1 stays at 2.8\%.
+The similarity between a correct and a wrong answer cannot explain this order alone.
+It is low from $\sigma=0.3$ to $0.8$, where shift 1 places 72\% of its samples.
+The model now has a second thing to learn, the appearance of the answer.
+We therefore measure a second similarity, between two samples that show the same answer in different fonts.
+\Cref{fig:both-low}a shows both curves, averaged over the 15 final models of the shift sweep.
+The answer changes the gradient most at intermediate noise, and the font changes it most at high noise.
+Both similarities are low only in a narrow band around $\sigma=0.75$.
+\Cref{fig:both-low}b shows that shifts 3 and 4 place the most samples in this band, and they are also the most accurate.
+Over three seeds, they average 80.4\% and 80.0\%.
+Shift 1 places about half as many samples there and stays at 2.8\% within the budget.
+A good shift for stylized addition thus trains where the model can learn both the answer and its appearance.
+For the sake of completeness, \cref{app:memo} gives a second test, in which two final epochs at intermediate noise raise a shift 15 model from 58.5\% to 80.6\%.
+
+
+\paragraph{From many appearances to many answers.}
+\label{sec:text-shift}
+In text continuation the font is fixed and the answer itself varies.
+Shift 15 lowers the perplexity of DiT from 795.1 to 245.5, which is still about 27 times that of the true continuations.
+One possible reason is that a written word is both a prediction and a clue for the words after it.
+High noise hides the word, so the model must choose it, but it also hides the context that the following words depend on.
+Changing the noise schedule alone does not give coherent text, and we return to it later in \cref{sec:h3,sec:h4}.

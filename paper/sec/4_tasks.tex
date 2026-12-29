@@ -3,8 +3,8 @@
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=\linewidth]{fig/task_suite.pdf}
-  \caption{\textbf{Four tasks for visual text reasoning.} For $41+12$, the target shows 53 in a fixed style or in any of several fonts and poses. The story prefix admits many continuations. The multiplication example shows a scratchpad with two partial products (\cref{sec:mul}).}
+  \includegraphics[width=0.92\linewidth]{fig/task_suite.pdf}
+  \caption{\textbf{Four tasks for visual text reasoning.} Reasoning is deterministic when a question has one valid answer, and rendering is deterministic when an answer has one target image. From left to right, the tasks make the rendering, the reasoning and then both stochastic. For $41+12$, the target shows 53 in a fixed style or in any of several fonts and poses. The story prefix admits many continuations, and in the last task its lettering varies as well. Each column lists the sections that study the task.}
   \label{fig:tasks}
 \end{figure*}
 
@@ -19,16 +19,17 @@ It renders clean digits, but they do not become the sum within the training budg
 To find the cause, we turn to the three design choices behind an image generative model, namely the \emph{training objective}, the \emph{representation} and the \emph{architecture}.
 We start from this flow matching model~\cite{lipman2023flow,liu2023flow} and change one choice at a time.
 We first change the objective and keep the model, then the representation, and last the architecture.
-The experiments below follow this same order\gfill{, so that each subsection can be read on its own terms}.
+The experiments below follow this same order\gfill{, so that each subsection can be read on its own terms without the others}.
 
 \Cref{fig:tasks} shows the four tasks we use to examine these three design choices.
 In \emph{simple addition} of two-digit numbers, each question has one answer, and this answer is drawn in one way.
 However, images with the same semantic meaning usually differ in shape and placement, as dogs of different breeds and poses are all dogs~\cite{sadat2024cads,corso2023particle}.
 On two-digit addition, we realize this by varying the font and the placement of the answer, which we call its appearance, and name the task \emph{stylized addition}.
-We also test two distinct demands on the generator.
-In \emph{text continuation}, a rendered story prefix admits many possible continuations~\cite{tai2024pixar,li2023glyphdiffusion}.
-In \emph{multiplication}, the output is unique but its computation involves intermediate results.
-These tasks use different evaluation criteria and probe different skills.
+Both tasks have a single correct answer, so their reasoning is deterministic and only the rendering of stylized addition is stochastic.
+In \emph{text continuation}, a rendered story prefix admits many possible continuations~\cite{tai2024pixar,li2023glyphdiffusion}, which makes the reasoning stochastic while the font stays fixed.
+\emph{Stylized text continuation} varies the lettering of the story as well.
+\Cref{fig:tasks} places the four tasks by these two properties.
+Multiplication has a unique answer that needs intermediate results, and we study it as an extension in \cref{sec:mul}.
 
 \subsection{Simple Addition}
 \label{sec:setup-tasks}
@@ -57,8 +58,9 @@ We read each generated canvas with the template reader and score the text on 200
 Fluency is the share of sentences that a language model~\cite{yang2025qwen3} judges fluent.
 Perplexity is that of the generated text under a second, smaller language model given the true prefix, where lower is better.\gfill{ We report these measures together in the experiments that follow later.}
 
-\subsection{Multiplication}
-\label{sec:task-mul}
-Multiplication keeps the layout of simple addition and changes the rule.
-The input canvas shows ``Q: $a$ $\times$ $b$ = ?'' with two two-digit numbers, and the target adds the product after ``A:''.
-We split all 8,100 questions by their unordered operand pair into 7,291 training and 809 held-out test canvases.\gfill{ The canvases are otherwise rendered in the same way as before.}
+\subsection{Stylized Text Continuation}
+\label{sec:task-tsmc}
+Stylized text continuation keeps the stories and varies their lettering.
+Each word is drawn in a random color, and each letter in one of eight fonts with its own size, tilt and position.
+We sample the style of the continuation independently of the prefix, so both the text and its appearance admit many valid targets.
+Besides fluency and perplexity, we report the share of legible characters and the share of continuations that a language model rates at least 3 out of 5 for following the prefix.

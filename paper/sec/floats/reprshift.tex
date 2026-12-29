@@ -1,9 +1,9 @@
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig/repr_shift.pdf}
+  \includegraphics[width=0.95\linewidth]{fig/repr_shift.pdf}
   \caption{\textbf{Stylized addition on different latents.}
   (a) Test accuracy during training with $K=1$ on four frozen latents. The number at the end of a curve is its final accuracy, and DINOv2-B is decoded with a decoder fine-tuned on our canvases.
   (b) $K=8$ on three latents. Top: gradient similarity between two samples that differ only in the answer digit, for the model trained with the circled shift, with the training distribution of the noise level of this shift shaded. Bottom: final test accuracy for every shift from 1 to 15, one run each. The circle marks the best shift, and for MAE the shift from which its accuracy levels off.
-  With $K=1$ only SigLIP2 solves the task. With $K=8$ the similarity recovers close to pure noise, and the best shift is smaller than on simple addition.\gfill{ Both parts use the same colors for the latents.}}
+  With $K=1$ only SigLIP2 solves the task. With $K=8$ the best shift is smaller than on simple addition, which \cref{fig:both-low} explains.\gfill{ Both parts use the same colors for the respective latents.}}
   \label{fig:repr-phenomenon}\label{fig:teaser-ss-ma}\label{fig:repr-shift}
 \end{figure*}

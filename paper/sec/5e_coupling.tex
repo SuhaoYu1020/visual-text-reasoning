@@ -1,7 +1,7 @@
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{fig/tiny_examples.pdf}
-  \caption{\textbf{Patch order in STARFlow.} After eight patches, raster order shows eight half letters and column order shows four whole letters. The three continuations share a prefix.}
+  \caption{\textbf{Patch order in STARFlow.} After eight patches, raster order shows eight half letters and column order shows four whole letters. The three continuations share a single story prefix.}
   \label{fig:tiny}
 \end{figure}
 
@@ -34,12 +34,39 @@
   \end{minipage}
 \end{table}
 
-Each line spans two patch rows (\cref{fig:tiny}). STARFlow sees half letters in raster order (65.0\% fluency) and whole letters in column order (89.0\%). In a separate comparison at 44.8k steps, STARFlow reaches 70.9\% fluency and coupling 1.6\% (\cref{tab:cf-tiny}).
+Each line spans two patch rows (\cref{fig:tiny}). STARFlow sees half letters in raster order (65.0\% fluency) and whole letters in column order (89.0\%). In a separate comparison at 44.8k steps, STARFlow reaches 70.9\% fluency and coupling reaches only 1.6\% (\cref{tab:cf-tiny}).
+
+\paragraph{Stylized text continuation.}
+We last let both the story and its lettering vary.
+\Cref{tab:tsmc} shows that at the same batch size STARFlow reaches a lower perplexity than AR DiT, and a larger batch lowers it further.
+All runs write nearly all of their characters legibly, so the gap lies in the text and not in the lettering.
+The task remains far from solved.
+Even the best run stays far from the perplexity of the original text, and few of its continuations follow the prefix logically.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.13}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrcccc@{}}
+    \toprule
+    Model & Batch & PPL\,$\downarrow$ & Legible (\%)\,$\uparrow$ & Fluency (\%)\,$\uparrow$ & Logic (\%)\,$\uparrow$ \\
+    \midrule
+    AR DiT & 384 & 201.3 & 95.8 & 32.0 & 2.0 \\
+    STARFlow & 384 & 135.3 & 95.6 & 47.7 & 10.0 \\
+    STARFlow & 1,536 & 61.3 & 96.4 & 66.2 & 17.5 \\
+    \midrule
+    Original text & --- & 9.0 & --- & 99.8 & 92.0 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{\textbf{Stylized text continuation.} We score 200 test prefixes at 100k steps. Legible is the share of recognizable characters. Logic is the share of continuations that a language model rates at least 3 out of 5 for following the prefix. The run with batch 1,536 sees four times as many training pairs.}
+  \label{tab:tsmc}
+\end{table}
 
 \paragraph{A shortcut shared with diffusion.}
-DiT can restore a visible digit before it learns to compute the sum (\cref{sec:h1}). Coupling can also exploit local clues. For $68+6=74$, seeing the bottom of the 4 may suffice to draw its top. Hiding the target from just the two blocks that read the question raises accuracy from 9\% to 100\% at 16.8k steps (\cref{tab:coupling}).
+DiT can restore a visible digit before it learns to compute the sum (\cref{sec:h1}). Coupling can also exploit local clues. For $68+6=74$, seeing the bottom of the 4 may suffice to draw its top. Hiding the target from just the two blocks that read the question raises accuracy from 9\% to 100\% at the checkpoint of 16.8k steps (\cref{tab:coupling}).
 
-At 16.8k, coupling draws legible numbers and gets all digits before the units digit right on 98\% of questions. The units digit is correct only 9\% of the time. In eight draws per question, coupling produces 5.78 distinct units digits on average. STARFlow always writes the correct one (\cref{app:coupling}).
+At 16.8k, coupling draws legible numbers and gets all digits before the units digit right on 98\% of questions. The units digit is correct only 9\% of the time. In eight draws per question, coupling produces 5.78 distinct units digits on average. STARFlow always writes the correct one. We describe these draws and the remaining flow controls in detail in \cref{app:coupling}.
 
 \paragraph{How STARFlow balances context and copying.}
 A single-layer NF learns a fixed image quickly, but independent patches cannot coordinate a random choice of font. Coupling can share that choice, yet a neighbor can reveal the answer. STARFlow uses earlier patches to maintain a font or continue a story. When it starts a digit, it cannot directly see the later strokes. This may explain its advantage when many outputs are valid.

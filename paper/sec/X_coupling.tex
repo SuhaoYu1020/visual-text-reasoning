@@ -24,7 +24,7 @@ Sampling inverts the five coupling blocks in reverse order, followed by one deno
 For the curves in \cref{fig:flow-learning}a,b, we train on batches of 64 with peak learning rates of $3\times10^{-4}$ for flows and $2\times10^{-4}$ for DiT.
 On simple addition, the conditional Gaussian reaches 97.5\% at 2.8k steps. Deep-blind coupling reaches 83.5\% at 11.2k, 96.5\% at 12.6k and 100\% at 14k.
 The original reaches 76.5\% at 25.2k and first reaches 100\% at 32.2k.
-With eight renderings per question, STARFlow scores 95.5\% on the 200-question subset and 95.7\% on all 1,000 test questions (\cref{tab:ar}).
+With eight renderings per question, STARFlow scores 95.5\% on the 200-question subset and 95.7\% on all 1,000 test questions, as we already reported in the main text in \cref{sec:h4}.
 
 \begin{table}[htbp]
   \centering\small
@@ -38,7 +38,7 @@ With eight renderings per question, STARFlow scores 95.5\% on the 200-question s
     STARFlow & 58.9\% & 96.1\% & 70.9\% & 48.2 \\
     \bottomrule
   \end{tabular*}
-  \caption{\textbf{TinyStories at 44.8k steps.} Both models use batches of 384. The coupling run ended at 48.3k steps. We report the 100k-step runs separately in \cref{tab:tiny}.}
+  \caption{\textbf{TinyStories at 44.8k steps.} Both models use batches of 384. The coupling run ended at 48.3k steps. We report the longer 100k-step runs separately in the main text in \cref{tab:tiny}.}
   \label{tab:cf-tiny}
 \end{table}
 
@@ -47,7 +47,7 @@ At 16.8k, answer length is correct on 99\% of 200 test sums.
 When the input units digits sum to 9 or 10, the preceding output digits are correct 97.3\% of the time.
 On 200 training questions, only 12\% of units digits are correct. On the 40-question resampling set, 9.7\% of units digits are correct across eight draws per question. For independent uniform draws, the expected number of distinct digits is $10(1-0.9^8)\simeq5.70$.
 For a separate check on 12 questions, we render all ten possible units digits while fixing the rest of the answer.
-The true sum has the highest likelihood for one question under coupling and all twelve under STARFlow.
+The true sum has the highest likelihood for one question under coupling and all twelve under STARFlow. This concludes our list of controls for the coupling flow.
 
 \paragraph{Local likelihoods.}
 On 100 training images, the negative log likelihood above the noise floor at the units digit is 2.91 nats per token for coupling and 0.94 for STARFlow. At other answer digits these values are 0.79 and 0.46.

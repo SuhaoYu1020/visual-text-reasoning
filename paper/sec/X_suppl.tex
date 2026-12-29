@@ -25,7 +25,7 @@ The main text states its setup only briefly. We give the full settings here, and
 \paragraph{Training.}
 \Cref{tab:app-setup} lists the configuration shared by all runs.
 Our main diffusion runs on simple addition last 4.2k steps.
-We train for 22.4k steps on stylized addition and 100k on text continuation. \Cref{app:coupling} specifies the separate flow controls.
+We train for 22.4k steps on stylized addition and 100k on text continuation and stylized text continuation. \Cref{app:coupling} specifies the separate flow controls.
 Unless seeds are stated, every curve and table entry here comes from a single run.
 
 \begin{table}[h]
@@ -71,7 +71,7 @@ The question canvas enters as a clean latent, and the likelihood is computed on 
 
 In \cref{tab:tiny}, we score 200 prefixes at 100k steps. Column-order STARFlow uses batches of 1,536 and the other image generators use 384.
 The 48M character-level language model trains on text alone. We average its last five evaluations.
-Qwen3-8B judges fluency and Qwen3-0.6B computes perplexity~\cite{yang2025qwen3}.
+Qwen3-8B judges fluency and Qwen3-0.6B computes perplexity~\cite{yang2025qwen3}. We describe how each of these scores is used in the sections above.
 
 \begin{figure*}[t]
   \centering
@@ -90,7 +90,7 @@ Qwen3-8B judges fluency and Qwen3-0.6B computes perplexity~\cite{yang2025qwen3}.
 More sampling steps do not raise the accuracy of the DiT.
 With 250 steps instead of 24 from the same initial noise, the VAE model moves from 62.7\% to 54.2\% on stylized addition.
 Simple addition is also learned from fewer questions.
-Trained for the same number of steps on only 2,000 of its 9,000 training questions, the VAE model with shift 15 still reaches 99.8\% on the test set.\gfill{ We do not study the size of the training set any further.}
+Trained for the same number of steps on only 2,000 of its 9,000 training questions, the VAE model with shift 15 still reaches 99.8\% on the test set.\gfill{ We do not study the size of the training set any further in this work.}
 
 \subsection{Template Reader}
 \label{app:reader}
@@ -112,7 +112,7 @@ The crops of these bins in \cref{fig:app-reader}d show digits that blend two rea
 Above it the two readers agree on at least 94\% of the answers in every bin.
 Only 3.6\% of all answers fall below the threshold, and a higher one would also discard answers that are clearly readable.
 The conclusion of \cref{sec:noise} does not depend on this particular choice.
-At step 1,400, for instance, shift 1 already writes 91\% of its answers legibly, against 42\% for shift 15.\gfill{ This closes our description of the reader.}
+At step 1,400, for instance, shift 1 already writes 91\% of its answers legibly, against 42\% for shift 15.\gfill{ This closes our description of the template reader.}
 
 \section{Noise Schedule}
 \label{app:noise}
@@ -154,12 +154,14 @@ Every shift writes 95\% of its answers legibly within 2.5k steps, and the small 
 
 Every run of \cref{tab:app-shift} stops at 4.2k steps, so the table measures how fast each shift learns the sum and not whether it can.
 With 22.4k steps at a nearly constant learning rate, shift 1 reaches 97.0\% and shift 2 reaches 98.5\%.
+The number of steps differs between runs.
+A second shift 1 run with the same seed passes 50\% after 16.5k steps and reaches 99.9\% at 46.2k.
 A small shift therefore learns the sum, only far more slowly.
 The runs also agree on how many steps the sum needs where the gradients differ.
 \Cref{fig:app-align} plots every run against its number of training steps above $\sigma=0.7$.
 The runs that learn the sum pass 50\% after about 2k such steps, while their total number of steps ranges from 1.9k to 12.5k.
 The budget of 4.2k steps contains only 0.8k such steps at shift 1, fewer than any run needs.
-At shifts 2 to 4 it contains about as many as needed, so their outcome depends on the seed.
+At shifts 2 to 4 it contains about as many as needed, so their outcome depends on the seed, as the minimum and maximum in \cref{tab:app-shift} show.
 
 \begin{figure*}[!t]
   \centering
@@ -251,13 +253,13 @@ DINOv2-B stays low on both sets, which says little about the model.
 Its encoder keeps no glyph shape of a random font, and even a decoder trained on random fonts alone reproduces a single rendering legibly for only 33\% of the questions.
 The other three decoders do so for more than 90\%.
 More renderings per question do not help further within the same budget.
-In this comparison, the VAE model scores 57.0\% with $K=32$ and 62.7\% with $K=8$.
+In this comparison, the VAE model scores 57.0\% with $K=32$ and 62.7\% with $K=8$ renderings.
 
 With $K=8$ the VAE model no longer memorizes, but it writes poorly.
 \Cref{fig:qualitative}b shows that its wrong answers mostly blend two renderings of the right number.
 At high noise the canvas carries no appearance, so the model regresses onto the average of the $K$ renderings, which is itself a blend.
 Choosing one rendering can only be learned where part of a glyph is already on the canvas, at intermediate noise, and shift 15 spends most of its training above this range.
-We therefore continue the model that was trained with shift 15 for two more epochs, with $\sigma$ drawn uniformly from one band.
+We therefore continue the model that was trained with shift 15 for two more epochs, with $\sigma$ drawn uniformly from one band. The horizontal axis of \cref{fig:write}a lists these bands.
 
 \begin{figure*}[!t]
   \centering
@@ -275,7 +277,7 @@ The lowest band changes nothing at all, and the highest band lowers the accuracy
 \Cref{fig:write}b shows that this writing stage helps only once the sum is computed.
 The earlier the switch, the lower the accuracy after writing, and a switch after 5 epochs, before the model computes any sum, leaves it near zero.
 Within the same budget of 20 epochs, 18 epochs of shift 15 followed by 2 writing epochs raise the VAE model from 58.5\% to 80.6\% over three seeds, the level of SigLIP2.
-The writing stage in turn leaves SigLIP2 and the memorizing $K=1$ model essentially unchanged, whose errors are not blends.
+The writing stage in turn leaves SigLIP2 and the memorizing $K=1$ model essentially unchanged, whose errors are not blends of two renderings.
 
 \subsection{Simple Addition on Four Latents}
 \label{app:sched-latent}
@@ -348,6 +350,6 @@ We then add a scratchpad to the target canvas, two lines with the partial produc
 The same model now writes both partial products and then the correct product for nearly every held-out question.
 The gain does not come from the layout, since a target with the same layout and two empty lines is no better than the direct one.
 \Cref{fig:app-mul-curves} shows that the scratchpad model also learns far earlier.
-The scratchpad still needs a suitable noise shift, and with shift 1 the model fails again\gfill{, as before in the main text}.
+The scratchpad still needs a suitable noise shift, and with shift 1 the model fails again\gfill{, as we saw before in the main text}.
 
 \input{sec/X_coupling}

@@ -9,7 +9,7 @@ We now step to stylized addition, where one answer has many appearances instead 
   \includegraphics[width=\linewidth]{fig/Figure-7A.pdf}
   \caption{\textbf{Answer separation and generalization on stylized addition.}
   (a) Each dot is a rendering of 72, 73 or 74 projected onto the plane through the three answer means (rings). Each column has its own scale.
-  (b) Each cell in (a) gives one point, colored by encoder and shaped by row. We compute $\rho$ over all neighboring answers (\cref{eq:ratio}) and report test accuracy at $K=1$.}
+  (b) Each cell in (a) gives one point, colored by encoder and shaped by row. We compute $\rho$ over all neighboring answers (\cref{eq:ratio}) and report test accuracy at $K=1$ for each cell.}
   \label{fig:repr-cloud}
 \end{figure*}%
 \input{sec/floats/reprshift.tex}
@@ -21,7 +21,7 @@ To test whether the latent causes the failure, we train the same model on three 
 \Cref{app:memo} shows that with $K=1$ the VAE model memorizes its training set.
 At shift 15 with $K=8$, accuracy rises to 57.1\% for the VAE and 56.0\% for MAE, while SigLIP2 scores 81.8\% (\cref{fig:repr-shift}b).
 DINOv2-B scores 11.2\%.
-Across all four encoders, varying both font and pose gives lower test accuracy than varying either alone (\cref{fig:repr-cloud}).
+Across all four encoders, varying both font and pose gives lower test accuracy than varying either alone (\cref{fig:repr-cloud}). We quantify this overlap in the next paragraph.
 
 
 \label{sec:repr-ssma}
@@ -46,14 +46,12 @@ A large $\rho$ means that neighboring answers stay apart despite the variation i
 We compute it on the answer tokens, after subtracting the latent of the same canvas without the answer.
 \Cref{fig:repr-cloud}b compares $\rho$ with test accuracy across the twelve conditions.
 Adding pose variation to font variation lowers both $\rho$ and accuracy for all four encoders.
-This suggests that the rule carries over to new questions only if the means of different answers stay apart after the appearance is averaged out.\gfill{ We look at this more closely below.}
+This suggests that the rule carries over to new questions only if the means of different answers stay apart after the appearance is averaged out.\gfill{ We look at this relation more closely below.}
 
-\paragraph{The best shift follows the gradients.}
+\paragraph{The shift on other latents.}
 \label{sec:repr-shift}
-With $K=8$ renderings per question the model no longer memorizes, and we ask which shift each latent needs.
-We train the DiT with every shift from 1 to 15 on the VAE, SigLIP2 and MAE latents, and measure the gradient similarity of \cref{sec:noise-gradsim} on the final models.
-\Cref{fig:repr-shift}b shows the result.
-On simple addition the two gradients keep separating as the noise grows.
-On stylized addition they separate only at intermediate noise, and the similarity recovers close to pure noise in all three latents.
-Training there no longer helps, so the best shift is smaller than on simple addition, 3 for the VAE and 5 for SigLIP2.
-A good shift thus places the training noise where the gradients differ\gfill{, as in the previous subsection}.
+We now come back to the choice of the noise shift and look at it on the other latents. With eight renderings per question the model no longer memorizes, and we repeat the shift sweep of \cref{sec:both-low} on the SigLIP2 and MAE latents in \cref{fig:repr-shift}b.
+\Cref{fig:both-low}c shows that on SigLIP2 both similarities are low at a higher noise level than on the VAE.
+Small shifts rarely train there.
+From shift 4 on, the accuracy stays high at almost every shift.
+The latent thus changes both how well the rule transfers and which noise levels teach it.
