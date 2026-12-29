@@ -46,7 +46,7 @@ First, we try a simple task: two-digit addition. We start from diffusion models,
 
 They soon draw clean digits, but the sums are wrong: only 2.8% of their answers are right.
 
-Looks like image generators cannot reason, even on simple addition... (3/n)
+Looks like diffusion models cannot reason, even on simple addition... (3/n)
 ```
 
 ## 4/12
