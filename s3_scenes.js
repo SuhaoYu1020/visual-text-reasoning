@@ -116,7 +116,7 @@ function off(m,k){ m.visible=k>0.004; m.scale.setScalar(Math.max(k,0.004)); }
   S3.scene('s3-bonus',{sh:5.4,beats:[{yaw:-10,pitch:4,pts:P,p:0,w:0},{yaw:10,pitch:4,pts:P,p:1,w:0},{yaw:0,pitch:5,pts:function(){ return cat(P(),box(0,1.5,1,1,1,0.3)); },p:1,w:1}],
   build:function(c){
     S3.floor(c.scene,-0.1); S3.disc(c.scene,7); S3.plinth(c.scene,0.82,0.18,0,1); c.me=c.person({s:0.52,crown:true}); c.me.g.position.set(0,0.18,1); c.at=V();
-    c.b=[['mula',-1,'Answer only','34.9%','#c04c08'],['mulb',1,'Steps first, in the same image','99.6%',C.teal]].map(function(q){ var s=S3.sheet(W,H,1024); s.g.position.set(q[1]*(W/2+0.12),Y,-0.2); s.g.rotation.y=-q[1]*0.13; s.q=q; c.add(s.g); s.l=c.lab(q[2],'q-st'); s.n=c.lab(q[3],'q-num'); s.n.e.style.color=q[4]; return s; });
+    c.b=[['mula',-1,'Answer only','34.9%','#c04c08'],['mulb',1,'With scratchpad','99.6%',C.teal]].map(function(q){ var s=S3.sheet(W,H,1024); s.g.position.set(q[1]*(W/2+0.12),Y,-0.2); s.g.rotation.y=-q[1]*0.13; s.q=q; c.add(s.g); s.l=c.lab(q[2],'q-st'); s.n=c.lab(q[3],'q-num'); s.n.e.style.color=q[4]; return s; });
   },
   frame:function(c,dt){
     var p=c.slide('p',c.mx('p'),dt), w=c.mx('w'), f=p*10, sh=cl((p-0.88)*9,0,1), k=sm(cl(w*1.4-0.3,0,1));
