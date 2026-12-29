@@ -42,9 +42,9 @@ In text, an answer is just symbols. An image can draw it in many ways. So we tes
 Video: [03_baseline.mp4](videos/03_baseline.mp4)
 
 ```text
-First, we try a simple task: two-digit addition. We train an image generator the usual way.
+First, we try a simple task: two-digit addition. We start from diffusion models, trained the usual way.
 
-It soon draws clean digits, but the sums are wrong: only 2.8% of its answers are right.
+They soon draw clean digits, but the sums are wrong: only 2.8% of their answers are right.
 
 Looks like image generators cannot reason, even on simple addition... (3/n)
 ```
