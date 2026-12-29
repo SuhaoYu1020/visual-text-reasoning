@@ -31,6 +31,8 @@ How do we test reasoning in an image generator?
 
 Our testbed: 𝘃𝗶𝘀𝘂𝗮𝗹 𝘁𝗲𝘅𝘁 𝗿𝗲𝗮𝘀𝗼𝗻𝗶𝗻𝗴.
 
+Text reasoning has long been a testbed for language models. We turn it into images and use it as a proxy for broader visual reasoning tasks.
+
 In text, an answer is just symbols. An image can draw it in many ways. So we test two skills:
 
 🧠 𝗥𝗲𝗮𝘀𝗼𝗻𝗶𝗻𝗴: what to write
