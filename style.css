@@ -805,11 +805,9 @@ body::before{background:#efede8}
 .hbtn{border:0;border-radius:99px;padding:10px 21px 11px;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:#fff;background:var(--teal);box-shadow:var(--sh2)}
 .hbtn:hover{background:var(--deep)}
 .hbtn:not([href]){background:#fff;color:var(--ink2);cursor:default}
-.arxiv-status{display:inline-flex;align-items:center;gap:.32em;white-space:nowrap;padding:9px 16px 10px;border:1px solid var(--line2);border-radius:99px;color:var(--ink);font-size:15.5px;font-weight:600;letter-spacing:-.01em}
-.arxiv-status span{font-size:.9em;color:var(--ink2);font-weight:500}
 @container (max-width:380px){
   .hact{gap:7px}
-  .hact .hbtn,.arxiv-status{font-size:14px;padding-inline:clamp(10px,3.6cqw,14px);min-height:44px}
+  .hact .hbtn{font-size:14px;padding-inline:clamp(10px,3.6cqw,14px);min-height:44px}
 }
 .hook{margin-top:clamp(44px,6vw,76px)}
 .hook-h{font-size:clamp(26px,3.3vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.04em}
@@ -937,6 +935,10 @@ body::before{background:#efede8}
 .ri.cur > a{color:var(--teal);font-weight:600}
 .rp{margin-left:38px}
 .bib{border:0;border-radius:6px;background:#fff;box-shadow:var(--sh2)}
+@media (max-width:640px){
+  .bib{padding-top:44px}
+  .bib pre{padding-right:0}
+}
 .foot{background:none;color:var(--ink2);border-top-color:var(--line)}
 
 @media (max-width:860px){
