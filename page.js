@@ -45,11 +45,26 @@ function num(el,to,dec,ms,sign){
 
 /* nav: smooth anchors, reading progress, current section in the header and in the side rail */
 (function(){
+  // Section headings stay visible. A direct link also reveals the related experiment.
+  function revealStudy(target){
+    var panel=document.getElementById(target.id+'-details') || target.closest('details');
+    while(panel){
+      panel.open=true;
+      panel=panel.parentElement.closest('details');
+    }
+  }
+  function revealFragment(){
+    var target=document.getElementById(location.hash.slice(1));
+    if(target) revealStudy(target);
+  }
+  revealFragment();
+  window.addEventListener('hashchange',revealFragment);
   $$('a[href^="#"]').forEach(function(a){
     a.addEventListener('click',function(ev){
       var t=document.getElementById(a.getAttribute('href').slice(1));
       if(!t) return;
       ev.preventDefault();
+      revealStudy(t);
       t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
     });
   });
@@ -87,7 +102,9 @@ function num(el,to,dec,ms,sign){
     });
   });
   chooser.addEventListener('change',function(){
-    document.getElementById(chooser.value.slice(1)).scrollIntoView({behavior:'instant',block:'start'});
+    var target=document.getElementById(chooser.value.slice(1));
+    revealStudy(target);
+    target.scrollIntoView({behavior:'instant',block:'start'});
     chooser.selectedIndex=0;
   });
   navEl.after(chooser);
@@ -247,6 +264,7 @@ function num(el,to,dec,ms,sign){
     }
   }
   function on(){ if(!busy){ busy=true; requestAnimationFrame(upd); } }
+  document.addEventListener('toggle',on,true);
   window.addEventListener('scroll',on,{passive:true});
   window.addEventListener('resize',function(){ if(drag) finish(false); place(curR); on(); });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(curR); });

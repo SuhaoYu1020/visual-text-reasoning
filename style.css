@@ -1992,3 +1992,52 @@ body::before{background:#efede8}
   .gradient-shift>div{width:100%;max-width:540px;margin-inline:auto}
   .gradient-shift .learning.share{margin-inline:auto}
 }
+
+/* Keep the main comparisons visible and let readers open the supporting evidence. */
+.study-fold{
+  --fold-color:var(--teal);
+  --fold-tint:#dcebe5;
+  margin-top:20px;
+  scroll-margin-top:80px;
+}
+.extension-study .study-fold{--fold-color:#6140a5;--fold-tint:#ebe5f9}
+.study-fold>summary{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(10px,1.3vw,15px);
+  padding:14px clamp(14px,1.8vw,20px);
+  min-height:52px;
+  border:1px solid #2623271c;
+  border-radius:12px;
+  background:#ffffff80;
+  list-style:none;
+  cursor:pointer;
+  color:var(--fold-color);
+  font-size:clamp(1rem,1.5vw,1.15rem);
+  font-weight:600;
+  line-height:1.3;
+  letter-spacing:-.012em;
+  text-wrap:pretty;
+}
+.study-fold>summary::-webkit-details-marker{display:none}
+.study-fold>summary svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.study-fold>summary::after{
+  content:"";
+  width:9px;
+  height:9px;
+  margin:0 4px 4px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:rotate(45deg);
+}
+.study-fold[open]>summary{background:var(--fold-tint)}
+.study-fold[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.study-fold>summary+*{margin-top:18px}
+@media(hover:hover){
+  .study-fold>summary:hover{border-color:var(--fold-color);background:var(--fold-tint)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .study-fold>summary{transition:background .18s,border-color .18s}
+  .study-fold>summary::after{transition:transform .18s}
+}
