@@ -125,8 +125,11 @@ function num(el,to,dec,ms,sign){
     if(mark.getAttribute('aria-valuenow')===String(i+1) && mark.hasAttribute('aria-valuetext')) return;
     mark.setAttribute('aria-valuenow',i+1);
     mark.setAttribute('aria-valuetext',links[i].getAttribute('aria-label')||items[i].a.textContent.trim());
-    face.setAttribute('data-mood',i<2?'sad':i===2?'wow':'smile');
-    face.classList.toggle('crown',items[i].a.hash==='#takeaways' || items[i].a.hash==='#more-thoughts');
+    var section=items[i].a.hash;
+    var mood=section==='#parts'?'wow':'smile';
+    if(section==='#definition' || section==='#tasks') mood='sad';
+    face.setAttribute('data-mood',mood);
+    face.classList.toggle('crown',section==='#takeaways' || section==='#more-thoughts');
   }
   function place(i){
     if(!mark || drag || !rail.offsetWidth) return;
@@ -394,6 +397,24 @@ function stepper(root,opt){
     if(num) swap(num,function(){ num.textContent=N[k%N.length]; });
     cyc.forEach(function(el){ swap(el,function(){ el.textContent=el._v[k%el._v.length]; }); });
   },2200);
+})();
+
+/* Leave native controls available when scripting is disabled. */
+(function(){
+  var video=$('#overview video'), play=$('#overview .overview-play');
+  if(!video || !play) return;
+  video.controls=false;
+  play.hidden=false;
+  play.addEventListener('click',function(){
+    play.hidden=true;
+    video.controls=true;
+    video.play().catch(function(){ /* Native controls allow a retry. */ });
+    video.focus({preventScroll:true});
+    var rect=video.getBoundingClientRect();
+    if(rect.bottom>window.innerHeight || rect.top<54){
+      video.scrollIntoView({block:'center',behavior:RM?'instant':'smooth'});
+    }
+  });
 })();
 
 /* The paths share the arithmetic, but only the renderer receives the sum. */

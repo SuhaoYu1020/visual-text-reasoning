@@ -496,7 +496,7 @@ main{min-width:0}
 .nav{background:rgba(255,255,255,.94);border-bottom-color:var(--line)}
 .nav-in{max-width:1000px;margin-inline:auto;height:58px;gap:24px}
 .brand{font-weight:600;font-size:15.5px;letter-spacing:-.01em}
-.nav nav{gap:20px}
+.nav nav{gap:14px}
 .nav nav a{color:var(--ink2)}
 .nav nav a:hover,.nav nav a[aria-current="true"]{color:var(--accent)}
 .prog{height:2px;bottom:-2px}
@@ -768,7 +768,7 @@ body::before{background:#efede8}
 .nav nav a{color:var(--ink2)}
 .nav nav a:hover,.nav nav a[aria-current="true"]{color:var(--teal)}
 .section-picker{display:none}
-@media(max-width:1050px){
+@media(max-width:1269px){
   .nav-in{gap:8px}
   .nav-in:has(.section-picker) nav{display:none}
   .section-picker{display:block;margin-left:auto;width:90px;min-width:0;height:40px;background:transparent;border:0;color:var(--teal);font:600 14px var(--sans);cursor:pointer}
@@ -812,6 +812,25 @@ body::before{background:#efede8}
 .hook{margin-top:clamp(44px,6vw,76px)}
 .hook-h{font-size:clamp(26px,3.3vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.04em}
 .hook-d b{font-weight:600}
+
+/* The overview uses the native player once playback starts. */
+.overview-film{position:relative;grid-column:1/-1;min-width:0;scroll-margin-top:calc(74px + env(safe-area-inset-top,0px));border-radius:clamp(12px,1.5vw,18px);background:var(--deep);box-shadow:var(--sh2)}
+.overview-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:inherit}
+.overview-play:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;background:rgba(9,35,34,.23)}
+.overview-play span{display:flex;align-items:center;gap:.62em;padding:.75em 1.18em .75em 1em;background:#fff;color:var(--deep);border-radius:99px;box-shadow:0 4px 18px #052d2860;font-size:clamp(15px,1.6vw,21px);font-weight:600;letter-spacing:-.015em}
+.overview-play svg{width:1.1em;fill:var(--teal)}
+.overview-play small{padding-left:.72em;border-left:1px solid var(--line);color:var(--ink2);font-size:.8em;font-variant-numeric:tabular-nums}
+.overview-play:is(:hover,:focus-visible) span{background:var(--deep);color:#fff}
+.overview-play:is(:hover,:focus-visible) :is(svg,small){fill:currentColor;color:#fff}
+.overview-play:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+
+@media(max-width:860px){
+  .overview-film{grid-row:2}
+}
+@media(min-width:861px) and (max-height:790px){
+  .hero{padding-top:24px}
+  .top2{row-gap:26px}
+}
 
 /* the characters */
 .msc{display:block;width:100%;height:auto;overflow:visible}
