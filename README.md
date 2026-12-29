@@ -1,4 +1,4 @@
-# More Than a Renderer: Can Image Generators Learn Visual Text Reasoning?
+# Can Image Generators Learn Visual Text Reasoning?
 
 Suhao Yu\*, Yong-Hyun Park\*, Joon Hyeok Kim, Jiatao Gu. University of Pennsylvania. \*Equal contribution.
 
