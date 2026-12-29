@@ -93,7 +93,7 @@
     root.querySelectorAll('img[data-mc]').forEach(function(el){
       var k=+el.dataset.mc;
       el.alt=el.closest('.mc-in') ? row.prefix : el.closest('.mc-ref') ? row.true : row.reads[k];
-      el.src='img/tsmc/'+k+'-'+current+'.png';
+      el.src='img/tsmc/'+k+'-'+current+'.png?v=best100k';
     });
     root.querySelector('#mc-index').textContent=(current+1)+' of '+stories.length;
   }
