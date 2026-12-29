@@ -7,17 +7,23 @@ Text and media of the X/Twitter thread for *Can Image Generators Learn Visual Te
 Video: [01_overview.mp4](videos/01_overview.mp4)
 
 ```text
-People say image generators are just renderers. Now GPT-Ada writes code and renders videos, games and 3D worlds. LLMs rule them all!
+People say image generators are just renderers. After all, GPT-Ada can now write code to render videos, games and 3D worlds. So LLMs rule them all!
 
-We wanna ask: 𝗖𝗮𝗻 𝗮𝗻 𝗶𝗺𝗮𝗴𝗲 𝗴𝗲𝗻𝗲𝗿𝗮𝘁𝗼𝗿 𝗿𝗲𝗮𝘀𝗼𝗻 𝗯𝘆 𝗶𝘁𝘀𝗲𝗹𝗳?
+But we wanna ask: 𝗖𝗮𝗻 𝗮𝗻 𝗶𝗺𝗮𝗴𝗲 𝗴𝗲𝗻𝗲𝗿𝗮𝘁𝗼𝗿 𝗿𝗲𝗮𝘀𝗼𝗻 𝗯𝘆 𝗶𝘁𝘀𝗲𝗹𝗳?
 
-To find out, we take the LLM away and move text reasoning into images. The generator sees only an image of the question. It has to work out the answer and draw it.
+To find out, we take the LLM away and move text reasoning into images. We call it 𝘃𝗶𝘀𝘂𝗮𝗹 𝘁𝗲𝘅𝘁 𝗿𝗲𝗮𝘀𝗼𝗻𝗶𝗻𝗴: the generator sees only an image of the question, and it has to work out the answer and draw it.
 
 🌐 https://suhaoyu1020.github.io/visual-text-reasoning/
 
-We look at both reasoning and rendering. First, we ask why image generators fail. Then we compare different generators to see what helps them succeed. We also find that they can work step by step, with the steps drawn in the image.
+We look at reasoning and rendering, both deterministic and stochastic. This gives four tasks: (1) simple addition, (2) stylized addition, (3) text continuation, and (4) stylized text continuation.
 
-We hope this offers a new view of why image generators struggle with reasoning, and some ideas for improving them.
+We start from standard diffusion and ask why it fails. In principle, we analyze three aspects:
+
+1. 𝗢𝗯𝗷𝗲𝗰𝘁𝗶𝘃𝗲: What does denoising teach the model?
+2. 𝗥𝗲𝗽𝗿𝗲𝘀𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻: How should images be encoded?
+3. 𝗙𝗮𝗰𝘁𝗼𝗿𝗶𝘇𝗮𝘁𝗶𝗼𝗻: Should images be generated all at once, or patch by patch (autoregressively)?
+
+Beyond diffusion, we also try normalizing flows. And we let the model work step by step, with the steps drawn in the image.
 
 Here is what we learned 🧵 (1/n)
 ```
