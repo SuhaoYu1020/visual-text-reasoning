@@ -137,7 +137,7 @@ SigLIP2 keeps the answers more distinct, and the model gets most new sums right.
 Video: [08_factorization.mp4](videos/08_factorization.mp4)
 
 ```text
-𝗜𝗻𝘀𝗶𝗴𝗵𝘁 𝟯 · Generation order shapes the available context.
+𝗜𝗻𝘀𝗶𝗴𝗵𝘁 𝟯 · Factorization can make dependencies easier to learn.
 
 A diffusion transformer (DiT) refines the whole image at once. Autoregressive DiT (AR DiT) writes patch by patch and builds on finished patches.
 
