@@ -1813,6 +1813,52 @@ body::before{background:#efede8}
 .epoch-comparison i{grid-column:1/-1;height:12px;background:#e5e5de;display:block;border-radius:4px;overflow:hidden}
 .epoch-comparison i::before{content:"";display:block;width:58.5%;height:100%;background:#707b94}
 .epoch-comparison>div:last-child i::before{width:80.6%;background:var(--mint)}
+.lab-intro .score-link,.score-link{display:inline;margin:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:inherit}
+.extension-study .score-link{color:#6140a5}
+.story-scoring{
+  margin-top:24px;padding:clamp(17px,2.5vw,28px);scroll-margin-top:86px;
+  background:#edf6f2;border-radius:16px;
+  color:var(--ink2);font-size:clamp(15px,1.42vw,17px);line-height:1.48;text-wrap:pretty
+}
+.story-scoring h4{color:var(--deep);font-size:clamp(20px,2vw,25px);font-weight:600;letter-spacing:-.025em;line-height:1.2;text-wrap:balance;margin-bottom:8px}
+.story-scoring strong,.tax-comparison strong{color:var(--ink);font-weight:600}
+.story-scoring ol{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:16px 28px;
+  border-block:1px solid #c7ded6;margin:16px 0;padding:16px 0;list-style:none;counter-reset:stage
+}
+.story-scoring li{padding-left:35px;position:relative;counter-increment:stage}
+.story-scoring li::before{
+  content:counter(stage);position:absolute;left:0;top:0;width:25px;height:25px;
+  border-radius:50%;background:var(--teal);color:white;font-size:15px;font-weight:600;
+  display:grid;place-items:center
+}
+.story-scoring li strong{display:block;margin-bottom:4px;color:var(--deep)}
+.story-scoring p:last-child{font-size:.94em}
+/* Compare the two training schedules with a shared parameter count. */
+#pixel-tax{scroll-margin-top:86px}
+.tax-row{
+  display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;align-items:center;gap:14px;
+  font-size:clamp(16px,1.6vw,19px);line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums
+}
+.tax-row+.tax-row{margin-top:20px}
+.tax-row small{display:block;margin-top:3px}
+.tax-row b{font-size:1.4em;text-align:right;letter-spacing:-.04em}
+.tax-track{background:#e5e5df;height:16px;border-radius:4px;overflow:hidden}
+.tax-track i{display:block;height:100%;background:var(--slate);border-radius:inherit}
+.tax-flow b{color:var(--mint)}
+.tax-flow i{background:var(--mint)}
+.tax-caption{margin-top:22px;line-height:1.48;font-size:clamp(15px,1.4vw,17px);color:var(--ink2)}
+.tax-comparison .tiny-math{border-top:1px solid var(--studyline);padding-top:14px}
+.tax-comparison .benchmark{color:var(--ink);margin-block:16px;font-size:1em}
+.tax-comparison .benchmark thead th:first-child{text-align:left}
+@media(max-width:620px){
+  .tax-row{grid-template-columns:1fr auto;gap:8px}
+  .tax-row small{display:inline-block;margin:0 0 0 5px}
+  .tax-track{grid-row:2;grid-column:1/-1;height:12px}
+  .tax-comparison .benchmark{font-size:clamp(11px,3.3vw,15px)}
+  .tax-comparison .benchmark th,.tax-comparison .benchmark td{padding:8px 2px}
+  .tax-comparison .benchmark thead th:nth-child(4){max-width:5.5em}
+}
 .shift-stories .story-opening{text-align:center;font-weight:500;color:var(--ink);margin-bottom:20px;text-wrap:balance}
 .shift-stories h4.schedule-title{display:block}
 .shift-stories .scol img{display:block;width:min(100%,202px);height:auto;margin:18px auto 12px}

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=DM+Mono:wght@400;500&family=Caveat:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=fold1">
+<link rel="stylesheet" href="style.css?v=thoughts1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -36,6 +36,7 @@
       <a href="#order" aria-label="Extension 1 · Beyond Diffusion">Beyond Diffusion</a>
       <a href="#bonus" aria-label="Extension 2 · Visual Scratchpads">Visual Scratchpads</a>
       <a href="#takeaways">Takeaways</a>
+      <a href="#more-thoughts">More Thoughts</a>
     </nav>
   </div>
   <div class="prog" aria-hidden="true"><i id="prog"></i></div>
@@ -218,7 +219,7 @@
         <div class="lab-intro">
           <h3>DiT vs. AR DiT</h3>
           <p>A diffusion transformer (DiT) refines the whole image at every step. An autoregressive diffusion transformer (AR DiT) finishes one patch at a time in reading order. Each patch builds on the ones already written.</p>
-          <p>AR DiT improves stylized addition accuracy by <strong>9.1 percentage points</strong> and lowers story perplexity (PPL) from <strong>245.5 to 72.4</strong>.</p>
+          <p>AR DiT improves stylized addition accuracy by <strong>9.1 percentage points</strong>. When the same language model scores the text read from each image, story <a class="score-link" href="#story-scoring">perplexity (PPL)</a> falls from <strong>245.5 to 72.4</strong>.</p>
           <a href="#architecture">Compare the two factorizations <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="experiment patch-test" data-factor>
@@ -234,7 +235,7 @@
           <h3>Diffusion vs. normalizing flows</h3>
           <p>For 41 + 12, DiT turns noise into an image of 53 by applying the same network 24 times. A normalizing flow (NF) learns to turn images into noise, then runs its blocks in reverse to draw the answer.</p>
           <p><strong>STARFlow</strong> updates one patch at a time, reversing the scan direction after each block. <strong>Coupling</strong> updates half the checkerboard in parallel, then switches halves in the next block.</p>
-          <p>Among the models we tested, STARFlow achieves the highest stylized addition accuracy and the lowest final PPL on fixed-font stories. We also compare it with AR DiT when the lettering varies.</p>
+          <p>Among the image generators we tested, STARFlow achieves the highest stylized addition accuracy and the lowest final <a class="score-link" href="#story-scoring">perplexity (PPL)</a> on fixed-font stories. We also compare it with AR DiT when the lettering varies.</p>
           <a href="#order">Compare the four flows <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="experiment pipeline" data-pipeline>
@@ -446,6 +447,15 @@
     </details>
     <h3 class="result-head" id="text-shift">From multiple styles to multiple answers</h3>
     <p class="lede">In stylized addition, only the handwriting varies. In text continuation, we fix the font and <strong>the answer itself is stochastic</strong>. Tom might find a puppy or fly a kite. Both fit the opening, but each choice changes which words make sense next.</p>
+    <aside class="story-scoring" id="story-scoring" aria-labelledby="story-scoring-title">
+      <h4 id="story-scoring-title">What does perplexity (PPL) measure?</h4>
+      <p><strong>Lower PPL means a separate language model finds the continuation more predictable</strong> given the original story opening.</p>
+      <ol>
+        <li><strong>Read the image</strong>We match characters to templates for fixed fonts. For stylized stories, a trained character reader transcribes the image.</li>
+        <li><strong>Score the text</strong>We give Qwen3-0.6B-Base the original opening and score only the continuation. We use the same model to score text-only outputs directly.</li>
+      </ol>
+      <p>Transcription errors can affect PPL. We test separately whether the story follows the opening logically.</p>
+    </aside>
     <figure class="result-panel shift-stories">
       <figcaption>Text continuation <small>TinyStories · 100k steps · PPL ↓</small></figcaption>
       <p class="story-opening">“Once upon a time, there was a little boy named Tom.”</p>
@@ -460,7 +470,7 @@
         </div>
       </div>
       <p class="ppl-reference">Original story continuations <strong>9.0 PPL</strong></p>
-      <p class="graph-foot">We read each image with a template matcher. Qwen3-0.6B scores the text given the original opening. Lower PPL means more predictable text. Each score covers 200 openings at 100k steps. The images show one example. <a href="paper.pdf#page=15" target="_blank" rel="noopener">Table 3 ↗</a></p>
+      <p class="graph-foot">The images show one example. We report PPL across 200 test openings at 100k training steps. <a href="paper.pdf#page=15" target="_blank" rel="noopener">Table 3 ↗</a></p>
     </figure>
     <p class="lede">Shift 15 lowers perplexity from 795.1 to 245.5. That’s still about <strong>27 times</strong> the perplexity of the original continuations. In the example above, Tom “loved to eat bike word frown.”</p>
     <h4 class="result-head">Why is text continuation still hard?</h4>
@@ -600,7 +610,7 @@
       </details>
     </figure>
     <h3 class="result-head" id="factor-results">Addition accuracy and story perplexity</h3>
-    <p class="lede">On stylized addition, AR DiT beats the best DiT shift we tested. On fixed-font stories, AR DiT has lower perplexity (PPL) than DiT at shift 15. Lower PPL means a reference language model finds the continuation more predictable given the opening.</p>
+    <p class="lede">On stylized addition, AR DiT beats the best DiT shift we tested. On fixed-font stories, AR DiT has lower <a class="score-link" href="#story-scoring">perplexity (PPL)</a> than DiT at shift 15. The same reference language model scores both transcriptions.</p>
     <div id="s-gen" class="pair-grid result-grid">
       <figure class="result-panel">
         <figcaption>Stylized addition <small>Accuracy ↑ · 1,000 sums</small></figcaption>
@@ -679,6 +689,7 @@
     <a class="nf-jump" href="#coupling">Why does coupling learn so slowly? ↓</a>
     <h3 class="result-head">Stylized addition and fixed-font stories</h3>
     <p class="lede">STARFlow scores <strong>95.7% on all 1,000 stylized sums</strong> and 95.5% on the 200 sums tracked during training. On fixed-font stories at 100k steps, column-order STARFlow reaches <strong>15.2 PPL</strong>, compared with 72.4 for AR DiT and 245.5 for DiT at shift 15.</p>
+    <p class="lede">We transcribe each image and use the same language model to <a class="score-link" href="#story-scoring">score the continuation</a> given the original opening.</p>
     <div class="benchmark-wrap primary-results">
       <table class="benchmark">
         <caption>Stylized addition and fixed-font text continuation</caption>
@@ -733,7 +744,8 @@
         <p class="graph-foot">The same first 20 test openings appear in order for each model. The number after the model name is its batch size. A continuation can differ from the original and still make sense.</p>
       </figure>
       <h4 class="mc-h">Similar legibility, different perplexity</h4>
-      <p class="lede">At batch size 384, STARFlow achieves <strong>135.3 PPL</strong> compared with <strong>201.3</strong> for AR DiT. With a batch size of 1,536, STARFlow reaches <strong>61.3 PPL</strong>. Across all three runs, the reader recognizes over 95% of inked cells unambiguously.</p>
+      <p class="lede">A trained reader recognizes over 95% of inked cells in all three runs. We then <a class="score-link" href="#story-scoring">score the transcribed words</a> with the same language model used for fixed-font stories.</p>
+      <p class="lede">At batch size 384, STARFlow achieves <strong>135.3 PPL</strong> compared with <strong>201.3</strong> for AR DiT. With a batch size of 1,536, STARFlow reaches <strong>61.3 PPL</strong>.</p>
       <details class="study-fold" id="stylized-text-details">
         <summary><svg aria-hidden="true" width="20" height="20"><use href="#i-grid"/></svg>Stylized stories — scores and learning curves</summary>
         <figure class="result-panel mc-report">
@@ -848,6 +860,48 @@
   </div>
 </section>
 
+<section class="sec cut result-section" id="more-thoughts" aria-labelledby="pixel-tax">
+  <div class="w">
+    <p class="eyebrow">More Thoughts</p>
+    <h2 class="hx" id="pixel-tax">The pixel tax</h2>
+    <p class="lede">How much training does it take to continue a story in pixels? On fixed-font TinyStories, even our best STARFlow run took an estimated <strong>22.8× the training FLOPs</strong> of our character-level LM to get below <strong>18 PPL</strong> when we normalize for model size.</p>
+    <figure class="result-panel tax-comparison">
+      <figcaption>Estimated training FLOPs <small>Assuming equal parameter counts</small></figcaption>
+      <div class="tax-row">
+        <div>Character LM <small>17.5 PPL</small></div>
+        <div class="tax-track" aria-hidden="true"><i style="width:4.39%"></i></div>
+        <b>1×</b>
+      </div>
+      <div class="tax-row tax-flow">
+        <div>STARFlow <small>17.3 PPL</small></div>
+        <div class="tax-track" aria-hidden="true"><i></i></div>
+        <b>22.8×</b>
+      </div>
+      <p class="tax-caption">By the first checkpoint below 18 PPL, column-order STARFlow had processed <strong>10.9× as many training examples</strong> and <strong>2.1× as many tokens per example</strong> as the character LM.</p>
+      <p class="tax-caption"><strong>And DiT?</strong> Its best checkpoint in 100k steps reached <strong>215.7 PPL</strong> at step 98,000. It never crossed 18, so we can’t estimate its cost to reach that target.</p>
+      <p class="graph-foot">The <a href="#story-scoring">same language model</a> scored all three models’ continuations on the same 200 story openings.</p>
+      <details class="tiny-math">
+        <summary>How we estimated training FLOPs</summary>
+        <p>We checked PPL every 1,400 steps. We estimate training FLOPs as <strong>6 × N × T</strong>, where N is the parameter count and T counts all token positions processed through the first qualifying checkpoint. We hold N fixed, so the ratio depends only on T.</p>
+        <table class="benchmark">
+          <caption>Training through the first checkpoint below 18 PPL</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Steps</th><th scope="col">Batch</th><th scope="col">Tokens per example</th><th scope="col">Total tokens</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Character LM</th><td>19,600</td><td>384</td><td>244.2</td><td>1.838B</td></tr>
+            <tr><th scope="row">STARFlow</th><td>53,200</td><td>1,536</td><td>512</td><td>41.838B</td></tr>
+          </tbody>
+        </table>
+        <p>The character LM’s average includes padding to the longest sequence in each batch. Column-order STARFlow processes 256 latent tokens for the opening image and 256 for the continuation.</p>
+        <p>The runs used different model sizes. This estimate holds their training schedules fixed. Changing model size could also change when each model reaches 18 PPL.</p>
+      </details>
+    </figure>
+    <h3 class="result-head">Why pay the pixel tax?</h3>
+    <p class="lede">For story continuation, we can train directly on text. Someone has already chosen which details to put into words. <strong>For physical reasoning, we may not have a cleaned-up abstraction like that to start from.</strong></p>
+    <p class="lede">Imagine a tower of blocks. If you pull out one particular block, will the tower fall? A diagram showing which blocks support the others could help you reason about it. Given only a video, a model has to infer those relationships from pixels.</p>
+    <p class="lede">We believe <strong>learning to reason directly from pixels is the more fundamental problem</strong>. The key is combining the right <strong>inductive biases</strong> with <abbr title="end-to-end">E2E</abbr> learning.</p>
+  </div>
+</section>
+
 <section class="sec" id="cite">
   <div class="w">
     <p class="eyebrow">Citation</p>
@@ -867,7 +921,7 @@
   <p class="rl">Contents</p>
   <nav class="rn" id="rail" aria-label="Contents">
     <div class="rail-track" aria-hidden="true"></div>
-    <div class="rm" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Jump to section" aria-valuemin="1" aria-valuenow="1" aria-valuemax="9" title="Drag to a section or use the arrow keys"><svg class="msc g" data-mood="sad" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc4"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc4)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></div>
+    <div class="rm" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Jump to section" aria-valuemin="1" aria-valuenow="1" aria-valuemax="10" title="Drag to a section or use the arrow keys"><svg class="msc g" data-mood="sad" viewBox="-100 -86 200 172" aria-hidden="true" focusable="false"><rect x="-100" y="-86" width="200" height="172" rx="22" fill="#04584c"/><clipPath id="gc4"><rect x="-90" y="-76" width="180" height="152" rx="16"/></clipPath><g clip-path="url(#gc4)"><rect x="-90" y="-76" width="180" height="152" fill="#067a69"/><path d="M-90 76L-42 36L-10 60L35 20L90 76Z" fill="#05695a"/></g><g class="ey"><ellipse cx="-36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="-36" cy="-14" r="10.4" fill="#161823"/><circle cx="-32.4" cy="-17.6" r="2.8" fill="#fff"/></g></g><g class="ey"><ellipse cx="36" cy="-14" rx="20" ry="22.4" fill="#fff"/><g class="pu"><circle cx="36" cy="-14" r="10.4" fill="#161823"/><circle cx="39.6" cy="-17.6" r="2.8" fill="#fff"/></g></g><path class="m m-smile" d="M-26.3 34.2A28 24 0 0 0 26.3 34.2"/><path class="m m-sad" d="M-19.9 44.4A22 18 0 0 1 19.9 44.4"/><path class="m m-flat" d="M-18 36H18"/><ellipse class="m m-wow" cx="0" cy="37" rx="10" ry="11"/><g class="m m-sad br" stroke="#04584c"><path d="M-18 -40L-54 -49" transform="matrix(1 0 0 -1 0 -89)"/><path d="M18 -40L54 -49" transform="matrix(1 0 0 -1 0 -89)"/></g><g class="cr"><g transform="translate(0 -101) rotate(-6) scale(.131) translate(-400 -280)"><path d="M90 470L40 130L240 290L400 50L560 290L760 130L710 470Z" fill="#f4ba30"/><rect x="84" y="440" width="632" height="90" rx="24" fill="#ce8c14"/><g fill="#ffd660"><circle cx="58" cy="134" r="38"/><circle cx="400" cy="54" r="38"/><circle cx="742" cy="134" r="38"/></g><g fill="#c42854"><circle cx="230" cy="486" r="24"/><circle cx="400" cy="486" r="24"/><circle cx="570" cy="486" r="24"/></g></g></g></svg></div>
     <div class="ri"><a href="#definition">Renderer vs. Reasoner</a></div>
     <div class="ri"><a href="#tasks">Diagnostic Tasks</a></div>
     <div class="ri"><a href="#parts">Three Insights</a></div>
@@ -906,6 +960,7 @@
       <div class="ri extension-link"><a href="#bonus"><span>2</span> Visual Scratchpads</a></div>
     </div>
     <div class="ri"><a href="#takeaways">Takeaways</a></div>
+    <div class="ri"><a href="#more-thoughts">More Thoughts</a></div>
   </nav>
   <a class="rp" href="#cite">BibTeX</a>
 </aside>
@@ -921,6 +976,6 @@
 <script defer src="gs3d.js"></script>
 <script defer src="s3_go.js"></script>
 <script src="page_data.js"></script>
-<script defer src="page.js?v=fold1"></script>
+<script defer src="page.js?v=thoughts1"></script>
 </body>
 </html>

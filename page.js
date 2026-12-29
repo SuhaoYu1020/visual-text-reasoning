@@ -126,14 +126,14 @@ function num(el,to,dec,ms,sign){
     mark.setAttribute('aria-valuenow',i+1);
     mark.setAttribute('aria-valuetext',links[i].getAttribute('aria-label')||items[i].a.textContent.trim());
     face.setAttribute('data-mood',i<2?'sad':i===2?'wow':'smile');
-    face.classList.toggle('crown',i===last);
+    face.classList.toggle('crown',items[i].a.hash==='#takeaways' || items[i].a.hash==='#more-thoughts');
   }
   function place(i){
     if(!mark || drag || !rail.offsetWidth) return;
     i=Math.max(0,i);
     var y=center(i);
     showMark(i,y);
-    // Keep the expanded links, including Takeaways, visible on short displays.
+    // Keep the active section and its expanded links visible on short displays.
     if(railBox.scrollHeight<=railBox.clientHeight) return;
     var pos=rail.offsetTop+y, pane=railBox.clientHeight;
     var bottom=rail.offsetTop+items[i].el.getBoundingClientRect().bottom-rail.getBoundingClientRect().top;
