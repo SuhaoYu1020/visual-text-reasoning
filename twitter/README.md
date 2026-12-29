@@ -7,13 +7,19 @@ Text and media of the X/Twitter thread for *Can Image Generators Learn Visual Te
 Video: [01_intro.mp4](videos/01_intro.mp4)
 
 ```text
-People say image generators are just renderers.
+People say image generators are just renderers. Now GPT-Ada writes code and renders videos, games and 3D worlds. LLMs rule them all!
 
-Now GPT-Ada writes code and renders videos, games and 3D worlds. Who needs image generators? LLMs rule them all!
+We wanna ask: 𝗖𝗮𝗻 𝗮𝗻 𝗶𝗺𝗮𝗴𝗲 𝗴𝗲𝗻𝗲𝗿𝗮𝘁𝗼𝗿 𝗿𝗲𝗮𝘀𝗼𝗻 𝗯𝘆 𝗶𝘁𝘀𝗲𝗹𝗳?
 
-We wanna ask:
+To find out, we take the LLM away and move text reasoning into images. The generator sees only an image of the question. It has to work out the answer and draw it.
 
-𝗖𝗮𝗻 𝗮𝗻 𝗶𝗺𝗮𝗴𝗲 𝗴𝗲𝗻𝗲𝗿𝗮𝘁𝗼𝗿 𝗿𝗲𝗮𝘀𝗼𝗻 𝗯𝘆 𝗶𝘁𝘀𝗲𝗹𝗳? (1/n)
+🌐 https://suhaoyu1020.github.io/visual-text-reasoning/
+
+We look at both reasoning and rendering. First, we ask why image generators fail. Then we compare different generators to see what helps them succeed. We also find that they can work step by step, with the steps drawn in the image.
+
+We hope this offers a new view of why image generators struggle with reasoning, and some ideas for improving them.
+
+Here is what we learned 🧵 (1/n)
 ```
 
 ## 2/12
@@ -25,7 +31,10 @@ How do we test reasoning in an image generator?
 
 Our testbed: 𝘃𝗶𝘀𝘂𝗮𝗹 𝘁𝗲𝘅𝘁 𝗿𝗲𝗮𝘀𝗼𝗻𝗶𝗻𝗴.
 
-Text reasoning has long been the testbed for language models. Here the question and the answer are both images, and no language model helps. (2/n)
+In text, an answer is just symbols. An image can draw it in many ways. So we test two skills:
+
+🧠 𝗥𝗲𝗮𝘀𝗼𝗻𝗶𝗻𝗴: what to write
+🎨 𝗥𝗲𝗻𝗱𝗲𝗿𝗶𝗻𝗴: how it looks (2/n)
 ```
 
 ## 3/12
@@ -33,9 +42,9 @@ Text reasoning has long been the testbed for language models. Here the question 
 Video: [03_baseline.mp4](videos/03_baseline.mp4)
 
 ```text
-What if we just train an image generator the usual way?
+First, we try a simple task: two-digit addition. We train an image generator the usual way.
 
-It soon draws clean digits, but the sums are wrong: only 2.8% of its answers to simple addition are right.
+It soon draws clean digits, but the sums are wrong: only 2.8% of its answers are right.
 
 Looks like image generators cannot reason, even on simple addition... (3/n)
 ```
@@ -48,9 +57,12 @@ Video: [04_three_parts.mp4](videos/04_three_parts.mp4)
 But is that really the case?
 
 In principle, we look at three parts:
-1. Objective
-2. Representation
-3. Factorization (4/n)
+
+𝗢𝗯𝗷𝗲𝗰𝘁𝗶𝘃𝗲: When does denoising teach the model to draw, and when does it teach the model to reason?
+
+𝗥𝗲𝗽𝗿𝗲𝘀𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻: Does changing the font affect the image encoding more than changing the answer?
+
+𝗙𝗮𝗰𝘁𝗼𝗿𝗶𝘇𝗮𝘁𝗶𝗼𝗻: Does autoregressive (AR) generation, one patch at a time, help the model reason? (4/n)
 ```
 
 ## 5/12
@@ -60,9 +72,9 @@ Video: [05_gradient_similarity.mp4](videos/05_gradient_similarity.mp4)
 ```text
 How can we tell what a model learns? Our tool: 𝗚𝗿𝗮𝗱𝗶𝗲𝗻𝘁 𝗦𝗶𝗺𝗶𝗹𝗮𝗿𝗶𝘁𝘆.
 
-Each training image pulls the model in some direction. Two dogs should pull the same way, a dog and a cat different ways.
+Each image pulls the model in some direction. Two dogs should pull the same way. A dog and an apple should not.
 
-If right and wrong answers pull the same way, it learns slowly. (5/n)
+If right and wrong answers pull the same way, the model confuses them. (5/n)
 ```
 
 ## 6/12
@@ -84,9 +96,9 @@ Video: [07_representation.mp4](videos/07_representation.mp4)
 ```text
 𝗜𝗻𝘀𝗶𝗴𝗵𝘁 𝟮: Separating answers helps the model generalize to new sums.
 
-With many fonts and poses, different answers overlap in the VAE latent. The model overfits and fails on new sums.
+When both font and pose vary, the VAE mixes neighboring answers, and the model gets most new sums wrong.
 
-SigLIP2 keeps the answers apart. The model still gets most new sums right. (7/n)
+SigLIP2 keeps the answers more distinct, and the model gets most new sums right. (7/n)
 ```
 
 ## 8/12
@@ -112,7 +124,7 @@ Yes! We tried STARFlow, a normalizing flow.
 
 It adds as well as our best diffusion model. Its stories read better.
 
-Just like low noise: if a flow sees the answer in training, it copies and learns slowly. (9/n)
+Heads up: just like low noise, if a flow sees the answer, it copies and learns slowly. (9/n)
 ```
 
 ## 10/12
@@ -136,11 +148,19 @@ Image: [11_takeaways.jpg](images/11_takeaways.jpg)
 ```text
 Can the generator compute what it draws? Yes!
 
-1. Objective: Train at noise levels where DiT can learn both the answer and how to draw it.
-2. Representation: Keep different answers distinct as their appearance varies.
-3. Factorization: Generate autoregressively (AR), so each patch can use what the model has already written.
-4. Beyond diffusion: Normalizing flows can learn to reason, too. They learn faster when they cannot see the answer in training.
-5. Visual scratchpads: Drawing the intermediate steps in the image helps the model solve harder problems. (11/n)
+Three insights:
+
+1. 𝗢𝗯𝗷𝗲𝗰𝘁𝗶𝘃𝗲: Train at noise levels where DiT can learn both the answer and how to draw it.
+
+2. 𝗥𝗲𝗽𝗿𝗲𝘀𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻: Keep different answers distinct as their appearance varies.
+
+3. 𝗙𝗮𝗰𝘁𝗼𝗿𝗶𝘇𝗮𝘁𝗶𝗼𝗻: Generate autoregressively (AR), so each patch can use what the model has already written.
+
+Two extensions:
+
+1. 𝗕𝗲𝘆𝗼𝗻𝗱 𝗱𝗶𝗳𝗳𝘂𝘀𝗶𝗼𝗻: Normalizing flows can learn to reason, too. They learn faster when they cannot see the answer in training.
+
+2. 𝗩𝗶𝘀𝘂𝗮𝗹 𝘀𝗰𝗿𝗮𝘁𝗰𝗵𝗽𝗮𝗱𝘀: Drawing the intermediate steps in the image helps the model solve harder problems. (11/n)
 ```
 
 ## 12/12
@@ -149,7 +169,7 @@ Can the generator compute what it draws? Yes!
 Paper, project page and code:
 
 📄 [paper link]
-🌐 [project page link]
+🌐 https://suhaoyu1020.github.io/visual-text-reasoning/
 💻 [code link]
 
 Thanks to my co-authors Yong-Hyun Park, Joon Hyeok Kim and Jiatao Gu, and to Yuchen Zhou and Jiayuan Mao for helpful discussions! (12/n)
