@@ -4,7 +4,7 @@ Text and media of the X/Twitter thread for *Can Image Generators Learn Visual Te
 
 ## 1/12
 
-Video: [01_intro.mp4](videos/01_intro.mp4)
+Video: [01_overview.mp4](videos/01_overview.mp4)
 
 ```text
 People say image generators are just renderers. Now GPT-Ada writes code and renders videos, games and 3D worlds. LLMs rule them all!
