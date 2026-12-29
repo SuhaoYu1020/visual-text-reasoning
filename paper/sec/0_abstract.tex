@@ -13,6 +13,6 @@ Accuracy on new questions rises from 9.3\% with the VAE to 86\% with SigLIP2.
 Third, the architecture determines which patches can inform each prediction.
 On stylized addition, an autoregressive generator that writes one patch at a time outperforms a model that updates all patches at once.
 We extend the study to normalizing flows and visual scratchpads. On rendered TinyStories, the autoregressive normalizing flow STARFlow reaches 65\% fluency in raster order and 89\% in column order, compared with 21.8\% for DiT.
-When the lettering of the stories also varies, all generators write legible characters but remain far from the original text.
+With varied lettering, DiT writes the most legible characters but has the highest story perplexity.
 Finally, training the diffusion model to write partial products in the same image raises multiplication accuracy from 34.9\% to 99.6\%.
 \end{abstract}

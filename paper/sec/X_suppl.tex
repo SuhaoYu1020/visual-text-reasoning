@@ -8,6 +8,7 @@
 \setcounter{figure}{0}\renewcommand{\thefigure}{A\arabic{figure}}
 \setcounter{table}{0}\renewcommand{\thetable}{A\arabic{table}}
 \setcounter{equation}{0}\renewcommand{\theequation}{A\arabic{equation}}
+\renewcommand{\theHequation}{appendix.\arabic{equation}}
 
 \setlength{\parskip}{4pt plus 1pt minus 1pt}
 \setlength{\intextsep}{10pt plus 3pt minus 2pt}
@@ -71,7 +72,7 @@ The question canvas enters as a clean latent, and the likelihood is computed on 
 
 In \cref{tab:tiny}, we score 200 prefixes at 100k steps. Column-order STARFlow uses batches of 1,536 and the other image generators use 384.
 The 48M character-level language model trains on text alone. We average its last five evaluations.
-Qwen3-8B judges fluency and Qwen3-0.6B computes perplexity~\cite{yang2025qwen3}. We describe how each of these scores is used in the sections above.
+Qwen3-8B judges fluency and Qwen3-0.6B-Base scores the continuation given the true prefix~\cite{yang2025qwen3}. For stylized stories we select checkpoints as described in \cref{app:stylized-text}.
 
 \begin{figure*}[t]
   \centering
@@ -354,3 +355,4 @@ The gain does not come from the layout, since a target with the same layout and 
 The scratchpad still needs a suitable noise shift, and with shift 1 the model fails again\gfill{, as we saw before in the main text}.
 
 \input{sec/X_coupling}
+\input{sec/X_stylized_text}

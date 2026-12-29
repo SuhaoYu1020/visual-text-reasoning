@@ -218,7 +218,7 @@
       <div id="lab-h3" role="tabpanel" aria-labelledby="tab-h3" class="lab-panel" hidden>
         <div class="lab-intro">
           <h3>DiT vs. AR DiT</h3>
-          <p>A diffusion transformer (DiT) refines the whole image at every step. An autoregressive diffusion transformer (AR DiT) finishes one patch at a time in reading order. Each patch builds on the ones already written.</p>
+          <p>So far, the model has refined every patch together as the noise level falls. AR DiT adds a spatial order. It denoises one patch at a time, so a finished stroke can guide the next one.</p>
           <p>AR DiT improves stylized addition accuracy by <strong>9.1 percentage points</strong>. When the same language model scores the text read from each image, story <a class="score-link" href="#story-scoring">perplexity (PPL)</a> falls from <strong>245.5 to 72.4</strong>.</p>
           <a href="#architecture">Compare the two factorizations <span aria-hidden="true">↓</span></a>
         </div>
@@ -575,10 +575,12 @@
   <div class="w">
     <p class="eyebrow tag">Insight 3 · Factorization</p>
     <a class="paper-ref" href="paper.pdf#page=12" target="_blank" rel="noopener">Paper §5.3 ↗</a>
-    <h2 class="statement">Generation order shapes <span class="dim">the available context</span></h2>
-    <p class="lede">An encoder determines how the model represents a digit. The model’s <strong>factorization</strong> determines whether it can rely on a completed part of that digit while drawing the rest.</p>
+    <h2 class="statement">Factorization can make <span class="dim">dependencies easier to learn</span></h2>
+    <p class="lede">So far, we’ve taken one modeling choice for granted. Across our experiments with objectives and representations, DiT always <strong>factorizes generation across noise levels</strong>. Each step refines the whole image.</p>
+    <p class="lede">In the frequency domain, this often looks like <a class="score-link" href="https://openaccess.thecvf.com/content/CVPR2024/papers/Qian_Boosting_Diffusion_Models_with_Moving_Average_Sampling_in_Frequency_Domain_CVPR_2024_paper.pdf" target="_blank" rel="noopener">coarse-to-fine generation</a>. A digit’s overall shape (low frequencies) tends to emerge before its sharp edges (high frequencies). A single step can still change both.</p>
+    <p class="lede">We can add structure by factorizing across <strong>scales</strong> or <strong>spatial positions</strong> too. This can help a model capture complex dependencies by turning a single hard prediction into simpler ones, each conditioned on earlier results.</p>
     <h3 class="result-head" id="dit-vs-ar">DiT vs. AR DiT</h3>
-    <p class="lede">The two models factorize generation along different axes. DiT breaks it into <strong>time steps</strong>, refining the entire image at each step. AR DiT breaks it into <strong>image patches</strong>, generating one patch at a time from left to right, row by row.</p>
+    <p class="lede">Here we add a <strong>spatial factorization</strong>. AR DiT applies diffusion to one patch at a time, moving left to right across each row. When it draws the bottom of the 3 in 53, it can use the finished top half to match the curve and stroke width.</p>
     <figure class="result-panel factor-figure" data-factor>
       <figcaption>Two ways to write 53 <small>Stylized addition</small></figcaption>
       <div class="question-strip"><div><img src="img/results/sum-53-input.png" alt="Input image asking for 41 plus 12" class="sum-image" width="256" height="256"></div><span class="path-arrow" aria-hidden="true"></span><div><img src="img/results/sum-53-k3.png" alt="Target image showing 41 plus 12 equals 53" class="sum-image patch-reference" width="256" height="256"></div></div>
@@ -657,7 +659,7 @@
     <aside class="insight-takeaways" aria-labelledby="factorization-lesson">
       <h3 id="factorization-lesson">Insight 3 · Takeaways</h3>
       <ol>
-        <li><strong>Factorization</strong> determines which parts of an image are fixed before the next prediction.</li>
+        <li>A useful <strong>factorization</strong> can make dependencies easier to learn by letting one prediction build on another.</li>
         <li><strong>AR DiT</strong> achieves higher stylized addition accuracy and lower story PPL than DiT.</li>
         <li>Adding noise to earlier patches <strong>improves AR DiT’s accuracy</strong> on stylized sums.</li>
       </ol>
@@ -1313,7 +1315,7 @@
               </svg></div>
           </div>
           <p class="graph-foot">The large dots mark the lowest measured PPL for each run. The PPL axis is logarithmic. We used the same test openings to select and score checkpoints, so the minima can be optimistic. Sampling again can change the scores.</p>
-          <p class="graph-foot"><a href="paper.pdf#page=15" target="_blank" rel="noopener">Table 4 in the paper ↗</a> reports the final checkpoints at 100k steps for AR DiT and STARFlow. Here we also include DiT at shift 3 and compare the lowest PPL each run reached within that budget.</p>
+          <p class="graph-foot"><a href="paper.pdf#page=15" target="_blank" rel="noopener">Table 4 ↗</a> compares the lowest PPL within 100k steps. <a href="paper.pdf#page=31" target="_blank" rel="noopener">Appendix F ↗</a> describes the selection procedure and the rendering tests.</p>
           <details class="tiny-math"><summary>Font clarity and word color</summary>
             <p>DiT produces the clearest fonts and keeps each word closest to a single color. These tests use the image pixels directly.</p>
             <div class="mc-table">

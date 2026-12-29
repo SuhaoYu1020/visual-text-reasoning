@@ -6,7 +6,7 @@ The GitHub Pages site uses the `gh-pages` branch at https://suhaoyu1020.github.i
 
 [Read the PDF](paper.pdf) · [Browse the LaTeX source](paper/) · [Open the appendix source](paper/sec/X_suppl.tex)
 
-To rebuild the paper, run these commands from the repository root with TeX Live installed. The source includes the bibliography in `main.bbl`, so you can skip BibTeX.
+To rebuild the paper, run these commands from the repository root with TeX Live installed. The source includes the bibliography in `refs.tex`, so you can skip BibTeX.
 
 ```sh
 cd paper
@@ -71,4 +71,6 @@ To look at it on your own computer: `python3 -m http.server`, then open http://l
 
 ## Stylized text continuation
 
-The fourth step combines stochastic reasoning with stochastic rendering. Its card pairs a story opening with a reference continuation. The staircase retypesets short excerpts on two lines each so they stay legible at a distance. The gallery uses the original images. [Beyond Diffusion](https://suhaoyu1020.github.io/visual-text-reasoning/#stylized-text) compares AR DiT and STARFlow at batch size 384, plus a separate STARFlow run at 1,536. The table reports final checkpoints at 100k steps on 200 openings. The gallery shows the first 20 openings in the same order for every run. CSS crops the views from 60 unmodified PNG panels in `img/tsmc/`. The paper defines this task in §4.4 and reports the final results in Table 4.
+The fourth task varies both the story and its lettering. [Beyond Diffusion](https://suhaoyu1020.github.io/visual-text-reasoning/#stylized-text) and Table 4 report the lowest PPL observed within 100k steps on 200 test openings. DiT (shift 3) reached 572.8 and AR DiT reached 201.3, both at 100k steps. STARFlow reached 110.6 at 95.2k steps with batch size 384 and 49.6 at 85.4k with batch size 1,536. DiT was evaluated at 10 checkpoints, the other runs at 72 each. Appendix F describes selection and evaluation.
+
+The staircase shows short excerpts of an opening and reference continuation. The gallery displays the first 20 test openings in order, with four outputs per opening from the selected checkpoints. CSS crops the 80 original panels in `img/tsmc/`. The paper shows one of these comparisons in Appendix F.

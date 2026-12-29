@@ -52,15 +52,16 @@ We use both $K=1$ and $K=8$ below.\gfill{ The two settings are studied separatel
 We use TinyStories~\cite{eldan2023tinystories}, short stories with a limited vocabulary on which small language models already write fluent text.
 We split each story into a prefix and a continuation and render both in a monospace font.
 The model sees the prefix canvas and generates the continuation canvas.
-A prefix naturally admits many valid continuations, so $\mathcal{Y}(q)$ cannot be listed and we score the generated text instead.\gfill{ The measures that we use for this are described next.}
+We score the text because the valid continuations $\mathcal{Y}(q)$ are too numerous to list.
 
-We read each generated canvas with the template reader and score the text on 200 test prefixes.
-Fluency is the share of sentences that a language model~\cite{yang2025qwen3} judges fluent.
-Perplexity is that of the generated text under a second, smaller language model given the true prefix, where lower is better.\gfill{ We report these measures together in the experiments that follow later.}
+We transcribe the images with the template reader and score 200 test prefixes.
+Fluency is the share of sentences that Qwen3-8B~\cite{yang2025qwen3} judges fluent.
+We compute perplexity (PPL) under Qwen3-0.6B-Base given the true prefix. Lower PPL means more predictable text.
 
 \subsection{Stylized Text Continuation}
 \label{sec:task-tsmc}
-Stylized text continuation keeps the stories and varies their lettering.
-Each word is drawn in a random color, and each letter in one of eight fonts with its own size, tilt and position.
-We sample the style of the continuation independently of the prefix, so both the text and its appearance admit many valid targets.
-Besides fluency and perplexity, we report the share of legible characters and the share of continuations that a language model rates at least 3 out of 5 for following the prefix.
+We vary the lettering of the same stories.
+Each word has a random color. Each letter has one of eight fonts and its own size, tilt and position.
+We sample the continuation's style independently of the prefix, so both the words and their appearance can vary.
+A trained character reader transcribes these images (\cref{app:stylized-text}).
+We report legibility per character and the fraction of continuations scoring at least 3 out of 5 for logic under Qwen3-8B.

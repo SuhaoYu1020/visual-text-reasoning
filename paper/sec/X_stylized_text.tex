@@ -1,0 +1,26 @@
+\clearpage
+\section{Stylized Text Continuation}
+\label{app:stylized-text}
+\begingroup
+\setlength{\parskip}{4pt plus 1pt}
+\titlespacing*{\paragraph}{0pt}{0.55\baselineskip}{1em}
+\setlength{\intextsep}{9pt plus 2pt}
+
+All four runs use the same 2.62 million TinyStories pairs and the Qwen-Image VAE. DiT uses shift 3. AR DiT uses prefix noise $\sigma_n=0.3$ and shift 15 in its denoising head. Both AR DiT and STARFlow write in column order.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig/stylized_stories.pdf}
+  \caption{\textbf{Stylized stories.} Numbers after model names give the batch size. (a) Large dots mark the lowest PPL for each run. (b) Legibility rises early. (c) The selected checkpoints continue the same story. We show the prefix in plain text.}
+  \label{fig:stylized-stories}
+\end{figure}
+
+\paragraph{Checkpoint selection.}
+Using the same 200 prefixes to select and score checkpoints (\cref{tab:tsmc}) can favor runs with more evaluations. Scores also vary across samples. At 92.4k steps, two evaluations of STARFlow with batch size 1,536 gave PPLs of 50.5 and 61.1.
+
+\paragraph{Reading the text.}
+We measure legibility as the share of inked cells that the reader can identify unambiguously. The reader classifies $16\times32$ pixel cells with 99.7\% accuracy on held-out reference images. We also compute PPL on the subset of each run with at least 95\% legible characters. On these subsets, PPL ranges from 43.6 for STARFlow (batch 1,536) to 565.4 for DiT.
+
+\paragraph{Rendering the letters.}
+We measure font clarity with an eight-way classifier and color consistency by the largest deviation from each word's median ink color. We calibrate each threshold to pass 95\% of glyphs or words after VAE reconstruction. At batch size 384, DiT leads STARFlow on both measures (94.3\% vs.\ 90.0\% and 94.8\% vs.\ 80.5\%).
+\endgroup
